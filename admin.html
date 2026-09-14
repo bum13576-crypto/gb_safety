@@ -1,0 +1,404 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>전체 관리 | 안전본부</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+    <!-- 응급 연락처 — 모든 페이지 상단 고정 -->
+    <div class="alertbar">
+      <div class="container">
+        <span class="alertbar-label">
+          <span class="alertbar-dot" aria-hidden="true"></span>
+          <span>사고 발생 시</span>
+        </span>
+        <span data-site="contact">안전관리자</span>
+        <span class="alertbar-spacer"
+          >말하지 않으면 변하지 않습니다</span
+        >
+      </div>
+    </div>
+
+    <header class="header">
+      <div class="container">
+        <a class="brand" href="index.html">
+          <svg class="brand-mark" viewBox="0 0 24 24" fill="#cc785c" aria-hidden="true">
+            <rect x="10.3" y="2" width="3.4" height="20" rx="1.7" />
+            <rect x="2" y="10.3" width="20" height="3.4" rx="1.7" />
+            <g transform="rotate(45 12 12)">
+              <rect x="10.7" y="5" width="2.6" height="14" rx="1.3" />
+              <rect x="5" y="10.7" width="14" height="2.6" rx="1.3" />
+            </g>
+          </svg>
+          <span class="brand-name" data-site="portal">안전본부</span>
+        </a>
+
+        <div class="header-end">
+          <span class="admin-updated" data-updated></span>
+          <span data-who></span>
+          <button class="btn btn-ghost btn-sm" type="button" data-reload>
+            새로고침
+          </button>
+          <button class="btn btn-ghost btn-sm" type="button" data-logout>
+            로그아웃
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="owner-tabs" aria-label="관리 메뉴">
+      <div class="container">
+        <button class="owner-tab on" type="button" data-tab="reports">
+          접수 현황
+        </button>
+        <button class="owner-tab" type="button" data-tab="users">
+          계정 관리<span class="tab-count" data-pending-count hidden>0</span>
+        </button>
+        <button class="owner-tab" type="button" data-tab="companies">기업 관리</button>
+        <button class="owner-tab" type="button" data-tab="notices">공지사항</button>
+      </div>
+    </nav>
+
+    <main id="main" class="section-tight">
+      <div class="container">
+        <!-- ================= 접수 현황 ================= -->
+        <section data-panel="reports">
+          <div class="admin-state" data-state>
+            <p class="admin-state-text" data-state-text>
+              접수 대장을 불러오는 중입니다.
+            </p>
+            <button class="btn btn-secondary btn-sm" type="button" data-retry hidden>
+              다시 시도
+            </button>
+          </div>
+
+          <div data-board hidden>
+            <div class="grid grid-3 admin-cards">
+              <div class="card">
+                <p class="admin-card-label">이번 주 접수</p>
+                <p class="admin-card-value">
+                  <strong data-sum-week>0</strong><span>건</span>
+                </p>
+                <p class="admin-card-note" data-sum-week-range></p>
+              </div>
+
+              <div class="card">
+                <p class="admin-card-label">신고유형별 전체</p>
+                <ul class="admin-breakdown" data-sum-types></ul>
+              </div>
+
+              <div class="card">
+                <p class="admin-card-label">미개선</p>
+                <p class="admin-card-value">
+                  <strong data-sum-open>0</strong><span>건</span>
+                </p>
+                <p class="admin-card-note" data-sum-open-note></p>
+              </div>
+            </div>
+
+            <section class="card admin-panel">
+              <div class="admin-panel-head">
+                <h2 class="admin-panel-title">최근 한 달 위험등급 추이</h2>
+                <p class="admin-panel-note" data-trend-range></p>
+              </div>
+              <div class="trend" data-trend></div>
+              <div class="trend-axis" data-trend-axis aria-hidden="true"></div>
+              <ul class="trend-legend" data-trend-legend></ul>
+            </section>
+
+            <section class="admin-panel">
+              <div class="admin-panel-head">
+                <h2 class="admin-panel-title">접수 목록</h2>
+                <div class="admin-panel-tools">
+                  <select class="select select-sm" data-company-filter aria-label="기업 거르기">
+                    <option value="">기업 전체</option>
+                  </select>
+                  <div class="admin-filters" role="group" aria-label="목록 거르기">
+                    <button class="filter on" type="button" data-filter="all">전체</button>
+                    <button class="filter" type="button" data-filter="open">미개선</button>
+                    <button class="filter" type="button" data-filter="a">A등급</button>
+                    <button class="filter" type="button" data-filter="new">오늘</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="admin-tablewrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">접수일시</th>
+                      <th scope="col">기업</th>
+                      <th scope="col">접수번호</th>
+                      <th scope="col">신고유형</th>
+                      <th scope="col">위험등급</th>
+                      <th scope="col">익명</th>
+                      <th scope="col">자세한 내용</th>
+                      <th scope="col" class="admin-col-done">개선 완료</th>
+                    </tr>
+                  </thead>
+                  <tbody data-rows></tbody>
+                </table>
+              </div>
+
+              <p class="admin-empty" data-empty hidden>해당하는 신고가 없습니다.</p>
+            </section>
+          </div>
+        </section>
+
+        <!-- ================= 계정 관리 ================= -->
+        <section data-panel="users" hidden>
+          <section class="admin-panel">
+            <div class="admin-panel-head">
+              <h2 class="admin-panel-title">승인 대기</h2>
+              <p class="admin-panel-note">
+                승인하면 그 사람이 바로 로그인할 수 있게 됩니다.
+              </p>
+            </div>
+
+            <div class="admin-tablewrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th scope="col">신청일</th>
+                    <th scope="col">기업</th>
+                    <th scope="col">구분</th>
+                    <th scope="col">이름</th>
+                    <th scope="col">생년월일</th>
+                    <th scope="col">연락처</th>
+                    <th scope="col">아이디</th>
+                    <th scope="col" class="admin-col-act">처리</th>
+                  </tr>
+                </thead>
+                <tbody data-pending-rows></tbody>
+              </table>
+            </div>
+            <p class="admin-empty" data-pending-empty hidden>
+              승인을 기다리는 신청이 없습니다.
+            </p>
+          </section>
+
+          <section class="admin-panel">
+            <div class="admin-panel-head">
+              <h2 class="admin-panel-title">계정 관리</h2>
+              <div class="admin-filters" role="group" aria-label="거르기">
+                <button class="filter on" type="button" data-ufilter="">전체</button>
+                <button class="filter" type="button" data-ufilter="승인">승인</button>
+                <button class="filter" type="button" data-ufilter="대기">대기</button>
+                <button class="filter" type="button" data-ufilter="정지">정지</button>
+                <button class="filter" type="button" data-ufilter="관리자">관리자</button>
+                <button class="filter" type="button" data-ufilter="근로자">근로자</button>
+              </div>
+            </div>
+
+            <div class="admin-tablewrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th scope="col">기업</th>
+                    <th scope="col">구분</th>
+                    <th scope="col">이름</th>
+                    <th scope="col">아이디</th>
+                    <th scope="col">연락처</th>
+                    <th scope="col">상태</th>
+                    <th scope="col" class="admin-col-act">처리</th>
+                  </tr>
+                </thead>
+                <tbody data-user-rows></tbody>
+              </table>
+            </div>
+            <p class="admin-empty" data-user-empty hidden>해당하는 계정이 없습니다.</p>
+          </section>
+        </section>
+
+        <!-- ================= 기업 관리 ================= -->
+        <section data-panel="companies" hidden>
+          <section class="card admin-panel">
+            <div class="admin-panel-head">
+              <h2 class="admin-panel-title" data-comp-title>기업 등록</h2>
+              <p class="admin-panel-note">
+                기업코드는 접수번호 앞에 붙습니다. 등록 후에는 바꾸지 마세요.
+              </p>
+            </div>
+
+            <form class="owner-form" data-comp-form novalidate>
+              <div class="field-row field-row-3">
+                <div class="field">
+                  <label class="field-label" for="comp-code">기업코드</label>
+                  <input class="input" id="comp-code" type="text" maxlength="4" data-comp-code />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="comp-name">기업명</label>
+                  <input class="input" id="comp-name" type="text" data-comp-name />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="comp-join">접속코드</label>
+                  <input class="input" id="comp-join" type="text" data-comp-join />
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="comp-active">사용여부</label>
+                <select class="select" id="comp-active" data-comp-active>
+                  <option value="사용">사용</option>
+                  <option value="중지">중지 (첫 화면 목록에서 숨김)</option>
+                </select>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-primary" type="submit" data-comp-save>저장</button>
+                <button class="btn btn-ghost" type="button" data-comp-reset hidden>
+                  새로 등록
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <section class="admin-panel">
+            <div class="admin-tablewrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th scope="col">기업코드</th>
+                    <th scope="col">기업명</th>
+                    <th scope="col">접속코드</th>
+                    <th scope="col">사용여부</th>
+                    <th scope="col">등록일</th>
+                    <th scope="col" class="admin-col-act">처리</th>
+                  </tr>
+                </thead>
+                <tbody data-comp-rows></tbody>
+              </table>
+            </div>
+            <p class="admin-empty" data-comp-empty hidden>등록된 기업이 없습니다.</p>
+          </section>
+        </section>
+
+        <!-- ================= 공지사항 ================= -->
+        <section data-panel="notices" hidden>
+          <section class="card admin-panel">
+            <div class="admin-panel-head">
+              <h2 class="admin-panel-title" data-notice-title>공지 등록</h2>
+              <p class="admin-panel-note">
+                저장하면 기업 홈 화면에 바로 올라갑니다.
+              </p>
+            </div>
+
+            <form class="owner-form" data-nt-form novalidate>
+              <div class="field-row">
+                <div class="field">
+                  <label class="field-label" for="nt-kind">구분</label>
+                  <select class="select" id="nt-kind" data-nt-kind>
+                    <option value="공지">안전 공지</option>
+                    <option value="교육">교육 일정</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="nt-tag">말머리</label>
+                  <input
+                    class="input"
+                    id="nt-tag"
+                    type="text"
+                    maxlength="8"
+                    placeholder="필독 · 교육 · 훈련 · 양식 · 조치"
+                    data-nt-tag
+                  />
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="nt-title">제목</label>
+                <input class="input" id="nt-title" type="text" maxlength="80" data-nt-title />
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="nt-body">내용</label>
+                <textarea class="input textarea" id="nt-body" rows="4" maxlength="800" data-nt-body></textarea>
+                <p class="field-hint">
+                  주소창으로 보내는 방식이라 800자까지만 저장됩니다.
+                </p>
+              </div>
+
+              <div class="field-row field-row-3">
+                <div class="field">
+                  <label class="field-label" for="nt-date">일자</label>
+                  <input class="input" id="nt-date" type="date" min="1900-01-01" max="2099-12-31" data-nt-date />
+                </div>
+                <div class="field" data-edu>
+                  <label class="field-label" for="nt-time">시간</label>
+                  <input class="input" id="nt-time" type="text" placeholder="14:00–18:00" data-nt-time />
+                </div>
+                <div class="field" data-edu>
+                  <label class="field-label" for="nt-place">장소</label>
+                  <input class="input" id="nt-place" type="text" data-nt-place />
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field" data-edu>
+                  <label class="field-label" for="nt-target">대상</label>
+                  <input class="input" id="nt-target" type="text" placeholder="정비보전팀, 공무팀" data-nt-target />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="nt-show">게시여부</label>
+                  <select class="select" id="nt-show" data-nt-show>
+                    <option value="게시">게시</option>
+                    <option value="숨김">숨김</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="btn-row">
+                <button class="btn btn-primary" type="submit" data-nt-save>저장</button>
+                <button class="btn btn-ghost" type="button" data-nt-reset hidden>
+                  새 글 쓰기
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <section class="admin-panel">
+            <div class="admin-tablewrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th scope="col">등록일</th>
+                    <th scope="col">구분</th>
+                    <th scope="col">말머리</th>
+                    <th scope="col">제목</th>
+                    <th scope="col">일자</th>
+                    <th scope="col">게시</th>
+                    <th scope="col" class="admin-col-act">처리</th>
+                  </tr>
+                </thead>
+                <tbody data-nt-rows></tbody>
+              </table>
+            </div>
+            <p class="admin-empty" data-nt-empty hidden>등록된 글이 없습니다.</p>
+          </section>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer footer-slim">
+      <div class="container">
+        <div class="footer-bottom footer-bottom-flat">
+          <p class="fine">
+            이 화면은 안전본부 내부용입니다. 신고자 이름과 연락처가 함께 보이므로
+            화면을 켜둔 채 자리를 비우지 마세요.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/config.js"></script>
+    <script src="assets/auth.js"></script>
+    <script src="assets/app.js"></script>
+    <script src="assets/board.js"></script>
+    <script src="assets/mypage.js"></script>
+    <script src="assets/notices.js"></script>
+    <script src="assets/admin.js"></script>
+  </body>
+</html>

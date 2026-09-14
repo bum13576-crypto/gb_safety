@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>안전본부</title>
+    <meta
+      name="description"
+      content="기업을 선택하고 들어오세요. 안전신문고는 이름을 밝히지 않아도 접수됩니다."
+    />
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body class="gate-body">
+    <main class="gate">
+      <div class="gate-card">
+        <div class="gate-brand">
+          <svg
+            class="brand-mark"
+            viewBox="0 0 24 24"
+            fill="#cc785c"
+            aria-hidden="true"
+          >
+            <rect x="10.3" y="2" width="3.4" height="20" rx="1.7" />
+            <rect x="2" y="10.3" width="20" height="3.4" rx="1.7" />
+            <g transform="rotate(45 12 12)">
+              <rect x="10.7" y="5" width="2.6" height="14" rx="1.3" />
+              <rect x="5" y="10.7" width="14" height="2.6" rx="1.3" />
+            </g>
+          </svg>
+          <span class="gate-brandname">안전본부</span>
+        </div>
+
+        <!-- ① 기업과 구분 고르기 -->
+        <section class="gate-step" data-step="pick">
+          <h1 class="gate-title">어디에서 오셨습니까</h1>
+
+          <div class="field">
+            <label class="field-label" for="gate-company">기업</label>
+            <select class="select" id="gate-company" data-company>
+              <option value="">불러오는 중…</option>
+            </select>
+            <p class="field-error" data-err="pick" hidden></p>
+          </div>
+
+          <p class="gate-sublabel">구분</p>
+          <div class="gate-roles">
+            <button class="gate-role" type="button" data-pick="worker">
+              <strong>근로자</strong>
+              <span>위험을 신고하고 자료를 봅니다</span>
+            </button>
+            <button class="gate-role" type="button" data-pick="admin">
+              <strong>관리자</strong>
+              <span>접수된 신고를 관리합니다</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- ② 근로자 — 익명이냐 로그인이냐 -->
+        <section class="gate-step" data-step="worker" hidden>
+          <p class="gate-where" data-where></p>
+          <h1 class="gate-title">어떻게 이용하시겠습니까</h1>
+
+          <button class="btn btn-primary btn-lg btn-block" type="button" data-go-anon>
+            익명으로 신고하기
+          </button>
+          <p class="gate-note">
+            이름을 밝히지 않아도 접수됩니다. 접속코드 없이 바로 쓰실 수 있습니다.
+          </p>
+
+          <p class="gate-or"><span>또는</span></p>
+
+          <button class="btn btn-secondary btn-block" type="button" data-go-login>
+            로그인
+          </button>
+          <p class="gate-note">
+            공지사항 · 교육일정 · 자료를 보시려면 로그인하세요.
+          </p>
+        </section>
+
+        <!-- ③ 기업 접속코드 -->
+        <section class="gate-step" data-step="code" hidden>
+          <p class="gate-where" data-where></p>
+          <h1 class="gate-title">접속코드를 넣어 주세요</h1>
+          <p class="gate-note gate-note-top">
+            회사 관리자에게 받으신 코드입니다. 이 PC에서는 한 번만 넣으면 되고,
+            나중에 코드가 바뀌면 그때 다시 여쭙습니다.
+          </p>
+
+          <form data-form-code novalidate>
+            <div class="field">
+              <label class="field-label" for="gate-code">접속코드</label>
+              <input
+                class="input gate-codeinput"
+                id="gate-code"
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                data-code
+              />
+              <p class="field-error" data-err="code" hidden></p>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit" data-submit-code>
+              확인
+            </button>
+          </form>
+        </section>
+
+        <!-- ④ 로그인 -->
+        <section class="gate-step" data-step="login" hidden>
+          <p class="gate-where" data-where></p>
+          <h1 class="gate-title" data-login-title>로그인</h1>
+
+          <form data-form-login novalidate>
+            <div class="field" data-only="admin owner">
+              <label class="field-label" for="gate-id">아이디</label>
+              <input
+                class="input"
+                id="gate-id"
+                type="text"
+                autocomplete="username"
+                spellcheck="false"
+                data-loginid
+              />
+            </div>
+
+            <div class="field" data-only="worker">
+              <label class="field-label" for="gate-name">이름</label>
+              <input class="input" id="gate-name" type="text" data-name />
+            </div>
+
+            <div class="field" data-only="worker">
+              <label class="field-label" for="gate-birth">생년월일</label>
+              <input class="input" id="gate-birth" type="date" min="1900-01-01" max="2099-12-31" data-birth />
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="gate-pw">비밀번호</label>
+              <input
+                class="input"
+                id="gate-pw"
+                type="password"
+                autocomplete="current-password"
+                data-pw
+              />
+              <p class="field-error" data-err="login" hidden></p>
+            </div>
+
+            <button class="btn btn-primary btn-block" type="submit" data-submit-login>
+              로그인
+            </button>
+          </form>
+        </section>
+
+        <div class="gate-foot">
+          <button class="gate-link" type="button" data-back hidden>
+            ← 처음으로
+          </button>
+          <div class="gate-foot-end">
+            <a class="gate-link" href="join.html">회원가입 신청</a>
+            <button class="gate-link gate-link-quiet" type="button" data-owner>
+              메인 관리자
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <p class="gate-contact">
+        서버 문의 · ADMIN &nbsp;·&nbsp;
+        <a href="tel:010-9229-0533">010-9229-0533</a> &nbsp;·&nbsp;
+        <a href="mailto:bum13576@gmail.com">bum13576@gmail.com</a>
+      </p>
+    </main>
+
+    <script src="assets/config.js"></script>
+    <script src="assets/auth.js"></script>
+    <script src="assets/start.js"></script>
+  </body>
+</html>

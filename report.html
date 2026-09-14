@@ -1,0 +1,768 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>안전신문고 | 안전본부</title>
+    <meta
+      name="description"
+      content="아차사고, 시설개선, 안전개선제안을 한 곳에서 접수합니다. 이름을 밝히지 않아도 되며, 접수 즉시 해당 부서 관리감독자에게 전달됩니다."
+    />
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+    <div class="alertbar">
+      <div class="container">
+        <span class="alertbar-label">
+          <span class="alertbar-dot" aria-hidden="true"></span>
+          <span>사고 발생 시</span>
+        </span>
+        <span data-site="contact">안전관리자</span>
+        <span class="alertbar-spacer"
+          >말하지 않으면 변하지 않습니다</span
+        >
+      </div>
+    </div>
+
+    <header class="header">
+      <div class="container">
+        <a class="brand" href="index.html">
+          <svg class="brand-mark" viewBox="0 0 24 24" fill="#cc785c" aria-hidden="true">
+            <rect x="10.3" y="2" width="3.4" height="20" rx="1.7" />
+            <rect x="2" y="10.3" width="20" height="3.4" rx="1.7" />
+            <g transform="rotate(45 12 12)">
+              <rect x="10.7" y="5" width="2.6" height="14" rx="1.3" />
+              <rect x="5" y="10.7" width="14" height="2.6" rx="1.3" />
+            </g>
+          </svg>
+          <span class="brand-name" data-site="portal">안전본부</span>
+        </a>
+
+        <nav class="nav" aria-label="주요 메뉴">
+          <a
+            class="nav-link"
+            href="report.html"
+            aria-current="page"
+            >안전신문고</a
+          >
+          <a class="nav-link" href="history.html">내 신고 이력</a>
+          <a class="nav-link" href="#" data-soon
+            >작업허가</a
+          >
+          <a class="nav-link" href="#" data-soon
+            >교육이수</a
+          >
+          <a class="nav-link" href="#" data-soon>MSDS</a>
+        </nav>
+
+
+        <div class="header-end" data-header-end></div>
+
+        <button
+          class="hamburger"
+          type="button"
+          data-menu-toggle
+          aria-expanded="false"
+          aria-controls="mobile-sheet"
+          aria-label="메뉴 열기"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="mobile-sheet" id="mobile-sheet" data-menu-sheet>
+      <nav aria-label="모바일 메뉴">
+        <a href="report.html">안전신문고</a>
+        <a href="history.html">내 신고 이력</a>
+        <a href="#" data-soon>작업허가</a>
+        <a href="#" data-soon>교육이수</a>
+        <a href="#" data-soon>MSDS</a>
+      </nav>
+      <div class="mobile-sheet-foot" data-mobile-foot></div>
+    </div>
+
+    <main id="main">
+      <!-- 작성 화면 -->
+      <div data-form-view>
+        <div class="page-head">
+          <div class="container">
+            <nav class="breadcrumb" aria-label="현재 위치">
+              <a href="index.html">홈</a>
+              <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                <path d="M4.5 2.5L8 6l-3.5 3.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>안전신문고</span>
+            </nav>
+            <h1 class="display-lg">안전신문고</h1>
+          </div>
+        </div>
+
+        <div class="container">
+          <!-- 어느 기업으로 접수되는지. 익명 신고자는 첫 화면에서 고른 기업입니다. -->
+          <div class="company-bar">
+            <div class="company-bar-main">
+              <span class="company-bar-label">
+                신고 대상 사업장 <span class="field-req">필수</span>
+              </span>
+              <strong class="company-bar-name" data-company-name>확인 중…</strong>
+            </div>
+            <a class="company-bar-change" href="start.html">다른 기업 선택</a>
+          </div>
+          <p class="company-bar-note">
+            소속 기업이 맞는지 확인해 주세요. 다른 기업으로 접수하면 그 기업
+            담당자에게 전달되어, 우리 사업장에서는 조치가 이루어지지 않습니다.
+          </p>
+
+          <div class="form-layout">
+            <!-- 본문 폼 -->
+            <form id="report-form" novalidate>
+              <!-- 0. 유형 -->
+              <fieldset class="formblock" data-block="0">
+                <legend class="formblock-legend formblock-legend-solo">
+                  무엇을 알리시겠습니까
+                </legend>
+
+                <div class="typegrid" role="radiogroup" aria-label="알릴 유형">
+                  <label class="typecard">
+                    <input type="radio" name="rtype" value="near" />
+                    <span class="typecard-box">
+                      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                        <path d="M16 5L29 27H3L16 5z" stroke-linejoin="round" />
+                        <path d="M16 13v6" stroke-linecap="round" />
+                        <circle cx="16" cy="22.8" r="1" fill="currentColor" stroke="none" />
+                      </svg>
+                      <strong>아차사고</strong>
+                      <span>다칠 뻔했습니다</span>
+                    </span>
+                  </label>
+
+                  <label class="typecard">
+                    <input type="radio" name="rtype" value="fac" />
+                    <span class="typecard-box">
+                      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                        <path
+                          d="M20.5 4.5a6.5 6.5 0 00-8.2 8.2L4.6 20.4a2.6 2.6 0 003.7 3.7l7.7-7.7a6.5 6.5 0 008.2-8.2L20.6 11.6 17 11l-.6-3.6 4.1-2.9z"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      <strong>시설개선</strong>
+                      <span>고장났거나 위험한 곳이 있습니다</span>
+                    </span>
+                  </label>
+
+                  <label class="typecard">
+                    <input type="radio" name="rtype" value="sug" />
+                    <span class="typecard-box">
+                      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                        <path
+                          d="M16 3.5a8.5 8.5 0 00-5 15.4V23h10v-4.1a8.5 8.5 0 00-5-15.4z"
+                          stroke-linejoin="round"
+                        />
+                        <path d="M12.5 26.5h7M13.5 29h5" stroke-linecap="round" />
+                      </svg>
+                      <strong>안전개선제안</strong>
+                      <span>이렇게 하면 더 안전하겠습니다</span>
+                    </span>
+                  </label>
+                </div>
+                <p class="field-error" data-error-for="rtype"></p>
+              </fieldset>
+
+              <!-- 1. 자세히 -->
+              <fieldset class="formblock" data-block="1">
+                <legend class="formblock-legend formblock-legend-solo">
+                  자세히 알려주세요
+                </legend>
+
+                <!-- 아차사고용 위험 유형 -->
+                <div class="field" data-when="near">
+                  <span class="field-label">
+                    <span>위험 유형</span>
+                    <span class="field-req">필수</span>
+                  </span>
+                  <div class="choice-grid choice-grid-3" role="radiogroup" aria-label="위험 유형">
+                    <label class="choice">
+                      <input type="radio" name="hazard" value="fall" />
+                      <span class="choice-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                          <path d="M12 3v11" stroke-linecap="round" />
+                          <path d="M8 10.5l4 4 4-4" stroke-linecap="round" stroke-linejoin="round" />
+                          <path d="M3.5 19.5h17" stroke-linecap="round" />
+                        </svg>
+                        <span>추락·낙하물·전도</span>
+                      </span>
+                    </label>
+
+                    <label class="choice">
+                      <input type="radio" name="hazard" value="caught" />
+                      <span class="choice-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                          <path d="M3 4.5v15" stroke-linecap="round" />
+                          <path d="M21 4.5v15" stroke-linecap="round" />
+                          <path d="M7 12h4M17 12h-4" stroke-linecap="round" />
+                          <path d="M9.5 9.5L12 12l-2.5 2.5M14.5 9.5L12 12l2.5 2.5" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <span>끼임·부딪힘·맞음</span>
+                      </span>
+                    </label>
+
+                    <label class="choice">
+                      <input type="radio" name="hazard" value="fire" />
+                      <span class="choice-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                          <path d="M12 2.5s5.5 5 5.5 9.5a5.5 5.5 0 01-11 0c0-2 1-3.5 1-3.5s.5 1.8 2 2.5c0-3 2.5-6 2.5-8.5z" stroke-linejoin="round" />
+                        </svg>
+                        <span>감전·화재·폭발</span>
+                      </span>
+                    </label>
+
+                    <label class="choice">
+                      <input type="radio" name="hazard" value="chemical" />
+                      <span class="choice-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                          <path d="M12 2.8a5.6 5.6 0 00-3.3 10.1v2.3h6.6v-2.3A5.6 5.6 0 0012 2.8z" stroke-linejoin="round" />
+                          <circle cx="9.9" cy="8.4" r="1.35" fill="currentColor" stroke="none" />
+                          <circle cx="14.1" cy="8.4" r="1.35" fill="currentColor" stroke="none" />
+                          <path d="M6.3 17.8l11.4 3.4M17.7 17.8L6.3 21.2" stroke-linecap="round" />
+                        </svg>
+                        <span>화학물질·유해물질·소음</span>
+                      </span>
+                    </label>
+
+                    <label class="choice">
+                      <input type="radio" name="hazard" value="heavy" />
+                      <span class="choice-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                          <path d="M4 3.5h16" stroke-linecap="round" />
+                          <path d="M12 3.5v4" stroke-linecap="round" />
+                          <path d="M12 7.5L6.2 12M12 7.5l5.8 4.5" stroke-linecap="round" />
+                          <rect x="5" y="12" width="14" height="7.5" rx="1" />
+                        </svg>
+                        <span>중량물</span>
+                      </span>
+                    </label>
+
+                    <label class="choice">
+                      <input type="radio" name="hazard" value="etc" />
+                      <span class="choice-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                          <circle cx="6.5" cy="12" r="1.4" fill="currentColor" stroke="none" />
+                          <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none" />
+                          <circle cx="17.5" cy="12" r="1.4" fill="currentColor" stroke="none" />
+                        </svg>
+                        <span>기타</span>
+                      </span>
+                    </label>
+                  </div>
+                  <p class="field-error" data-error-for="hazard"></p>
+                </div>
+
+                <!-- 시설개선용 위험 유형 -->
+                <div class="field" data-when="fac">
+                  <span class="field-label">
+                    <span>위험 유형</span>
+                    <span class="field-req">필수</span>
+                  </span>
+                  <div class="choice-grid" role="radiogroup" aria-label="위험 유형">
+                    <label class="choice">
+                      <input type="radio" name="hazard" value="safety-facility" />
+                      <span class="choice-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                          <path d="M3 7.5h18M3 13h18" stroke-linecap="round" />
+                          <path d="M6.5 7.5v12M17.5 7.5v12" stroke-linecap="round" />
+                          <path d="M3 19.5h18" stroke-linecap="round" />
+                        </svg>
+                        <span>안전시설</span>
+                      </span>
+                    </label>
+
+                    <label class="choice">
+                      <input type="radio" name="hazard" value="welfare" />
+                      <span class="choice-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                          <path d="M12 2.5v4" stroke-linecap="round" />
+                          <path d="M5.5 11.5a6.5 6.5 0 0113 0z" stroke-linejoin="round" />
+                          <path d="M8 15v1.8M12 15v3.2M16 15v1.8" stroke-linecap="round" />
+                        </svg>
+                        <span>복지시설</span>
+                      </span>
+                    </label>
+
+                    <label class="choice">
+                      <input type="radio" name="hazard" value="building" />
+                      <span class="choice-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                          <path d="M4.5 20V7.5L12 3.5l7.5 4V20" stroke-linejoin="round" />
+                          <path d="M2.5 20h19" stroke-linecap="round" />
+                          <rect x="9.5" y="13" width="5" height="7" />
+                        </svg>
+                        <span>건축물</span>
+                      </span>
+                    </label>
+
+                    <label class="choice">
+                      <input type="radio" name="hazard" value="etc" />
+                      <span class="choice-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                          <circle cx="6.5" cy="12" r="1.4" fill="currentColor" stroke="none" />
+                          <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none" />
+                          <circle cx="17.5" cy="12" r="1.4" fill="currentColor" stroke="none" />
+                        </svg>
+                        <span>기타</span>
+                      </span>
+                    </label>
+                  </div>
+                  <p class="field-error" data-error-for="hazard"></p>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="situation">
+                    <span>자세한 내용</span>
+                    <span class="field-req">필수</span>
+                  </label>
+                  <p class="field-hint">
+                    무엇을, 왜, 어떻게 되었는지 순서대로 적으면 충분합니다.
+                  </p>
+                  <textarea
+                    class="textarea"
+                    id="situation"
+                    name="situation"
+                    maxlength="1000"
+                  ></textarea>
+                  <p class="char-count"><span data-count>0</span> / 1,000</p>
+                  <p class="field-error"></p>
+                </div>
+
+                <div class="field">
+                  <span class="field-label">사진 첨부</span>
+                  <p class="field-hint">
+                    현장 사진이 있으면 조치가 빨라집니다. 없어도 접수됩니다. 최대
+                    5장, 장당 10MB까지.
+                  </p>
+                  <div
+                    class="dropzone"
+                    data-dropzone
+                    role="button"
+                    tabindex="0"
+                    aria-label="사진 첨부하기"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                      <path d="M12 16V4" stroke-linecap="round" />
+                      <path d="M8 7.5L12 3.5l4 4" stroke-linecap="round" stroke-linejoin="round" />
+                      <path d="M3.5 15v4a1.5 1.5 0 001.5 1.5h14a1.5 1.5 0 001.5-1.5v-4" stroke-linecap="round" />
+                    </svg>
+                    <p class="dropzone-main">
+                      사진을 끌어다 놓거나 눌러서 선택
+                    </p>
+                    <p class="fine">JPG, PNG, HEIC</p>
+                    <input type="file" accept="image/*" multiple hidden data-fileinput />
+                  </div>
+                  <div class="filelist" data-filelist></div>
+                </div>
+              </fieldset>
+
+              <!-- 2. 어디 -->
+              <fieldset class="formblock" data-block="2">
+                <legend class="formblock-legend formblock-legend-solo">
+                  어디입니까
+                </legend>
+
+                <div class="field-row">
+                  <div class="field">
+                    <label class="field-label" for="building">장소</label>
+                    <select class="select" id="building" name="building">
+                      <option value="">
+                        공장동을 선택하세요
+                      </option>
+                      <option value="material">소재동</option>
+                      <option value="machining">가공동</option>
+                      <option value="welfare">복지동</option>
+                      <option value="security">경비동</option>
+                      <option value="etc">기타</option>
+                    </select>
+                    <p class="field-error"></p>
+                  </div>
+
+                  <div class="field">
+                    <label class="field-label" for="floor"
+                      >층·구역</label
+                    >
+                    <input
+                      class="input"
+                      id="floor"
+                      name="floor"
+                      placeholder="예) 1층 중자반"
+                    />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="spot"
+                    >세부 위치</label
+                  >
+                  <p class="field-hint">
+                    설비 번호나 라인 이름을 적으면 관리감독자가 바로 찾아갑니다.
+                  </p>
+                  <input
+                    class="input"
+                    id="spot"
+                    name="spot"
+                    placeholder="예) 3번 컨베이어 하부 점검구"
+                  />
+                </div>
+
+                <div class="field-row" data-when="near fac">
+                  <div class="field">
+                    <label class="field-label" for="date" data-date-label>
+                      발생일
+                    </label>
+                    <input class="input" type="date" id="date" name="date" min="1900-01-01" max="2099-12-31" />
+                    <p class="field-error"></p>
+                  </div>
+
+                  <div class="field" data-when="near">
+                    <label class="field-label" for="time"
+                      >발생 시각</label
+                    >
+                    <input class="input" type="time" id="time" name="time" />
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- 3. 위험도 -->
+              <fieldset class="formblock" data-block="3" data-when="near fac">
+                <legend class="formblock-legend">
+                  얼마나 급합니까
+                </legend>
+                <p class="formblock-note">
+                  느낀 대로 고르면 됩니다. 등급은 담당 관리자가 검토 후 조정하며,
+                  조정되어도 신고자에게 불이익은 없습니다.
+                </p>
+
+                <div class="field">
+                  <span class="field-label">
+                    <span>위험등급</span>
+                    <span class="field-req">필수</span>
+                  </span>
+                  <div class="grade-list" role="radiogroup" aria-label="위험등급">
+                    <label class="grade grade-a">
+                      <input type="radio" name="grade" value="A" />
+                      <span class="grade-box">
+                        <span class="grade-mark" aria-hidden="true">A</span>
+                        <span class="grade-text">
+                          <strong>지금 당장 조치해야 합니다</strong>
+                          <span>
+                            그대로 두면 오늘이나 내일 누군가 크게 다칠 수
+                            있습니다.
+                          </span>
+                        </span>
+                      </span>
+                    </label>
+
+                    <label class="grade grade-b">
+                      <input type="radio" name="grade" value="B" />
+                      <span class="grade-box">
+                        <span class="grade-mark" aria-hidden="true">B</span>
+                        <span class="grade-text">
+                          <strong>계획을 세워 고쳐야 합니다</strong>
+                          <span>
+                            당장 위험하지는 않지만 방치하면 사고로 이어집니다.
+                          </span>
+                        </span>
+                      </span>
+                    </label>
+
+                    <label class="grade grade-c">
+                      <input type="radio" name="grade" value="C" />
+                      <span class="grade-box">
+                        <span class="grade-mark" aria-hidden="true">C</span>
+                        <span class="grade-text">
+                          <strong>개선하면 더 안전해집니다</strong>
+                          <span>
+                            불편하거나 위험 소지가 있는 수준입니다.
+                          </span>
+                        </span>
+                      </span>
+                    </label>
+                  </div>
+                  <p class="field-error" data-error-for="grade"></p>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="suggestion"
+                    >이렇게 하면 좋겠습니다</label
+                  >
+                  <textarea
+                    class="textarea textarea-short"
+                    id="suggestion"
+                    name="suggestion"
+                    maxlength="500"
+                    placeholder="예) 커버 인터록을 점검하고, 점검 중에는 전원 차단 표찰을 걸도록 했으면 합니다."
+                  ></textarea>
+                </div>
+              </fieldset>
+
+              <!-- 4. 신고자 -->
+              <fieldset class="formblock" data-block="4">
+                <legend class="formblock-legend formblock-legend-solo">
+                  누가 알리십니까
+                </legend>
+
+                <div class="field">
+                  <div class="switch-row">
+                    <span class="switch">
+                      <input type="checkbox" id="anon" name="anon" />
+                      <label class="switch-track" for="anon">
+                        <span class="sr-only"
+                          >익명으로 접수</span
+                        >
+                      </label>
+                    </span>
+                    <span class="switch-text">
+                      <strong>익명으로 접수합니다</strong>
+                      <span data-anon-note>
+                        이름과 소속을 남기지 않습니다. 처리 결과는 접수번호로만
+                        확인할 수 있고, 담당자가 추가로 물어볼 수 없습니다.
+                      </span>
+                    </span>
+                  </div>
+                </div>
+
+                <div data-reporter-fields>
+                  <div class="field-row field-row-3">
+                    <div class="field">
+                      <label class="field-label" for="reporter-team"
+                        >소속</label
+                      >
+                      <input
+                        class="input"
+                        id="reporter-team"
+                        name="reporterTeam"
+                        placeholder="예) 생산1팀"
+                      />
+                    </div>
+
+                    <div class="field">
+                      <label class="field-label" for="reporter-name">이름</label>
+                      <input
+                        class="input"
+                        id="reporter-name"
+                        name="reporterName"
+                        autocomplete="name"
+                      />
+                    </div>
+
+                    <div class="field">
+                      <label class="field-label field-label-split" for="reporter-tel">
+                        <span>연락처</span>
+                        <span class="field-note"
+                          >처리 결과를 문자로 받습니다.</span
+                        >
+                      </label>
+                      <input
+                        class="input"
+                        id="reporter-tel"
+                        name="reporterTel"
+                        type="tel"
+                        inputmode="tel"
+                        placeholder="010-0000-0000"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="form-submit">
+                <p class="fine">
+                  제출하면 해당 사업장 안전관리자에게 즉시 전달됩니다.
+                  접수번호는 제출 직후 화면에 표시됩니다.
+                </p>
+                <button class="btn btn-secondary" type="reset">
+                  지우기
+                </button>
+                <button class="btn btn-primary btn-lg" type="submit">
+                  제출하기
+                </button>
+              </div>
+            </form>
+
+            <!-- 사이드 -->
+            <aside class="form-aside">
+              <div class="card">
+                <p class="aside-title">작성 순서</p>
+                <ol class="steps" data-steps>
+                  <li data-step="0" class="active">알릴 내용</li>
+                  <li data-step="1">자세한 내용</li>
+                  <li data-step="2">어디인지</li>
+                  <li data-step="3" data-when="near fac">
+                    얼마나 급한지
+                  </li>
+                  <li data-step="4">누가 알리는지</li>
+                </ol>
+              </div>
+
+              <div class="card card-cream">
+                <p class="aside-title">접수 후에는</p>
+                <ol class="flow">
+                  <li>
+                    <strong>즉시</strong>
+                    <span
+                      >사업장 안전관리자에게 알림이 갑니다</span
+                    >
+                  </li>
+                  <li>
+                    <strong>당일</strong>
+                    <span
+                      >A등급은 현장 확인 후 필요시 작업을 중지합니다</span
+                    >
+                  </li>
+                  <li>
+                    <strong>2주 이내</strong>
+                    <span>조치 계획과 결과를 회신합니다</span>
+                  </li>
+                </ol>
+              </div>
+
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <!-- 접수 완료 화면 -->
+      <div class="container" data-receipt-view hidden>
+        <div class="receipt">
+          <div class="receipt-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+
+          <h1 class="display-md">접수되었습니다</h1>
+          <p class="lede lede-center">
+            알려주셔서 고맙습니다. 방금 접수된 내용은 해당 부서 관리감독자와
+            사업장 안전관리자에게 전달되었습니다.
+          </p>
+
+          <div class="receipt-no">
+            <p class="receipt-no-label">접수번호</p>
+            <p class="receipt-no-value" data-receipt-no>NM-2026-0912-0035</p>
+            <p class="fine receipt-hint" data-receipt-hint>
+              이 번호로 처리 진행 상황을 확인할 수 있습니다.
+            </p>
+          </div>
+
+          <p class="fine receipt-sync" data-receipt-sync hidden></p>
+
+          <ul class="receipt-next">
+            <li>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <circle cx="8" cy="8" r="6.2" />
+                <path d="M8 4.5V8l2.3 1.6" stroke-linecap="round" />
+              </svg>
+              <span data-receipt-sla>2주 이내에 조치 계획과 결과를 회신합니다.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <rect x="2" y="3.5" width="12" height="9" rx="1.5" />
+                <path d="M2.5 5l5.5 4 5.5-4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span
+                >같은 문제가 다시 보이면 다시 알려주세요. 중복 접수도 기록에
+                남습니다.</span
+              >
+            </li>
+          </ul>
+
+          <div class="btn-row btn-row-center">
+            <a class="btn btn-primary" href="index.html"
+              >홈으로</a
+            >
+            <button
+              class="btn btn-secondary"
+              type="button"
+              data-report-again
+            >
+              하나 더 작성
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer footer-slim">
+      <div class="container">
+        <div class="footer-bottom footer-bottom-flat">
+          <p class="footer-legal">
+            <span>개인정보 처리방침</span>
+            <span>제보자 보호 규정</span>
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <div class="modal" data-login-modal role="dialog" aria-modal="true" aria-labelledby="login-title">
+      <div class="modal-panel">
+        <div class="modal-head">
+          <h2 id="login-title">로그인</h2>
+          <p>
+            작업허가 신청과 교육이수 확인에는 본인 확인이 필요합니다. 안전신문고
+            접수와 MSDS 열람은 로그인 없이 이용할 수 있습니다.
+          </p>
+        </div>
+
+        <form novalidate>
+          <div class="field">
+            <label class="field-label" for="login-empno">사번</label>
+            <input
+              class="input"
+              id="login-empno"
+              name="empno"
+              inputmode="numeric"
+              autocomplete="username"
+              maxlength="6"
+              placeholder="숫자 6자리"
+            />
+            <p class="field-error"></p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="login-name">이름</label>
+            <input
+              class="input"
+              id="login-name"
+              name="name"
+              autocomplete="name"
+              placeholder="홍길동"
+            />
+            <p class="field-error"></p>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-primary" type="submit">
+              로그인
+            </button>
+            <button class="btn btn-ghost" type="button" data-close-login>
+              닫기
+            </button>
+          </div>
+
+          <p class="modal-demo">
+            시연용 화면입니다. 실제 인증 서버와 연결되어 있지 않으며, 숫자 6자리
+            사번과 이름을 넣으면 통과합니다. 입력한 정보는 이 브라우저에만
+            저장됩니다.
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <script src="assets/config.js"></script>
+    <script src="assets/auth.js"></script>
+    <script src="assets/tel.js"></script>
+    <script src="assets/app.js"></script>
+    <script src="assets/mypage.js"></script>
+    <script src="assets/report.js"></script>
+  </body>
+</html>
