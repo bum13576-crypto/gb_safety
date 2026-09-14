@@ -308,6 +308,40 @@ table {
   color: var(--on-dark);
 }
 
+/* 검은 밴드(하인리히 법칙)는 본문이 아니라 곁들이는 설명입니다.
+   제목·글·여백을 본문보다 한 단계 작게 잡아 덩어리 전체를 줄입니다.
+   점 그래프 크기는 .ratio-field의 max-width가 따로 정합니다.
+   이 밴드는 index.html 맨 아래 한 곳에만 씁니다. */
+.section.band-dark {
+  padding-block: 56px;
+}
+
+/* 글과 점 그래프는 한 덩어리로 붙여서 가운데에 놓습니다.
+   반반으로 나누면(1fr 1fr) 글은 왼쪽 끝, 그래프는 오른쪽 끝에 붙고
+   가운데가 텅 빕니다. 두 칸의 너비를 직접 정하고 남는 자리를 양옆으로
+   보내야 둘이 붙어 보입니다. */
+.band-dark .hero-grid {
+  grid-template-columns: minmax(0, 420px) 360px;
+  justify-content: center;
+  gap: 56px;
+}
+
+.band-dark .display-lg {
+  font-size: clamp(21px, 2.1vw, 28px);
+}
+
+/* 글줄 길이는 위 칸 너비가 정합니다. 여기에 max-width를 다시 걸면
+   칸 안에서 글이 또 한 번 줄어들어 그래프와 사이가 벌어집니다. */
+.band-dark .lede {
+  font-size: 14.5px;
+  line-height: 1.65;
+  max-width: none;
+}
+
+.band-dark .lede-next {
+  margin-top: 14px;
+}
+
 .rule {
   border: 0;
   border-top: 1px solid var(--hairline);
@@ -539,21 +573,24 @@ table {
 }
 
 /* Hamburger */
+/* display:none은 그대로 두어야 합니다. 넓은 화면에서는 위쪽 메뉴가 보이므로
+   햄버거를 숨기고, 900px 이하에서만 display:grid로 켭니다(맨 아래 미디어쿼리). */
 .hamburger {
   display: none;
-  width: 38px;
-  height: 38px;
+  width: 32px;
+  height: 31px;
   border: 1px solid var(--hairline);
   border-radius: var(--r-md);
   background: var(--surface-white);
   cursor: pointer;
-  padding: 0;
+  padding: 2px;
   place-items: center;
 }
 
 .hamburger span {
   display: block;
-  width: 15px;
+  /* 네모(32×31)와 줄 폭 12px 모두 사용자가 정한 값입니다. */
+  width: 12px;
   height: 1.5px;
   background: var(--ink);
   margin: 3px auto;
@@ -1103,10 +1140,13 @@ table {
 /* ============================================================
    Heinrich ratio field — 330 marks at true proportion
    ============================================================ */
+/* 칸 하나의 크기는 max-width가 정합니다. 칸 수(22)로 나눈 몫이 한 변입니다.
+   360px이면 한 변이 약 12px입니다. 더 작게 하려면 이 숫자만 줄이세요. */
 .ratio-field {
   display: grid;
   grid-template-columns: repeat(22, 1fr);
-  gap: 5px;
+  gap: 4px;
+  max-width: 360px;
 }
 
 .ratio-field i {
@@ -1127,10 +1167,10 @@ table {
 }
 
 .ratio-legend {
-  margin: var(--s-lg) 0 0;
+  margin: var(--s-md) 0 0;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--s-lg);
+  gap: var(--s-md);
 }
 
 .ratio-legend div {
@@ -1142,22 +1182,22 @@ table {
 .ratio-legend dt {
   display: flex;
   align-items: center;
-  gap: 7px;
-  font-size: 13px;
+  gap: 6px;
+  font-size: 12px;
   color: var(--on-dark-soft);
 }
 
 .ratio-legend dd {
   margin: 0;
   font-family: var(--serif);
-  font-size: 19px;
+  font-size: 16px;
   color: var(--on-dark);
   letter-spacing: -0.02em;
 }
 
 .ratio-key {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 1.5px;
   background: #3a3733;
   flex-shrink: 0;
@@ -2624,6 +2664,40 @@ legend.formblock-legend-solo {
 }
 
 /* ---- 목록 ---- */
+
+/* 표를 옆으로 밀 수 있다는 표시입니다. app.js의 initTableScroll()이
+   .admin-tablewrap 바깥에 .tablescroll 상자를 씌우고 화살표를 넣습니다.
+   끝까지 밀면 .show가 떨어져 사라집니다. */
+.tablescroll {
+  position: relative;
+}
+
+.tablescroll-hint {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  display: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--surface-white);
+  box-shadow: 0 0 0 1px var(--hairline);
+  color: var(--muted-soft);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.tablescroll-hint.show {
+  display: grid;
+}
+
+.tablescroll-hint svg {
+  width: 12px;
+  height: 12px;
+}
+
 .admin-tablewrap {
   overflow-x: auto;
   border: 1px solid var(--hairline);
@@ -3300,6 +3374,12 @@ button.userchip:hover {
     position: static;
     order: -1;
   }
+  /* 좁은 화면에서는 '접수 후에는' 카드가 폼 안(연락처 아래)으로 들어옵니다.
+     report.js의 initFlowCard()가 옮깁니다. 제출 줄의 윗 구분선과 붙지
+     않도록 그만큼 아래를 띄웁니다. */
+  #report-form > [data-flow-card] {
+    margin-bottom: var(--s-xl);
+  }
   .grid-4 {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -3332,6 +3412,27 @@ button.userchip:hover {
   .hero-grid {
     grid-template-columns: 1fr;
     gap: var(--s-xl);
+  }
+  /* 다른 칸은 좁아지면 위아래로 쌓이지만, 검은 밴드만은 글과 점 그래프가
+     끝까지 좌우로 나란히 섭니다(사용자 지정). 그래서 위 .hero-grid의
+     한 줄 배치를 여기서 되돌립니다. 점 그래프 폭은 .ratio-field가 정하므로
+     오른쪽 칸은 auto로 두어 그만큼만 차지하게 합니다. */
+  .band-dark .hero-grid {
+    grid-template-columns: minmax(0, 380px) 220px;
+    justify-content: center;
+    gap: var(--s-xl);
+    align-items: start;
+  }
+  /* 오른쪽 칸 너비는 위에 적힌 숫자가 정하고, 점 그래프는 그 폭에 맞춥니다.
+     auto로 두면 아래 범례("아차사고 300 · 경상해 29 …")가 한 줄로 펴지려고
+     칸을 넓게 벌려서 왼쪽 글이 4~5글자로 찌그러집니다. 한 번 겪었습니다. */
+  .ratio-field {
+    grid-template-columns: repeat(18, 1fr);
+    gap: 3px;
+    max-width: 220px;
+  }
+  .section.band-dark {
+    padding-block: 36px;
   }
   .hero {
     padding-block: 48px 64px;
@@ -3394,9 +3495,44 @@ button.userchip:hover {
   .choice-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+  /* 휴대폰에서는 글 옆에 나란히 서야 해서 더 줄입니다.
+     14칸 · 폭 120px이면 한 변이 약 7px이고, 높이가 왼쪽 글과 비슷해져
+     검은 틀 아래에 빈자리가 남지 않습니다.
+     폭을 키우면 왼쪽 글자리가 그만큼 좁아집니다. 칸 너비와 같이 고치세요. */
+  .band-dark .hero-grid {
+    grid-template-columns: minmax(0, 1fr) 120px;
+    gap: var(--s-sm);
+  }
   .ratio-field {
-    grid-template-columns: repeat(15, 1fr);
-    gap: 4px;
+    grid-template-columns: repeat(14, 1fr);
+    gap: 2px;
+    max-width: 120px;
+  }
+  /* 밴드가 점 그래프에 맞춰 딱 붙게 위아래 여백도 같이 줄입니다. */
+  .section.band-dark {
+    padding-block: 28px;
+  }
+  .band-dark .display-lg {
+    font-size: 17px;
+    line-height: 1.35;
+  }
+  .band-dark .lede {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .band-dark .lede-next {
+    margin-top: 10px;
+  }
+  .ratio-legend {
+    margin-top: var(--s-sm);
+    gap: var(--s-xs) var(--s-sm);
+  }
+  .ratio-legend dt {
+    font-size: 11px;
+    gap: 5px;
+  }
+  .ratio-legend dd {
+    font-size: 14px;
   }
   .field-row {
     grid-template-columns: 1fr;

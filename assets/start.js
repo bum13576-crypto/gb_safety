@@ -4,8 +4,9 @@
    흐름
    기업 선택 ─┬ 근로자 ─┬ 익명으로 신고 → report.html (코드 불필요)
               │         └ 로그인 → 접속코드 → 로그인 → index.html
-              └ 관리자 ── 접속코드 → 로그인 → manager.html
-   맨 아래 [메인 관리자]는 기업 선택 없이 바로 로그인 → admin.html
+              └ 관리자 ── 접속코드 → 로그인 → index.html
+   맨 아래 [메인 관리자]는 기업 선택 없이 바로 로그인 → index.html
+   세 구분 모두 index.html로 갑니다. 관리 화면은 거기서 들어갑니다.
    ============================================================ */
 
 (function () {
@@ -127,9 +128,11 @@
 
   /* ---------- 이미 로그인되어 있을 때 ---------- */
 
-  function homeFor(role) {
-    if (role === AUTH.ROLE.OWNER) return "admin.html";
-    if (role === AUTH.ROLE.ADMIN) return "manager.html";
+  /* 로그인한 뒤 처음 보는 화면입니다.
+     세 구분 모두 기업 홈(index.html)으로 갑니다. 관리자는 거기서
+     머리말의 [관리자 페이지] 단추나 숫자 카드로 관리 화면에 들어갑니다.
+     구분마다 다른 화면으로 보내지 마세요. 사용자 결정입니다. */
+  function homeFor() {
     return "index.html";
   }
 
@@ -148,7 +151,7 @@
     go.type = "button";
     go.className = "btn btn-primary btn-sm";
     go.textContent = "들어가기";
-    go.addEventListener("click", () => (location.href = homeFor(who.role)));
+    go.addEventListener("click", () => (location.href = homeFor()));
 
     const out = document.createElement("button");
     out.type = "button";
@@ -361,7 +364,7 @@
         }
 
         AUTH.signIn(res.token, res.me);
-        location.href = homeFor(res.me.role);
+        location.href = homeFor();
       },
       function (msg) {
         busy(btn, false);

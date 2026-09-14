@@ -582,9 +582,34 @@
     setTimeout(resetAll, 0);
   });
 
+  /* 좁은 화면에서는 오른쪽 사이드가 폼 위로 통째로 올라갑니다.
+     그러면 '접수 후에는'을 다 읽고 나서야 폼이 시작되고, 정작 다 쓰고 난
+     뒤에는 접수 후 무슨 일이 생기는지가 화면 저 위에 있습니다.
+     그래서 이 카드만 연락처 칸 아래, 제출 단추 위로 옮깁니다.
+     (제출 줄의 윗 선이 그대로 구분선 역할을 합니다.)
+     카드는 하나를 옮겨 쓰는 것이라 문구가 두 벌이 되지 않습니다. */
+  function initFlowCard() {
+    const card = document.querySelector("[data-flow-card]");
+    const submit = form.querySelector(".form-submit");
+    const aside = document.querySelector(".form-aside");
+    if (!card || !submit || !aside) return;
+
+    const narrow = window.matchMedia("(max-width: 900px)");
+    const place = () => {
+      if (narrow.matches) form.insertBefore(card, submit);
+      else aside.appendChild(card);
+    };
+
+    place();
+    // 옛 사파리는 addEventListener를 못 받습니다.
+    if (narrow.addEventListener) narrow.addEventListener("change", place);
+    else narrow.addListener(place);
+  }
+
   /* ---------- 시작 ---------- */
 
   applyPresetType();
   prefill();
   syncType();
+  initFlowCard();
 })();

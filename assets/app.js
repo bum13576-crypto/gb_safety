@@ -175,14 +175,25 @@ function renderMobileFoot() {
   if (!slot) return;
   const user = currentUser();
 
-  slot.innerHTML = user
-    ? `<p class="small muted">${escapeHtml(roleLabel(user.role))} · ${escapeHtml(
-        user.name
-      )} — ${escapeHtml(user.companyName || "")}</p>
-       <button class="btn btn-secondary btn-block" data-mypage>마이페이지</button>
-       <button class="btn btn-ghost btn-block" data-signout>로그아웃</button>`
-    : `<a class="btn btn-secondary btn-block" href="${GATE_PAGE}">로그인</a>
+  if (!user) {
+    slot.innerHTML = `<a class="btn btn-secondary btn-block" href="${GATE_PAGE}">로그인</a>
        <a class="btn btn-primary btn-block" href="report.html">신고하기</a>`;
+    return;
+  }
+
+  // 관리자에게는 마이페이지 위에 관리 화면으로 가는 칸이 하나 더 붙습니다.
+  // 세 칸 모두 같은 모양(btn-ghost)이라 한 덩어리로 읽힙니다.
+  // 한 칸만 다른 모양으로 바꾸지 마세요. 따로 노는 것처럼 보입니다.
+  const back = adminHome(user);
+  slot.innerHTML =
+    `<p class="small muted">${escapeHtml(roleLabel(user.role))} · ${escapeHtml(
+      user.name
+    )} — ${escapeHtml(user.companyName || "")}</p>` +
+    (back
+      ? `<a class="btn btn-ghost btn-block" href="${back}">관리자 페이지</a>`
+      : "") +
+    `<button class="btn btn-ghost btn-block" data-mypage>마이페이지</button>
+     <button class="btn btn-ghost btn-block" data-signout>로그아웃</button>`;
 }
 
 // 로그아웃 단추는 어느 화면에 있든 여기서 한 번에 받습니다.
@@ -198,19 +209,80 @@ function initMobileMenu() {
   const sheet = document.querySelector("[data-menu-sheet]");
   if (!toggle || !sheet) return;
 
+  function close() {
+    sheet.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+  }
+
   toggle.addEventListener("click", () => {
     const open = sheet.classList.toggle("open");
     toggle.setAttribute("aria-expanded", String(open));
     document.body.style.overflow = open ? "hidden" : "";
   });
 
-  sheet.querySelectorAll("a").forEach((a) =>
-    a.addEventListener("click", () => {
-      sheet.classList.remove("open");
-      toggle.setAttribute("aria-expanded", "false");
-      document.body.style.overflow = "";
-    })
-  );
+  /* 메뉴 안에서 무엇을 누르든 창을 닫습니다. 링크만 닫게 해 두었더니
+     마이페이지를 누르면 창이 열린 채로 남아 그 뒤에서 열렸습니다.
+     아래 칸은 나중에 다시 그려지므로 각 단추가 아니라 여기서 한 번에 받습니다. */
+  sheet.addEventListener("click", (e) => {
+    if (e.target.closest("a, button")) close();
+  });
+}
+
+/* ---------- 옆으로 넘기는 표 ---------- */
+
+/* 관리자 화면의 표는 좁은 화면에 다 들어가지 않아 옆으로 밀어야 합니다.
+   밀 수 있다는 표시가 없으면 오른쪽 끝 [처리] 칸이 있는 줄도 모릅니다.
+   그래서 표 오른쪽 위에 작고 연한 화살표를 얹고, 끝까지 밀면 지웁니다.
+
+   화살표는 표와 같이 흘러가면 안 되므로, 넘어가는 칸(.admin-tablewrap)
+   바깥에 자리 잡을 상자를 하나 씌우고 그 모서리에 붙입니다.
+   HTML 아홉 곳에 손대지 않도록 여기서 한 번에 씌웁니다. */
+function initTableScroll() {
+  const wraps = [...document.querySelectorAll(".admin-tablewrap")];
+  if (!wraps.length) return;
+
+  const ARROW =
+    '<span class="tablescroll-hint" aria-hidden="true">' +
+    '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7">' +
+    '<path d="M6 3.5L10.5 8 6 12.5" stroke-linecap="round" stroke-linejoin="round" />' +
+    "</svg></span>";
+
+  wraps.forEach((wrap) => {
+    if (wrap.parentElement.classList.contains("tablescroll")) return;
+    const box = document.createElement("div");
+    box.className = "tablescroll";
+    wrap.parentNode.insertBefore(box, wrap);
+    box.appendChild(wrap);
+    box.insertAdjacentHTML("beforeend", ARROW);
+    wrap.addEventListener("scroll", () => sync(wrap), { passive: true });
+  });
+
+  function sync(wrap) {
+    const hint = wrap.parentElement.querySelector(".tablescroll-hint");
+    if (!hint) return;
+    // 4px은 손가락으로 끝까지 민 뒤 남는 소수점 오차를 넘기려는 여유입니다.
+    const more = wrap.scrollWidth - wrap.clientWidth - wrap.scrollLeft > 4;
+    if (hint.classList.contains("show") !== more) hint.classList.toggle("show", more);
+  }
+
+  const syncAll = () => wraps.forEach(sync);
+  syncAll();
+  window.addEventListener("resize", syncAll);
+
+  /* 표의 줄은 시트에서 내려온 뒤에 그려지고, 탭을 바꾸면 숨어 있던 표가
+     그때 나타납니다. 그 순간마다 다시 재야 하므로 화면 변화를 지켜봅니다.
+     화살표를 붙이고 떼는 일은 값이 달라질 때만 하므로 되돌지 않습니다. */
+  let timer = null;
+  new MutationObserver(() => {
+    clearTimeout(timer);
+    timer = setTimeout(syncAll, 60);
+  }).observe(document.body, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["hidden", "class"],
+  });
 }
 
 /* ---------- field errors ---------- */
@@ -484,5 +556,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initSignOut();
   initUsageChart();
   initRatioField();
+  initTableScroll();
   initPending();
 });
