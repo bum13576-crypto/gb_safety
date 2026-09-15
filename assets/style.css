@@ -3677,13 +3677,84 @@ button.userchip:hover {
   color: var(--muted);
 }
 
-.home-stats {
-  align-items: stretch;
+/* 왼쪽에 인사와 숫자, 오른쪽에 그래프를 나란히 세웁니다.
+   그래프가 한 줄을 다 차지하면 화면에서 너무 큰 자리를 먹습니다. */
+/* 두 줄 × 두 칸입니다.
+     윗줄 — 왼쪽 인사        / 오른쪽 공장 한 줄(그래프 설명)
+     아랫줄 — 왼쪽 숫자 카드 / 오른쪽 그래프
+   아랫줄에 나란히 두었기 때문에 그래프의 위아래 끝이
+   [미개선] 윗선과 [승인 대기] 아랫선에 정확히 맞습니다. */
+.home-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  grid-template-rows: auto 1fr;
+  column-gap: var(--s-xl);
+  row-gap: var(--s-md);
 }
 
-/* 숫자를 누르면 그 화면으로 갑니다. */
+.home-split .hello {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.home-split .home-stats {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+/* 공장 한 줄은 그래프 바로 위에 붙여 설명처럼 읽히게 합니다. */
+.home-split .home-plant {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  margin: 0 0 2px;
+}
+
+.home-split .chart {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+@media (max-width: 900px) {
+  .home-split {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    gap: var(--s-lg);
+  }
+}
+
+/* 숫자 카드는 가로로 셋이 아니라 세로로 쌓입니다.
+   남는 높이는 세 장이 똑같이 나눠 가집니다(그래프와 키를 맞추려고). */
+.home-stats {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: var(--s-sm);
+}
+
+@media (max-width: 900px) {
+  /* 위아래로 쌓이는 화면에서는 한 줄로 흐르게 두고 늘리지 않습니다. */
+  .home-split .hello,
+  .home-split .home-stats,
+  .home-split .home-plant,
+  .home-split .chart {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .home-split .home-plant {
+    margin: 0;
+  }
+  .home-stats {
+    grid-auto-rows: auto;
+  }
+}
+
+/* 한 줄 = 왼쪽에 이름, 오른쪽 끝에 숫자. 누르면 그 화면으로 갑니다. */
 .stat {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-md);
+  padding: 14px var(--s-lg);
   transition: border-color 0.15s ease;
 }
 
@@ -3691,34 +3762,40 @@ button.userchip:hover {
   border-color: var(--coral);
 }
 
+.stat-text {
+  min-width: 0;
+}
+
 .stat-label {
-  font-size: 12.5px;
+  display: block;
+  font-size: 13px;
   font-weight: 600;
-  color: var(--muted);
+  color: var(--body-strong);
 }
 
 .stat-value {
   display: flex;
   align-items: baseline;
-  gap: 4px;
-  margin-top: 6px;
+  gap: 3px;
+  flex-shrink: 0;
   font-family: var(--mono);
 }
 
 .stat-value strong {
-  font-size: 30px;
+  font-size: 26px;
   font-weight: 700;
   color: var(--ink);
   letter-spacing: -0.02em;
 }
 
 .stat-value span {
-  font-size: 14px;
+  font-size: 13px;
   color: var(--muted);
 }
 
 .stat-note {
-  margin-top: 6px;
+  display: block;
+  margin-top: 2px;
   font-size: 12px;
   color: var(--muted-soft);
   word-break: keep-all;
@@ -3730,4 +3807,45 @@ button.userchip:hover {
   font-size: 13px;
   color: var(--muted);
   word-break: keep-all;
+}
+
+/* 오른쪽 칸에 들어간 그래프는 안쪽 여백을 조여 키를 낮춥니다.
+   왼쪽 숫자 카드 세 장과 위아래 끝을 맞추기 위한 값들입니다.
+   여기를 늘리면 왼쪽 카드가 그만큼 길쭉해집니다. */
+.home-split .chart {
+  padding: 20px;
+}
+
+.home-split .chart-head {
+  padding-bottom: var(--s-sm);
+}
+
+.home-split .chart-legend {
+  margin-top: var(--s-md);
+  padding-top: var(--s-sm);
+  row-gap: 8px;
+}
+
+.home-split .chart-now {
+  font-size: 17px;
+}
+
+.home-split .chart-foot {
+  margin-top: var(--s-sm);
+  padding-top: var(--s-sm);
+}
+
+/* 왼쪽 칸이 더 길면 남는 높이를 그림 자리가 받습니다.
+   ★ 그림을 세로로 늘리지는 않습니다. 늘리면 끝점 동그라미가 타원으로
+     찌그러집니다. 비율은 그대로 두고 가운데에 놓습니다. */
+.home-split .chart {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-split .chart-plot {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding-block: var(--s-sm);
 }

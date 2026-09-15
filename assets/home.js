@@ -44,62 +44,81 @@
      ============================================================ */
 
   const statBox = document.querySelector("[data-stats]");
-  if (statBox) (me.role === WORKER ? workerStats : adminStats)();
 
-  function workerStats() {
-    AUTH.callAuth(
-      { action: "myreports" },
-      function (res) {
-        if (!res.ok) return statFail(res.error);
-        const rows = res.rows || [];
-        const done = rows.filter((r) => r.status === "개선 완료").length;
+  /* 구글은 요청 한 번에 2초쯤 그냥 듭니다. 그래서 세 번 나눠 부르면
+     6초를 기다리게 됩니다. 첫 화면에 필요한 것은 "home" 하나로 받습니다.
+     ★ 화면에 무언가를 더할 때 요청을 새로 만들지 말고 여기에 얹으세요. */
+  AUTH.callAuth(
+    { action: "home" },
+    function (res) {
+      if (!res.ok) {
+        statFail(res.error);
+        return failed(res.error);
+      }
+
+      const sum = res.sum || {};
+
+      if (me.role === WORKER) {
+        const mine = res.mine || { total: 0, done: 0, latest: "" };
         cards([
-          { label: "내가 낸 신고", value: rows.length, unit: "건",
-            note: rows.length ? "가장 최근 " + String(rows[0].submittedAt).slice(0, 10) : "아직 없습니다" },
-          { label: "처리 중", value: rows.length - done, unit: "건", note: "담당자가 확인하고 있습니다" },
-          { label: "개선 완료", value: done, unit: "건", note: "조치가 끝난 건입니다" },
+          { label: "내가 낸 신고", value: mine.total, unit: "건",
+            note: mine.total ? "가장 최근 " + String(mine.latest).slice(0, 10) : "아직 없습니다" },
+          { label: "처리 중", value: mine.total - mine.done, unit: "건",
+            note: "담당자가 확인하고 있습니다" },
+          { label: "개선 완료", value: mine.done, unit: "건", note: "조치가 끝난 건입니다" },
         ]);
-      },
-      statFail
-    );
-    plantLine("우리 공장");
-  }
-
-  function adminStats() {
-    AUTH.callAuth(
-      { action: "summary" },
-      function (res) {
-        if (!res.ok) return statFail(res.error);
-        const sum = res.sum || {};
+      } else {
         cards([
-          { label: "미개선", value: sum.open || 0, unit: "건", note: "아직 조치가 끝나지 않았습니다" },
-          { label: "A등급 미개선", value: sum.aOpen || 0, unit: "건", note: "오늘 중 현장 확인이 필요합니다" },
-          { label: "승인 대기", value: "…", unit: "", note: "가입 신청을 기다리는 사람" },
+          { label: "미개선", value: sum.open || 0, unit: "건",
+            note: "아직 조치가 끝나지 않았습니다" },
+          { label: "A등급 미개선", value: sum.aOpen || 0, unit: "건",
+            note: "오늘 중 현장 확인이 필요합니다" },
+          { label: "승인 대기", value: res.pending || 0, unit: "명",
+            note: "가입 신청을 기다리는 사람" },
         ]);
-        countPending();
-        plantLine(me.role === OWNER ? "전체" : "우리 공장", sum);
-      },
-      statFail
+      }
+
+      paintPlant(me.role === OWNER ? "전체" : "우리 공장", sum);
+      paintChart(sum.weeks);
+
+      const rows = res.notices || [];
+      renderNotices(rows.filter((n) => n.kind !== "교육"));
+      renderCourses(rows.filter((n) => n.kind === "교육"));
+    },
+    function (msg) {
+      statFail(msg);
+      failed(msg);
+    }
+  );
+
+  /* 최근 13주 꺾은선 그래프.
+     그리는 일은 app.js의 initUsageChart()가 한다. 여기서는 숫자만 꽂는다.
+     ★ 숫자는 전부 시트에서 온 것이다. 지어낸 수를 넣지 말 것. */
+  function paintChart(w) {
+    const chart = document.querySelector("[data-chart]");
+    if (!chart || !w || !w.labels || w.labels.length < 2) return;
+
+    // 신고가 한 건도 없으면 빈 검은 상자만 남습니다. 그럴 때는 아예 숨깁니다.
+    const all = ["near", "fac", "sug", "done"].reduce(
+      (n, k) => n + (w[k] || []).reduce((a, b) => a + b, 0),
+      0
     );
-  }
+    if (!all) return;
 
-  // 승인 대기는 계정 쪽 자료라 따로 셉니다.
-  function countPending() {
-    AUTH.callAuth({ action: "pending" }, function (res) {
-      const box = statBox.querySelectorAll(".stat-value strong")[2];
-      if (!box) return;
-      box.textContent = res.ok ? (res.rows || []).length : "-";
-      const unit = box.nextElementSibling;
-      if (unit) unit.textContent = "명";
+    chart.dataset.points = w.labels.join(",");
+    ["near", "fac", "sug", "done"].forEach(function (key) {
+      const el = chart.querySelector('[data-series="' + key + '"]');
+      if (el) el.dataset.values = (w[key] || []).join(",");
     });
-  }
 
-  // 공장 전체 숫자 한 줄. 건수만 옵니다 — 남의 신고 내용은 내려오지 않습니다.
-  function plantLine(who, sum) {
-    if (sum) return paintPlant(who, sum);
-    AUTH.callAuth({ action: "summary" }, function (res) {
-      if (res.ok) paintPlant(who, res.sum || {});
-    });
+    const range = chart.querySelector("[data-chart-range]");
+    if (range) {
+      range.textContent =
+        w.labels[0] + " – " + w.labels[w.labels.length - 1] + " · 주별";
+    }
+
+    chart.hidden = false;
+    initUsageChart();
   }
 
   function paintPlant(who, sum) {
@@ -111,21 +130,26 @@
     line.hidden = false;
   }
 
+  // 왼쪽에 세로로 쌓이는 줄입니다. 글은 왼쪽, 숫자는 오른쪽 끝.
   function cards(list) {
+    if (!statBox) return;
     statBox.innerHTML = list
       .map(
         (c) =>
           '<a class="card stat" href="' + HOME + '">' +
-          '<p class="stat-label">' + escapeHtml(c.label) + "</p>" +
-          '<p class="stat-value"><strong>' + escapeHtml(String(c.value)) +
-          "</strong><span>" + escapeHtml(c.unit) + "</span></p>" +
-          '<p class="stat-note">' + escapeHtml(c.note) + "</p>" +
+          '<span class="stat-text">' +
+          '<span class="stat-label">' + escapeHtml(c.label) + "</span>" +
+          '<span class="stat-note">' + escapeHtml(c.note) + "</span>" +
+          "</span>" +
+          '<span class="stat-value"><strong>' + escapeHtml(String(c.value)) +
+          "</strong><span>" + escapeHtml(c.unit) + "</span></span>" +
           "</a>"
       )
       .join("");
   }
 
   function statFail(msg) {
+    if (!statBox) return;
     statBox.innerHTML =
       '<p class="notice-loading">' + escapeHtml(msg || "숫자를 불러오지 못했습니다.") + "</p>";
   }
@@ -139,21 +163,8 @@
      ③ 공지 · 교육
      ============================================================ */
 
-  if (!noticeBox && !courseBox) return;
-
   const MAX_NOTICE = 5;
   const MAX_COURSE = 3;
-
-  AUTH.callAuth(
-    { action: "notices" },
-    function (res) {
-      if (!res.ok) return failed(res.error);
-      const rows = res.rows || [];
-      renderNotices(rows.filter((n) => n.kind !== "교육"));
-      renderCourses(rows.filter((n) => n.kind === "교육"));
-    },
-    failed
-  );
 
   function failed(msg) {
     const line = '<li class="notice-loading">' + escapeHtml(msg || "불러오지 못했습니다.") + "</li>";

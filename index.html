@@ -91,18 +91,77 @@
       <!-- ① 인사 + ② 숫자 카드 — 로그인한 사람에 따라 home.js가 채웁니다 -->
       <section class="home-top">
         <div class="container">
-          <div class="hello">
+          <div class="home-split">
+            <div class="hello">
             <div>
               <p class="hello-where" data-hello-where></p>
               <h1 class="display-md" data-hello-name>안녕하세요</h1>
             </div>
           </div>
 
-          <div class="grid grid-3 home-stats" data-stats>
+          <div class="home-stats" data-stats>
             <p class="notice-loading">불러오는 중입니다…</p>
           </div>
 
           <p class="home-plant" data-plant hidden></p>
+
+            <!-- 최근 13주 신고 현황 — 숫자는 home.js가 시트에서 받아 채운다 -->
+          <div class="chart" data-chart data-points hidden>
+            <div class="chart-head">
+              <p class="chart-title">최근 3개월 신고 현황</p>
+              <p class="chart-updated" data-chart-range></p>
+            </div>
+
+            <div class="chart-plot" data-chart-canvas role="img"></div>
+            <div class="chart-axis" data-chart-axis aria-hidden="true"></div>
+
+            <dl class="chart-legend">
+              <div class="chart-item" data-tone="report" data-series="near" data-values>
+                <dt><span class="chart-key" aria-hidden="true"></span>
+                  <span data-series-label>아차사고</span>
+                </dt>
+                <dd>
+                  <span class="chart-now" data-now>0</span><span class="chart-unit">건</span>
+                  <span class="chart-delta" data-delta></span>
+                </dd>
+              </div>
+
+              <div class="chart-item" data-tone="permit" data-series="fac" data-values>
+                <dt><span class="chart-key" aria-hidden="true"></span>
+                  <span data-series-label>시설개선</span>
+                </dt>
+                <dd>
+                  <span class="chart-now" data-now>0</span><span class="chart-unit">건</span>
+                  <span class="chart-delta" data-delta></span>
+                </dd>
+              </div>
+
+              <div class="chart-item" data-tone="training" data-series="sug" data-values>
+                <dt><span class="chart-key" aria-hidden="true"></span>
+                  <span data-series-label>안전개선제안</span>
+                </dt>
+                <dd>
+                  <span class="chart-now" data-now>0</span><span class="chart-unit">건</span>
+                  <span class="chart-delta" data-delta></span>
+                </dd>
+              </div>
+
+              <div class="chart-item" data-tone="msds" data-series="done" data-values>
+                <dt><span class="chart-key" aria-hidden="true"></span>
+                  <span data-series-label>개선 완료</span>
+                </dt>
+                <dd>
+                  <span class="chart-now" data-now>0</span><span class="chart-unit">건</span>
+                  <span class="chart-delta" data-delta></span>
+                </dd>
+              </div>
+            </dl>
+
+            <p class="chart-foot">
+              13주 누계 <strong data-chart-total>0</strong>건
+              <span class="chart-foot-note">눈금 한 칸 <strong data-chart-step>0</strong>건</span>
+            </p>
+          </div>
         </div>
       </section>
 

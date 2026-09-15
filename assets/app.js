@@ -380,13 +380,15 @@ function initUsageChart() {
   const last = n - 1;
 
   // 네 항목을 통틀어 하나의 눈금으로 재야 선끼리 비교가 됩니다.
+  // 실제 신고는 주당 몇 건 수준이라 4칸 단위로 올립니다. 예전처럼 20으로
+  // 올리면 선이 전부 바닥에 깔려 붙습니다(지어낸 수를 쓰던 시절의 규칙).
   const peak = Math.max(...series.flatMap((s) => s.values));
-  const top = Math.max(20, Math.ceil(peak / 20) * 20);
+  const top = Math.max(4, Math.ceil(peak / 4) * 4);
   const step = top / 4;
 
   // 선은 가로로 늘어나야 읽히므로 viewBox 비율을 고정하고 폭에 맞춰 줄입니다.
   const W = 620;
-  const H = 240;
+  const H = 120; // 왼쪽 숫자 카드 세 장과 키를 맞추려고 납작하게 줄였습니다
   const padX = 6;
   const padY = 12;
   const x = (i) => padX + (i / last) * (W - padX * 2);
