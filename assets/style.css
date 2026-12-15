@@ -3001,7 +3001,7 @@ button.userchip:hover {
 }
 
 .gate {
-  min-height: 100vh;
+  /* 높이는 body가 정한다(하단 띠를 화면 안에 두려고) */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -3867,4 +3867,79 @@ button.userchip:hover {
   display: flex;
   align-items: center;
   padding-block: var(--s-sm);
+}
+
+/* ============================================================
+   하단 띠는 늘 화면 맨 아래 — 내용이 짧아도 위로 따라 올라오지 않는다
+   (사용자 요청 2026-12-15). main이 남는 높이를 다 차지한다.
+   ============================================================ */
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+body > main {
+  flex: 1 0 auto;
+}
+
+/* 첫 화면 — 인사는 원래 자리(맨 위)에 두고, 카드만 그 아래 남는 공간의 가운데쯤 오게 */
+.home-center,
+.home-center .home-top,
+.home-center .home-top > .container {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-center .home-top,
+.home-center .home-top > .container {
+  flex: 1;
+}
+
+.home-center .home-cards {
+  margin-block: auto;
+}
+
+/* 정가운데면 처져 보인다는 지적 — 아래쪽에 여백을 더 줘서 카드를 살짝 위로 올린다.
+   휴대폰은 남는 공간이 없어 해당 없음 */
+@media (min-width: 621px) {
+  .home-center .home-top > .container {
+    padding-bottom: 12vh;
+  }
+}
+
+/* 휴대폰 첫 화면 — 카드 4개를 2×2로 줄여 스크롤 없이 한 화면에 */
+@media (max-width: 620px) {
+  .home-center .home-top {
+    padding-block: var(--s-md);
+  }
+  .home-center .hello {
+    margin-bottom: var(--s-md);
+  }
+  .home-cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .home-cards .action-card {
+    padding: 16px 14px 14px;
+  }
+  .home-cards .action-card-icon {
+    width: 28px;
+    height: 28px;
+    margin-bottom: 12px;
+  }
+  .home-cards .action-card-title {
+    font-size: 17px;
+    margin-bottom: 14px;
+  }
+  /* 설명 문장은 좁은 칸에서 서너 줄이 되어 카드를 길게 만든다. 휴대폰에서만 뺀다 */
+  .home-cards .action-card-desc {
+    display: none;
+  }
+  .home-cards .action-card-meta {
+    margin-top: auto;
+    padding-top: 8px;
+    font-size: 11.5px;
+  }
 }
