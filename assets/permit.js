@@ -575,18 +575,6 @@
     show("print");
   }
 
-  /* 가입할 때 그린 서명("x.y_x.y~다음 획", 300×100 기준)을 그림으로 그립니다.
-     숫자와 . _ ~ 말고 다른 글자가 있으면(시트에서 손으로 고친 경우) 그리지 않습니다. */
-  function sigSvg(t) {
-    if (!t || !/^[0-9._~]+$/.test(t)) return "";
-    const lines = t.split("~").map((s) => {
-      const pts = s.split("_").map((p) => p.replace(".", ","));
-      if (pts.length === 1) pts.push(pts[0]); // 점 하나짜리 획도 보이게
-      return '<polyline points="' + pts.join(" ") + '" />';
-    });
-    return '<svg class="pw-sig" viewBox="0 0 300 100" aria-hidden="true">' + lines.join("") + "</svg>";
-  }
-
   function sheetHtml(r) {
     const esc = escapeHtml;
     const box = (on) => '<span class="pw-box' + (on ? " on" : "") + '">' + (on ? "✓" : "") + "</span>";
@@ -619,7 +607,7 @@
 
     // 결재 칸 하나: 직함 / 서명(없으면 이름) / 날짜
     const sign = (label, name, at, verb, sig) =>
-      '<td class="pw-sign"><span>' + label + "</span><b>" + (sigSvg(sig) || esc(name || "")) + "</b><small>" +
+      '<td class="pw-sign"><span>' + label + "</span><b>" + (SIG.svg(sig) || esc(name || "")) + "</b><small>" +
       esc(at ? shortDate(at) + " " + verb : "") + "</small></td>";
 
     const stamp =
@@ -643,7 +631,7 @@
 
       '<table class="pw-t"><colgroup><col style="width:17%" /><col style="width:35%" /><col style="width:17%" /><col /></colgroup>' +
       "<tr><th>관리 부서</th><td>" + esc(r.dept || "") + "</td>" +
-      '<th rowspan="2">안전관리자</th><td rowspan="2" class="pw-seal"><b>' + (sigSvg(r.safetySig) || esc(r.safetyName || "")) + "</b>" +
+      '<th rowspan="2">안전관리자</th><td rowspan="2" class="pw-seal"><b>' + (SIG.svg(r.safetySig) || esc(r.safetyName || "")) + "</b>" +
       "<small>" + (r.safetyAt ? esc(shortDate(r.safetyAt)) + " 허가" : "(인)") + "</small></td></tr>" +
       "<tr><th>담당자 / 연락처</th><td>" + esc(r.manager || "") + " &nbsp; " + esc(r.managerTel || "") + "</td></tr></table>" +
 

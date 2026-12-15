@@ -1,9 +1,13 @@
 /* ============================================================
-   안전본부 — 마이페이지 (비밀번호 변경)
+   안전본부 — 마이페이지 (내 정보 · 비밀번호 변경 · 서명 수정)
 
    화면마다 따로 만들지 않고, 이 파일 하나가 어느 화면에서든
    오른쪽 위 단추에 붙어 창을 띄웁니다.
    단추에 data-mypage 를 달아 두면 알아서 연결됩니다.
+
+   비밀번호 변경과 서명 수정은 평소에 접혀 있고 단추를 누르면 열립니다.
+   서명은 근로자가 아닌 사람(전자결재를 하는 사람)에게만 보입니다.
+   서명을 그리는 칸은 sigpad.js가 만듭니다.
 
    비밀번호는 여기서도 원문이 나가지 않습니다.
    브라우저에서 한 번 뭉갠 값만 구글로 보냅니다.
@@ -15,6 +19,7 @@
   if (typeof AUTH === "undefined") return;
 
   let box = null;
+  let pad = null;
 
   function build() {
     if (box) return box;
@@ -28,11 +33,17 @@
       '<div class="modal-panel">' +
       '<div class="modal-head">' +
       '<h2 id="mypage-title">마이페이지</h2>' +
-      "<p>내 정보를 확인하고 비밀번호를 바꿉니다.</p>" +
+      "<p>내 정보를 확인하고 비밀번호와 서명을 바꿉니다.</p>" +
       "</div>" +
       '<dl class="mypage-info" data-mp-info></dl>' +
-      '<form data-mp-form novalidate>' +
-      '<p class="mypage-subtitle">비밀번호 변경</p>' +
+
+      '<div class="mypage-toggles">' +
+      '<button class="btn btn-secondary btn-sm" type="button" aria-expanded="false" aria-controls="mp-sec-pw" data-mp-open="pw">비밀번호 변경</button>' +
+      '<button class="btn btn-secondary btn-sm" type="button" aria-expanded="false" aria-controls="mp-sec-sig" data-mp-open="sig">서명 수정</button>' +
+      "</div>" +
+
+      // 비밀번호 변경
+      '<form class="mypage-sec" id="mp-sec-pw" data-mp-sec="pw" data-mp-form novalidate hidden>' +
       '<div class="field">' +
       '<label class="field-label" for="mp-old">지금 쓰는 비밀번호</label>' +
       '<input class="input" id="mp-old" type="password" autocomplete="current-password" data-mp-old />' +
@@ -40,7 +51,7 @@
       '<div class="field">' +
       '<label class="field-label" for="mp-new">새 비밀번호</label>' +
       '<input class="input" id="mp-new" type="password" autocomplete="new-password" data-mp-new />' +
-      '<p class="field-hint">6자 이상. 다른 곳에서 쓰시는 비밀번호는 쓰지 마세요.</p>' +
+      '<p class="field-hint">6자 이상</p>' +
       "</div>" +
       '<div class="field">' +
       '<label class="field-label" for="mp-new2">새 비밀번호 확인</label>' +
@@ -48,21 +59,50 @@
       '<p class="field-error" data-mp-err hidden></p>' +
       '<p class="mypage-done" data-mp-done hidden>비밀번호를 바꿨습니다.</p>' +
       "</div>" +
-      '<div class="btn-row">' +
       '<button class="btn btn-primary" type="submit" data-mp-save>변경하기</button>' +
+      "</form>" +
+
+      // 서명 수정
+      '<div class="mypage-sec" id="mp-sec-sig" data-mp-sec="sig" hidden>' +
+      '<p class="field-label" id="mp-sig-label">서명 <span class="field-note">(전자결재용)</span></p>' +
+      '<canvas class="sigpad" width="600" height="200" role="img" aria-labelledby="mp-sig-label" data-mp-sig></canvas>' +
+      '<div class="sigpad-foot">' +
+      '<p class="field-hint">손가락이나 마우스로 네모 안에 서명해 주세요.</p>' +
+      '<button class="btn btn-ghost btn-sm" type="button" data-mp-sigclear>지우기</button>' +
+      "</div>" +
+      '<p class="field-error" data-mp-sigerr hidden></p>' +
+      '<button class="btn btn-primary" type="button" data-mp-sigsave>서명 저장</button>' +
+      "</div>" +
+
+      '<div class="btn-row mypage-foot">' +
       '<button class="btn btn-ghost" type="button" data-mp-close>닫기</button>' +
       "</div>" +
-      "</form>" +
       "</div>";
 
     document.body.appendChild(box);
 
+    pad = SIG.pad(box.querySelector("[data-mp-sig]"));
+
     box.addEventListener("click", function (e) {
-      if (e.target === box || e.target.closest("[data-mp-close]")) close();
+      if (e.target === box || e.target.closest("[data-mp-close]")) return close();
+      const opener = e.target.closest("[data-mp-open]");
+      if (opener) return toggle(opener.dataset.mpOpen);
+      if (e.target.closest("[data-mp-sigclear]")) return pad.clear();
+      if (e.target.closest("[data-mp-sigsave]")) return saveSig();
     });
     box.querySelector("[data-mp-form]").addEventListener("submit", submit);
 
     return box;
+  }
+
+  /* 한 번에 한 칸만 엽니다. 열린 칸의 단추를 다시 누르면 접힙니다. */
+  function toggle(name) {
+    box.querySelectorAll("[data-mp-sec]").forEach(function (sec) {
+      const on = sec.dataset.mpSec === name && sec.hidden;
+      sec.hidden = !on;
+      box.querySelector('[data-mp-open="' + sec.dataset.mpSec + '"]').setAttribute("aria-expanded", String(on));
+      if (on && name === "pw") box.querySelector("[data-mp-old]").focus();
+    });
   }
 
   let lastFocus = null;
@@ -76,13 +116,13 @@
 
     build();
     fillInfo(me);
-    reset();
+    reset(me);
 
     lastFocus = document.activeElement;
     box.classList.add("open");
     document.body.style.overflow = "hidden";
     setTimeout(function () {
-      box.querySelector("[data-mp-old]").focus();
+      box.querySelector("[data-mp-open]").focus();
     }, 30);
   }
 
@@ -97,10 +137,17 @@
     }
   }
 
-  function reset() {
+  function reset(me) {
     box.querySelector("[data-mp-form]").reset();
-    box.querySelector("[data-mp-err]").hidden = true;
-    box.querySelector("[data-mp-done]").hidden = true;
+    box.querySelectorAll("[data-mp-err], [data-mp-done], [data-mp-sigerr], [data-mp-sec]").forEach(function (el) {
+      el.hidden = true;
+    });
+    box.querySelectorAll("[data-mp-open]").forEach(function (b) {
+      b.setAttribute("aria-expanded", "false");
+    });
+    // 근로자는 결재를 하지 않으므로 서명 단추가 없습니다.
+    box.querySelector('[data-mp-open="sig"]').hidden = me.role === AUTH.ROLE.WORKER;
+    pad.load(me.sig || "");
   }
 
   function fillInfo(me) {
@@ -132,7 +179,50 @@
       .replace(/>/g, "&gt;");
   }
 
-  /* ---------- 보내기 ---------- */
+  /* ---------- 서명 저장 ---------- */
+
+  function saveSig() {
+    const err = box.querySelector("[data-mp-sigerr]");
+    err.hidden = true;
+    const sig = pad.text();
+    const problem = SIG.problem(sig);
+    if (problem) {
+      err.textContent = problem;
+      err.hidden = false;
+      return;
+    }
+
+    const button = box.querySelector("[data-mp-sigsave]");
+    button.disabled = true;
+    button.textContent = "저장하는 중…";
+
+    AUTH.callAuth(
+      { action: "setsig", sig: sig },
+      function (res) {
+        button.disabled = false;
+        button.textContent = "서명 저장";
+        if (!res.ok) {
+          err.textContent = res.error || "저장하지 못했습니다.";
+          err.hidden = false;
+          return;
+        }
+        // 이 브라우저가 들고 있는 내 정보에도 새 서명을 넣어 둡니다.
+        const me = AUTH.me();
+        me.sig = res.sig;
+        AUTH.signIn(AUTH.token(), me);
+        if (typeof toast === "function") toast("서명을 저장했습니다.");
+        toggle("sig");
+      },
+      function (msg) {
+        button.disabled = false;
+        button.textContent = "서명 저장";
+        err.textContent = msg;
+        err.hidden = false;
+      }
+    );
+  }
+
+  /* ---------- 비밀번호 보내기 ---------- */
 
   function submit(e) {
     e.preventDefault();

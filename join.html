@@ -42,15 +42,12 @@
             <div class="gate-roles gate-roles-tight gate-roles-3">
               <button class="gate-role is-on" type="button" data-role="근로자">
                 <strong>근로자</strong>
-                <span>소속 기업 서버관리자가 승인합니다</span>
               </button>
               <button class="gate-role" type="button" data-role="관리자">
                 <strong>관리자</strong>
-                <span>작업허가서를 씁니다 · 서버관리자가 승인합니다</span>
               </button>
               <button class="gate-role" type="button" data-role="서브">
                 <strong>서버관리자</strong>
-                <span>안전본부에서 승인합니다</span>
               </button>
             </div>
 
@@ -140,11 +137,11 @@
 
             <div class="field" data-only="서브 관리자">
               <p class="field-label" id="join-sig-label">
-                서명 <span class="field-req">필수</span>
+                서명 <span class="field-note">(전자결재용)</span>
               </p>
               <canvas class="sigpad" width="600" height="200" role="img" aria-labelledby="join-sig-label" data-sig></canvas>
               <div class="sigpad-foot">
-                <p class="field-hint">손가락이나 마우스로 네모 안에 서명해 주세요. 작업허가서 결재 칸에 찍힙니다.</p>
+                <p class="field-hint">손가락이나 마우스로 네모 안에 서명해 주세요.</p>
                 <button class="btn btn-ghost btn-sm" type="button" data-sig-clear>지우기</button>
               </div>
             </div>
@@ -175,12 +172,6 @@
                 />
               </div>
             </div>
-
-            <p class="gate-warn">
-              <strong>다른 곳에서 쓰시는 비밀번호는 쓰지 마세요.</strong>
-              이 사이트 전용으로 새로 정해 주세요. 잊어버리시면 알려드릴 수 없고
-              관리자가 새로 정해드리는 방법뿐입니다.
-            </p>
 
             <p class="field-error" data-err hidden></p>
 
@@ -254,6 +245,7 @@
     <script src="assets/config.js"></script>
     <script src="assets/auth.js"></script>
     <script src="assets/tel.js"></script>
+    <script src="assets/sigpad.js"></script>
     <script src="assets/join.js"></script>
   </body>
 </html>

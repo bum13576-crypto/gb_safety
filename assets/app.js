@@ -184,6 +184,41 @@ function togglePerm(u, done) {
   );
 }
 
+/* ---------- 구분 바꾸기: 근로자 ↔ 관리자 (두 관리 화면이 같이 씁니다) ----------
+   구분 칸에 [근로자|관리자] 두 칸 단추를 두고, 지금 구분이 진하게 칠해집니다.
+   다른 칸을 누르면 묻지 않고 바로 바뀝니다. 아이디·비밀번호는 그대로입니다.
+   근로자·관리자가 아닌 계정(서버관리자)은 빈 글자를 돌려줍니다. */
+/* 승인 대기 목록의 서명 칸. 근로자는 서명을 받지 않으므로 "-" */
+function sigMark(a) {
+  if (a.role === "근로자") return "-";
+  return a.hasSig ? '<span class="badge badge-c">있음</span>' : '<span class="badge badge-a">없음</span>';
+}
+
+function roleSwitch(u) {
+  if (u.role !== "근로자" && u.role !== "관리자") return "";
+  const one = (r) =>
+    '<button type="button" data-setrole="' + r + '"' +
+    (u.role === r ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') +
+    ">" + r + "</button>";
+  return '<span class="role-switch" role="group" aria-label="구분">' + one("근로자") + one("관리자") + "</span>";
+}
+
+function changeRole(u, next, done) {
+  if (!next || next === u.role) return;
+  AUTH.callAuth(
+    { action: "setrole", uid: u.uid, role: next },
+    function (res) {
+      if (!res.ok) return toast("처리하지 못했습니다. " + (res.error || ""));
+      const hadLeader = u.perm === "팀장" && !res.perm;
+      u.role = res.role;
+      u.perm = res.perm;
+      done();
+      toast(u.name + " 님을 " + res.role + "(으)로 바꿨습니다." + (hadLeader ? " 팀장 권한도 해제했습니다." : ""));
+    },
+    (m) => toast("처리하지 못했습니다. " + m)
+  );
+}
+
 function renderHeaderEnd() {
   const slot = document.querySelector("[data-header-end]");
   if (!slot) return;

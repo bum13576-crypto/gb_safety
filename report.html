@@ -46,7 +46,6 @@
             aria-current="page"
             >안전신문고</a
           >
-          <a class="nav-link" href="history.html">내 신고 이력</a>
           <a class="nav-link" href="permit.html"
             >안전작업허가</a
           >
@@ -73,7 +72,6 @@
     <div class="mobile-sheet" id="mobile-sheet" data-menu-sheet>
       <nav aria-label="모바일 메뉴">
         <a href="report.html">안전신문고</a>
-        <a href="history.html">내 신고 이력</a>
         <a href="permit.html">안전작업허가</a>
         <a href="#" data-soon>MSDS</a>
         <a href="bulletin.html">안전게시판</a>
@@ -93,7 +91,16 @@
               </svg>
               <span>안전신문고</span>
             </nav>
-            <h1 class="display-lg">안전신문고</h1>
+            <div class="page-head-row">
+              <h1 class="display-lg">안전신문고</h1>
+              <a class="btn btn-secondary page-head-btn" href="history.html" data-history-link hidden>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <rect x="3.5" y="2.5" width="13" height="15" rx="2" />
+                  <path d="M7 7h6M7 10.5h6M7 14h3.5" stroke-linecap="round" />
+                </svg>
+                내 신고 이력
+              </a>
+            </div>
           </div>
         </div>
 
@@ -787,6 +794,7 @@
     <script src="assets/auth.js"></script>
     <script src="assets/tel.js"></script>
     <script src="assets/app.js"></script>
+    <script src="assets/sigpad.js"></script>
     <script src="assets/mypage.js"></script>
     <script src="assets/report.js"></script>
   </body>

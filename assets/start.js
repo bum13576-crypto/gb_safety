@@ -71,11 +71,12 @@
   function busy(btn, on, label) {
     if (!btn) return;
     btn.disabled = on;
+    // 글자만이 아니라 안쪽 모양(<strong> 등)째 들고 있다가 되돌립니다.
     if (on) {
-      btn.dataset.label = btn.textContent;
+      btn.dataset.label = btn.innerHTML;
       btn.textContent = label || "확인 중…";
     } else if (btn.dataset.label) {
-      btn.textContent = btn.dataset.label;
+      btn.innerHTML = btn.dataset.label;
     }
   }
 
@@ -342,11 +343,6 @@
           return;
         }
 
-        // 관리자 입구로 들어왔는데 근로자 계정이면 막습니다.
-        if (mode === "admin" && res.me.role === AUTH.ROLE.WORKER) {
-          fail("login", "관리자 계정이 아닙니다. 근로자는 처음으로 돌아가 [근로자]를 고르세요.");
-          return;
-        }
         // 메인 관리자 입구는 메인 관리자만 씁니다.
         if (mode === "owner" && res.me.role !== AUTH.ROLE.OWNER) {
           fail("login", "ADMIN 계정이 아닙니다. 처음으로 돌아가 기업을 고르세요.");

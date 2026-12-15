@@ -2050,6 +2050,40 @@ button.notice-row:hover {
   margin-bottom: var(--s-sm);
 }
 
+/* 제목 오른쪽에 단추를 둘 때 (안전신문고 → 내 신고 이력) */
+.page-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-sm) var(--s-md);
+  margin-bottom: var(--s-sm);
+}
+
+.page-head-row h1 {
+  margin-bottom: 0;
+}
+
+/* 작아서 안 보인다는 지적으로 키움 */
+.page-head-btn {
+  height: 56px;
+  padding: 0 26px;
+  gap: 10px;
+  font-size: 15px;
+}
+
+/* 테두리는 옆 작성 순서 카드(.card)와 같은 색 */
+.page-head-btn,
+.page-head-btn:hover {
+  border-color: var(--hairline);
+}
+
+.page-head-btn svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
 .form-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 300px;
@@ -4355,6 +4389,13 @@ body > main {
   grid-template-columns: repeat(3, 1fr);
 }
 
+.gate-roles .gate-role {
+  min-height: 88px;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
 .sigpad {
   display: block;
   width: 100%;
@@ -4395,3 +4436,52 @@ body > main {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+/* 마이페이지 — 비밀번호 변경 · 서명 수정은 단추를 누르면 열립니다 (mypage.js) */
+.mypage-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-xs, 8px);
+}
+
+.mypage-toggles .btn[aria-expanded="true"] {
+  border-color: var(--ink);
+}
+
+.mypage-sec {
+  margin-top: var(--s-md);
+  padding-top: var(--s-md);
+  border-top: 1px solid var(--hairline);
+}
+
+.mypage-sec .sigpad-foot {
+  margin-bottom: var(--s-sm);
+}
+
+.mypage-foot {
+  margin-top: var(--s-lg);
+}
+
+/* 계정 관리 구분 칸 [근로자|관리자] — 지금 구분이 진하게 칠해집니다 */
+.role-switch {
+  display: inline-flex;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-pill);
+  padding: 2px;
+  background: var(--surface-white);
+  vertical-align: middle;
+}
+.role-switch button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  padding: 2px 11px;
+  border-radius: var(--r-pill);
+  cursor: pointer;
+}
+.role-switch button:hover:not(.on) { color: var(--ink); background: var(--surface-soft); }
+.role-switch button.on { background: var(--ink); color: var(--on-ink); cursor: default; }

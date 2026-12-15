@@ -61,10 +61,10 @@
      ============================================================ */
 
   function loadPending() {
-    fill("[data-pending-rows]", '<tr><td colspan="8">불러오는 중…</td></tr>');
+    fill("[data-pending-rows]", '<tr><td colspan="9">불러오는 중…</td></tr>');
 
     AUTH.callAuth({ action: "pending" }, function (res) {
-      if (!res.ok) return fail("[data-pending-rows]", 8, res.error);
+      if (!res.ok) return fail("[data-pending-rows]", 9, res.error);
 
       const rows = res.rows || [];
       badge(rows.length);
@@ -82,6 +82,7 @@
             escapeHtml(a.tel || a.email || "-") +
             "</td>" +
             "<td>" + escapeHtml(a.loginId || "-") + "</td>" +
+            "<td>" + sigMark(a) + "</td>" +
             '<td class="admin-col-act">' +
             '<button class="btn btn-primary btn-sm" type="button" data-approve>승인</button> ' +
             '<button class="btn btn-ghost btn-sm" type="button" data-reject>거절</button>' +
@@ -90,7 +91,7 @@
         .join("");
 
       $("[data-pending-empty]").hidden = rows.length > 0;
-    }, (msg) => fail("[data-pending-rows]", 8, msg));
+    }, (msg) => fail("[data-pending-rows]", 9, msg));
   }
 
   function badge(n) {
@@ -165,7 +166,7 @@
         (u) =>
           '<tr data-uid="' + escapeHtml(u.uid) + '">' +
           "<td>" + escapeHtml(u.companyName || u.company || "-") + "</td>" +
-          "<td>" + roleBadge(u.role) + permBadge(u) + "</td>" +
+          "<td>" + (roleSwitch(u) || roleBadge(u.role)) + permBadge(u) + "</td>" +
           "<td>" + escapeHtml(u.name) + "</td>" +
           "<td>" + escapeHtml(u.loginId || "-") + "</td>" +
           '<td class="admin-cell-tel">' +
@@ -199,6 +200,13 @@
     const uid = tr.dataset.uid;
     const who = users.filter((u) => u.uid === uid)[0];
     if (!who) return;
+
+    // 구분 바꾸기 근로자 ↔ 관리자 (app.js의 changeRole)
+    const sw = e.target.closest("[data-setrole]");
+    if (sw) {
+      changeRole(who, sw.dataset.setrole, renderUsers);
+      return;
+    }
 
     // 팀장 지정·해제 (app.js의 togglePerm이 두 관리 화면에 같이 씁니다)
     if (e.target.closest("[data-perm]")) {

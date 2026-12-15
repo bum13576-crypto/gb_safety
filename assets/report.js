@@ -28,6 +28,10 @@
   }
   showCompanyName();
 
+  // 내 신고 이력은 로그인해야 열리므로 익명 신고자에게는 단추를 보이지 않습니다.
+  const historyLink = document.querySelector("[data-history-link]");
+  if (historyLink) historyLink.hidden = !AUTH.me();
+
   // 익명 신고자는 기업 홈에 못 들어갑니다. 빵부스러기의 "홈"을 첫 화면으로 바꿉니다.
   if (!AUTH.me()) {
     const crumb = document.querySelector(".breadcrumb a");
