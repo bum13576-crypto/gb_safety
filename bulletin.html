@@ -1,0 +1,294 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>안전게시판 — 안전본부</title>
+    <meta
+      name="description"
+      content="우리 공장 신고 현황, 안전 공지사항, 교육일정을 봅니다."
+    />
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+    <!-- 응급 연락처 — 모든 페이지 상단 고정 -->
+    <div class="alertbar">
+      <div class="container">
+        <span class="alertbar-label">
+          <span class="alertbar-dot" aria-hidden="true"></span>
+          <span>사고 발생 시</span>
+        </span>
+        <span data-site="contact">안전관리자</span>
+      </div>
+    </div>
+
+    <header class="header">
+      <div class="container">
+        <a class="brand" href="index.html">
+          <svg
+            class="brand-mark"
+            viewBox="0 0 24 24"
+            fill="#cc785c"
+            aria-hidden="true"
+          >
+            <rect x="10.3" y="2" width="3.4" height="20" rx="1.7" />
+            <rect x="2" y="10.3" width="20" height="3.4" rx="1.7" />
+            <g transform="rotate(45 12 12)">
+              <rect x="10.7" y="5" width="2.6" height="14" rx="1.3" />
+              <rect x="5" y="10.7" width="14" height="2.6" rx="1.3" />
+            </g>
+          </svg>
+          <span class="brand-name" data-site="portal">안전본부</span>
+        </a>
+
+        <nav class="nav" aria-label="주요 메뉴">
+          <a class="nav-link" href="report.html"
+            >안전신문고</a
+          >
+          <a class="nav-link" href="history.html">내 신고 이력</a>
+          <a class="nav-link" href="#" data-soon
+            >안전작업허가</a
+          >
+          <a class="nav-link" href="#" data-soon>MSDS</a>
+          <a class="nav-link" href="bulletin.html" aria-current="page">안전게시판</a>
+        </nav>
+
+
+        <div class="header-end" data-header-end></div>
+
+        <button
+          class="hamburger"
+          type="button"
+          data-menu-toggle
+          aria-expanded="false"
+          aria-controls="mobile-sheet"
+          aria-label="메뉴 열기"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="mobile-sheet" id="mobile-sheet" data-menu-sheet>
+      <nav aria-label="모바일 메뉴">
+        <a href="report.html">안전신문고</a>
+        <a href="history.html">내 신고 이력</a>
+        <a href="#" data-soon>안전작업허가</a>
+        <a href="#" data-soon>MSDS</a>
+        <a href="bulletin.html">안전게시판</a>
+      </nav>
+      <div class="mobile-sheet-foot" data-mobile-foot></div>
+    </div>
+
+    <main id="main">
+      <!-- 숫자 카드 · 그래프 · 공지 · 하인리히 — 로그인한 사람에 따라 home.js가 채웁니다 -->
+      <section class="home-top">
+        <div class="container">
+          <div class="home-split">
+            <div class="hello">
+            <div>
+              <p class="hello-where" data-hello-where></p>
+              <h1 class="display-md">안전게시판</h1>
+            </div>
+          </div>
+
+          <div class="home-stats" data-stats>
+            <p class="notice-loading">불러오는 중입니다…</p>
+          </div>
+
+          <p class="home-plant" data-plant hidden></p>
+
+            <!-- 최근 13주 신고 현황 — 숫자는 home.js가 시트에서 받아 채운다 -->
+          <div class="chart" data-chart data-points hidden>
+            <div class="chart-head">
+              <p class="chart-title">최근 3개월 신고 현황</p>
+              <p class="chart-updated" data-chart-range></p>
+            </div>
+
+            <div class="chart-plot" data-chart-canvas role="img"></div>
+            <div class="chart-axis" data-chart-axis aria-hidden="true"></div>
+
+            <dl class="chart-legend">
+              <div class="chart-item" data-tone="report" data-series="near" data-values>
+                <dt><span class="chart-key" aria-hidden="true"></span>
+                  <span data-series-label>아차사고</span>
+                </dt>
+                <dd>
+                  <span class="chart-now" data-now>0</span><span class="chart-unit">건</span>
+                  <span class="chart-delta" data-delta></span>
+                </dd>
+              </div>
+
+              <div class="chart-item" data-tone="permit" data-series="fac" data-values>
+                <dt><span class="chart-key" aria-hidden="true"></span>
+                  <span data-series-label>시설개선</span>
+                </dt>
+                <dd>
+                  <span class="chart-now" data-now>0</span><span class="chart-unit">건</span>
+                  <span class="chart-delta" data-delta></span>
+                </dd>
+              </div>
+
+              <div class="chart-item" data-tone="training" data-series="sug" data-values>
+                <dt><span class="chart-key" aria-hidden="true"></span>
+                  <span data-series-label>안전개선제안</span>
+                </dt>
+                <dd>
+                  <span class="chart-now" data-now>0</span><span class="chart-unit">건</span>
+                  <span class="chart-delta" data-delta></span>
+                </dd>
+              </div>
+
+              <div class="chart-item" data-tone="msds" data-series="done" data-values>
+                <dt><span class="chart-key" aria-hidden="true"></span>
+                  <span data-series-label>개선 완료</span>
+                </dt>
+                <dd>
+                  <span class="chart-now" data-now>0</span><span class="chart-unit">건</span>
+                  <span class="chart-delta" data-delta></span>
+                </dd>
+              </div>
+            </dl>
+
+            <p class="chart-foot">
+              13주 누계 <strong data-chart-total>0</strong>건
+              <span class="chart-foot-note">눈금 한 칸 <strong data-chart-step>0</strong>건</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 공지 / 교육 일정 -->
+      <section class="section-tight">
+        <div class="container">
+          <div class="grid grid-2 grid-wide">
+            <div>
+              <div class="notice-head">
+                <h2 class="display-sm">안전 공지사항</h2>
+                <a class="textlink" href="#" data-soon
+                  >전체 보기</a
+                >
+              </div>
+              <!-- 안전본부 관리 화면에서 등록한 글이 시트를 거쳐 내려옵니다 -->
+              <ul class="notice" data-notice-list>
+                <li class="notice-loading">불러오는 중입니다…</li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="notice-head">
+                <h2 class="display-sm">교육일정</h2>
+                <a class="textlink" href="#" data-soon
+                  >전체 일정</a
+                >
+              </div>
+
+              <div class="stack-sm" data-course-list>
+                <p class="notice-loading">불러오는 중입니다…</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 하인리히 법칙 -->
+      <section class="section band-dark">
+        <div class="container">
+          <div class="hero-grid">
+            <div>
+              <!-- 글씨를 줄이면서 "있습니다"만 아래로 떨어져, 끊을 자리를
+                   직접 정해 둡니다. -->
+              <h2 class="display-lg pre-line">
+                중대재해 한 건 뒤에는<br />아차사고 300건이 있습니다
+              </h2>
+              <p class="lede lede-on-dark">
+                1931년 하인리히가 산업재해 7만 5천 건을 분석해 찾아낸 비율입니다.
+                순서가 중요합니다. 아차사고가 먼저 쌓이고, 그다음 경상해가 오고,
+                마지막에 중대재해가 옵니다.
+              </p>
+              <p class="lede lede-on-dark lede-next">
+                바꿔 말하면, 300건 중 한 건이라도 신고되어 조치되면 그 줄은 거기서
+                끊깁니다. 신고는 고발이 아니라 예보입니다.
+              </p>
+            </div>
+
+            <div>
+              <div class="ratio-field" data-ratio aria-hidden="true"></div>
+              <dl class="ratio-legend">
+                <div>
+                  <dt>
+                    <span class="ratio-key ratio-key-near"></span>
+                    <span>아차사고</span>
+                  </dt>
+                  <dd>300</dd>
+                </div>
+                <div>
+                  <dt>
+                    <span class="ratio-key ratio-key-minor"></span>
+                    <span>경상해</span>
+                  </dt>
+                  <dd>29</dd>
+                </div>
+                <div>
+                  <dt>
+                    <span class="ratio-key ratio-key-major"></span>
+                    <span>중대재해</span>
+                  </dt>
+                  <dd>1</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer footer-slim">
+      <div class="container">
+        <div class="footer-bottom footer-bottom-flat">
+          <div class="footer-contact contact-dark">
+            <div class="footer-brand">
+              <svg
+                class="brand-mark"
+                viewBox="0 0 24 24"
+                fill="#cc785c"
+                aria-hidden="true"
+              >
+                <rect x="10.3" y="2" width="3.4" height="20" rx="1.7" />
+                <rect x="2" y="10.3" width="20" height="3.4" rx="1.7" />
+                <g transform="rotate(45 12 12)">
+                  <rect x="10.7" y="5" width="2.6" height="14" rx="1.3" />
+                  <rect x="5" y="10.7" width="14" height="2.6" rx="1.3" />
+                </g>
+              </svg>
+              <span class="brand-name" data-site="portal">안전본부</span>
+            </div>
+            <p class="contact-name">서버 문의 · ADMIN</p>
+            <ul class="contact-list">
+              <li>H : <a href="tel:010-9229-0533">010-9229-0533</a></li>
+              <li>
+                E :
+                <a href="mailto:bum13576@gmail.com">bum13576@gmail.com</a>
+              </li>
+            </ul>
+          </div>
+
+          <p class="footer-legal">
+            <span>개인정보 처리방침</span>
+            <span>제보자 보호 규정</span>
+          </p>
+        </div>
+      </div>
+    </footer>
+
+
+    <script src="assets/config.js"></script>
+    <script src="assets/auth.js"></script>
+    <script src="assets/app.js"></script>
+    <script src="assets/mypage.js"></script>
+    <script src="assets/home.js"></script>
+  </body>
+</html>

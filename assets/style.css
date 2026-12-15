@@ -860,12 +860,16 @@ table {
   border-radius: var(--r-lg);
   padding: var(--s-lg) var(--s-lg) var(--s-xl);
   color: var(--body);
-  transition: border-color 0.18s ease, background 0.18s ease;
+  transition: border-color 0.18s ease, background 0.18s ease,
+    transform 0.25s ease, box-shadow 0.25s ease;
 }
 
+/* 마우스를 올리면 살짝 떠오른다 (사용자가 참고 사이트를 보여주며 요청) */
 .action-card:hover {
   text-decoration: none;
   border-color: var(--ink);
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(20, 20, 19, 0.08);
 }
 
 .action-card:hover .action-card-title {
@@ -1461,13 +1465,28 @@ button.notice-row:hover {
   color: var(--on-dark);
 }
 
+/* 모든 화면 공통 하단 띠. 사용자가 그림으로 지정한 높이(PC 약 57px)다 */
 .footer-slim {
-  padding-block: 40px;
+  padding-block: 5px;
 }
 
-.footer-bottom-flat {
+/* 아래 .footer-bottom이 뒤에 있어 padding-top을 덮어쓰므로 두 이름으로 이긴다 */
+.footer-bottom.footer-bottom-flat {
   border: 0;
   padding-top: 0;
+}
+
+/* 한 줄 푸터 — 왼쪽에 로고 · 서버 문의 · 연락처, 오른쪽 끝에 법적 문구 */
+.footer-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-sm) var(--s-lg);
+}
+
+.footer-contact .footer-brand,
+.footer-contact .contact-name {
+  margin: 0;
 }
 
 .footer-bottom {
