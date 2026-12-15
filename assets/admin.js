@@ -151,7 +151,7 @@
   }
 
   // 거르기 단추 여섯 개가 한 줄에 있습니다. 앞의 넷은 상태, 뒤의 둘은 구분입니다.
-  const ROLE_PICK = { 관리자: AUTH.ROLE.ADMIN, 근로자: AUTH.ROLE.WORKER };
+  const ROLE_PICK = { 서버관리자: AUTH.ROLE.ADMIN, 관리자: AUTH.ROLE.MANAGER, 근로자: AUTH.ROLE.WORKER };
 
   function renderUsers() {
     const list = !userFilter
@@ -165,7 +165,7 @@
         (u) =>
           '<tr data-uid="' + escapeHtml(u.uid) + '">' +
           "<td>" + escapeHtml(u.companyName || u.company || "-") + "</td>" +
-          "<td>" + roleBadge(u.role) + "</td>" +
+          "<td>" + roleBadge(u.role) + permBadge(u) + "</td>" +
           "<td>" + escapeHtml(u.name) + "</td>" +
           "<td>" + escapeHtml(u.loginId || "-") + "</td>" +
           '<td class="admin-cell-tel">' +
@@ -173,6 +173,7 @@
           "</td>" +
           "<td>" + stateBadge(u.state) + "</td>" +
           '<td class="admin-col-act">' +
+          permButton(u) +
           '<button class="btn btn-ghost btn-sm" type="button" data-resetpw>비밀번호 초기화</button> ' +
           (u.state === "승인"
             ? '<button class="btn btn-ghost btn-sm" type="button" data-stop>정지</button>'
@@ -198,6 +199,12 @@
     const uid = tr.dataset.uid;
     const who = users.filter((u) => u.uid === uid)[0];
     if (!who) return;
+
+    // 팀장 지정·해제 (app.js의 togglePerm이 두 관리 화면에 같이 씁니다)
+    if (e.target.closest("[data-perm]")) {
+      togglePerm(who, renderUsers);
+      return;
+    }
 
     if (e.target.closest("[data-resetpw]")) {
       const pw = prompt(
@@ -352,7 +359,8 @@
 
   function roleBadge(role) {
     if (role === AUTH.ROLE.ADMIN)
-      return '<span class="badge badge-b">관리자</span>';
+      return '<span class="badge badge-b">서버관리자</span>';
+    if (role === AUTH.ROLE.MANAGER) return '<span class="badge badge-outline">관리자</span>';
     return '<span class="badge badge-neutral">근로자</span>';
   }
 

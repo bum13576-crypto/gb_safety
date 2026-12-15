@@ -117,7 +117,7 @@ function fillBrandText() {
 /* ---------- header ---------- */
 
 /* 시트에 적히는 글자(메인·서브·근로자)를 화면에 보일 말로 바꿉니다. */
-const ROLE_LABEL = { 메인: "메인", 서브: "관리자", 근로자: "근로자" };
+const ROLE_LABEL = { 메인: "ADMIN", 서브: "서버관리자", 관리자: "관리자", 근로자: "근로자" };
 
 function roleLabel(role) {
   return ROLE_LABEL[role] || "근로자";
@@ -146,6 +146,42 @@ function adminHome(user) {
   if (user.role === AUTH.ROLE.OWNER) return "admin.html";
   if (user.role === AUTH.ROLE.ADMIN) return "manager.html";
   return "";
+}
+
+/* ---------- 팀장 권한 (manager.html · admin.html 계정 목록이 같이 씁니다) ---------- */
+
+/* 팀장은 따로 된 구분이 아니라 "관리자 + 권한"입니다.
+   서버관리자가 계정 목록에서 지정하고, 지정된 사람은 작업허가서를 최종 승인합니다. */
+function permBadge(u) {
+  return u.perm === "팀장" ? ' <span class="badge badge-coral">팀장</span>' : "";
+}
+
+function permButton(u) {
+  if (u.role !== "관리자") return "";
+  return (
+    '<button class="btn btn-ghost btn-sm" type="button" data-perm>' +
+    (u.perm === "팀장" ? "팀장 해제" : "팀장 지정") +
+    "</button> "
+  );
+}
+
+function togglePerm(u, done) {
+  const next = u.perm === "팀장" ? "" : "팀장";
+  const msg = next
+    ? u.name + " 님에게 팀장 권한을 주시겠습니까?\n작업허가서를 최종 승인할 수 있게 됩니다."
+    : u.name + " 님의 팀장 권한을 거두시겠습니까?";
+  if (!confirm(msg)) return;
+
+  AUTH.callAuth(
+    { action: "setperm", uid: u.uid, perm: next },
+    function (res) {
+      if (!res.ok) return toast("처리하지 못했습니다. " + (res.error || ""));
+      u.perm = res.perm;
+      done();
+      toast(u.name + " 님을 " + (res.perm ? "팀장으로 지정했습니다." : "팀장에서 해제했습니다."));
+    },
+    (m) => toast("처리하지 못했습니다. " + m)
+  );
 }
 
 function renderHeaderEnd() {

@@ -39,13 +39,17 @@
 
           <form data-form novalidate>
             <p class="gate-sublabel">구분</p>
-            <div class="gate-roles gate-roles-tight">
+            <div class="gate-roles gate-roles-tight gate-roles-3">
               <button class="gate-role is-on" type="button" data-role="근로자">
                 <strong>근로자</strong>
-                <span>소속 기업 관리자가 승인합니다</span>
+                <span>소속 기업 서버관리자가 승인합니다</span>
+              </button>
+              <button class="gate-role" type="button" data-role="관리자">
+                <strong>관리자</strong>
+                <span>작업허가서를 씁니다 · 서버관리자가 승인합니다</span>
               </button>
               <button class="gate-role" type="button" data-role="서브">
-                <strong>관리자</strong>
+                <strong>서버관리자</strong>
                 <span>안전본부에서 승인합니다</span>
               </button>
             </div>
@@ -59,7 +63,7 @@
               </select>
             </div>
 
-            <div class="field" data-only="서브">
+            <div class="field" data-only="서브 관리자">
               <label class="field-label" for="join-id">
                 아이디 <span class="field-req">필수</span>
               </label>
@@ -107,7 +111,7 @@
               </p>
             </div>
 
-            <div class="field-row" data-only="서브">
+            <div class="field-row" data-only="서브 관리자">
               <div class="field">
                 <label class="field-label" for="join-tel2">
                   휴대폰 번호 <span class="field-req">필수</span>
@@ -131,6 +135,17 @@
                   spellcheck="false"
                   data-email
                 />
+              </div>
+            </div>
+
+            <div class="field" data-only="서브 관리자">
+              <p class="field-label" id="join-sig-label">
+                서명 <span class="field-req">필수</span>
+              </p>
+              <canvas class="sigpad" width="600" height="200" role="img" aria-labelledby="join-sig-label" data-sig></canvas>
+              <div class="sigpad-foot">
+                <p class="field-hint">손가락이나 마우스로 네모 안에 서명해 주세요. 작업허가서 결재 칸에 찍힙니다.</p>
+                <button class="btn btn-ghost btn-sm" type="button" data-sig-clear>지우기</button>
               </div>
             </div>
 

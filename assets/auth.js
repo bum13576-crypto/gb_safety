@@ -322,6 +322,6 @@ const AUTH = (function () {
     rememberCode: rememberCode,
     forgetCode: forgetCode,
     guard: guard,
-    ROLE: { OWNER: "메인", ADMIN: "서브", WORKER: "근로자" },
+    ROLE: { OWNER: "메인", ADMIN: "서브", MANAGER: "관리자", WORKER: "근로자" },
   };
 })();

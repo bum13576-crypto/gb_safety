@@ -171,7 +171,7 @@
         (u) =>
           '<tr data-uid="' + escapeHtml(u.uid) + '">' +
           "<td>" + escapeHtml(u.companyName || u.company || "-") + "</td>" +
-          "<td>" + roleBadge(u.role) + "</td>" +
+          "<td>" + roleBadge(u.role) + permBadge(u) + "</td>" +
           "<td>" + escapeHtml(u.name) + "</td>" +
           "<td>" + escapeHtml(u.loginId || "-") + "</td>" +
           '<td class="admin-cell-tel">' +
@@ -179,6 +179,7 @@
           "</td>" +
           "<td>" + stateBadge(u.state) + "</td>" +
           '<td class="admin-col-act">' +
+          permButton(u) +
           '<button class="btn btn-ghost btn-sm" type="button" data-resetpw>비밀번호 초기화</button> ' +
           (u.state === "승인"
             ? '<button class="btn btn-ghost btn-sm" type="button" data-stop>정지</button>'
@@ -204,6 +205,12 @@
     const uid = tr.dataset.uid;
     const target = users.filter((u) => u.uid === uid)[0];
     if (!target) return;
+
+    // 팀장 지정·해제 (app.js의 togglePerm이 두 관리 화면에 같이 씁니다)
+    if (e.target.closest("[data-perm]")) {
+      togglePerm(target, renderUsers);
+      return;
+    }
 
     if (e.target.closest("[data-resetpw]")) {
       const pw = prompt(
@@ -257,7 +264,8 @@
 
   function roleBadge(role) {
     if (role === AUTH.ROLE.ADMIN)
-      return '<span class="badge badge-b">관리자</span>';
+      return '<span class="badge badge-b">서버관리자</span>';
+    if (role === AUTH.ROLE.MANAGER) return '<span class="badge badge-outline">관리자</span>';
     return '<span class="badge badge-neutral">근로자</span>';
   }
 

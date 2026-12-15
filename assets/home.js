@@ -25,7 +25,6 @@
      ① 인사 — 누구인지, 어느 공장인지
      ============================================================ */
 
-  const WORKER = AUTH.ROLE.WORKER;
   const OWNER = AUTH.ROLE.OWNER;
 
   // 관리자는 자기 관리 화면으로, 근로자는 자기 신고 이력으로 갑니다.
@@ -62,7 +61,7 @@
 
       const sum = res.sum || {};
 
-      if (me.role === WORKER) {
+      if (!adminHome(me)) {
         const mine = res.mine || { total: 0, done: 0, latest: "" };
         cards([
           { label: "내가 낸 신고", value: mine.total, unit: "건",

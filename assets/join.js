@@ -13,6 +13,7 @@
   const $$ = (sel) => Array.prototype.slice.call(document.querySelectorAll(sel));
 
   const ROLE_ADMIN = "서브";
+  const ROLE_MANAGER = "관리자";
   const ROLE_WORKER = "근로자";
 
   let role = ROLE_WORKER;
@@ -23,10 +24,67 @@
     $$("[data-role]").forEach((b) =>
       b.classList.toggle("is-on", b.dataset.role === role)
     );
-    // data-only가 붙은 칸은 해당 구분일 때만 보입니다.
+    // data-only가 붙은 칸은 거기 적힌 구분(띄어쓰기로 여럿)일 때만 보입니다.
     $$("[data-only]").forEach((el) => {
-      el.hidden = el.dataset.only !== role;
+      el.hidden = el.dataset.only.split(" ").indexOf(role) === -1;
     });
+  }
+
+  // 아이디로 로그인하고 서명을 남기는 구분
+  const needsSig = () => role === ROLE_ADMIN || role === ROLE_MANAGER;
+
+  /* ---------- 서명 ----------
+     그림 파일 대신 점 좌표를 글자로 보냅니다. "x.y_x.y~다음 획" 꼴이고 가로 300 × 세로 100 기준입니다.
+     그림 파일은 가입 신청 주소에 싣기엔 너무 커서입니다. */
+
+  const pad = $("[data-sig]");
+  const ctx = pad.getContext("2d");
+  ctx.setTransform(2, 0, 0, 2, 0, 0); // 캔버스는 600×200, 좌표는 300×100
+  ctx.lineWidth = 2.5;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = "#111";
+  let strokes = [];
+  let drawing = false;
+
+  function pt(e) {
+    const r = pad.getBoundingClientRect();
+    const clamp = (v, max) => Math.max(0, Math.min(max, Math.round(v)));
+    return [clamp(((e.clientX - r.left) * 300) / r.width, 300), clamp(((e.clientY - r.top) * 100) / r.height, 100)];
+  }
+
+  function line(a, b) {
+    ctx.beginPath();
+    ctx.moveTo(a[0], a[1]);
+    ctx.lineTo(b[0] + 0.01, b[1]);
+    ctx.stroke();
+  }
+
+  pad.addEventListener("pointerdown", (e) => {
+    drawing = true;
+    pad.setPointerCapture(e.pointerId);
+    const p = pt(e);
+    strokes.push([p]);
+    line(p, p);
+  });
+  pad.addEventListener("pointermove", (e) => {
+    if (!drawing) return;
+    const s = strokes[strokes.length - 1];
+    const last = s[s.length - 1];
+    const p = pt(e);
+    // 너무 촘촘한 점은 버립니다. 보내는 글자가 길어지기만 합니다.
+    if (Math.abs(p[0] - last[0]) + Math.abs(p[1] - last[1]) < 3) return;
+    s.push(p);
+    line(last, p);
+  });
+  ["pointerup", "pointercancel"].forEach((t) => pad.addEventListener(t, () => (drawing = false)));
+  $("[data-sig-clear]").addEventListener("click", () => {
+    strokes = [];
+    ctx.clearRect(0, 0, 300, 100);
+  });
+
+  function sigText() {
+    return strokes.map((s) => s.map((p) => p[0] + "." + p[1]).join("_")).join("~");
   }
 
   $$("[data-role]").forEach((btn) => {
@@ -118,11 +176,15 @@
       pw: AUTH.sha256(pw),
     };
 
-    if (role === ROLE_ADMIN) {
+    if (needsSig()) {
       const loginId = $("[data-loginid]").value.trim();
       const tel = $("[data-tel2]").value.trim();
+      const sig = sigText();
       if (!loginId) return showError("아이디를 적어 주세요.");
       if (!tel) return showError("휴대폰 번호를 적어 주세요.");
+      if (sig.length < 10) return showError("서명을 그려 주세요.");
+      if (sig.length > 6000) return showError("서명이 너무 복잡합니다. 지우고 조금 간단히 다시 그려 주세요.");
+      params.sig = sig;
       params.loginId = loginId;
       params.email = $("[data-email]").value.trim();
       params.tel = tel;
@@ -147,7 +209,7 @@
         $("[data-done-msg]").textContent =
           role === ROLE_ADMIN
             ? "안전본부에서 확인한 뒤 승인합니다. 승인되면 적어주신 연락처로 알려드립니다."
-            : "소속 기업 관리자가 확인한 뒤 승인합니다. 승인되면 로그인하실 수 있습니다.";
+            : "소속 기업 서버관리자가 확인한 뒤 승인합니다. 승인되면 로그인하실 수 있습니다.";
 
         $('[data-step="form"]').hidden = true;
         $('[data-step="done"]').hidden = false;

@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>안전작업허가 | 안전본부</title>
+    <meta
+      name="description"
+      content="화기·고소·밀폐공간 등 위험작업의 안전작업 계획(허가)서를 작성하고, 안전관리자 허가와 안전팀장 승인을 받습니다."
+    />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="stylesheet" href="assets/style.css" />
+    <link rel="apple-touch-icon" href="assets/icon-180.png" />
+    <link rel="icon" type="image/png" href="assets/icon-180.png" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+    <div class="alertbar">
+      <div class="container">
+        <span class="alertbar-label">
+          <span class="alertbar-dot" aria-hidden="true"></span>
+          <span>사고 발생 시</span>
+        </span>
+        <span data-site="contact">안전관리자</span>
+      </div>
+    </div>
+
+    <header class="header">
+      <div class="container">
+        <a class="brand" href="index.html">
+          <svg class="brand-mark" viewBox="0 0 24 24" fill="#cc785c" aria-hidden="true">
+            <rect x="10.3" y="2" width="3.4" height="20" rx="1.7" />
+            <rect x="2" y="10.3" width="20" height="3.4" rx="1.7" />
+            <g transform="rotate(45 12 12)">
+              <rect x="10.7" y="5" width="2.6" height="14" rx="1.3" />
+              <rect x="5" y="10.7" width="14" height="2.6" rx="1.3" />
+            </g>
+          </svg>
+          <span class="brand-name" data-site="portal">안전본부</span>
+        </a>
+
+        <nav class="nav" aria-label="주요 메뉴">
+          <a class="nav-link" href="report.html">안전신문고</a>
+          <a class="nav-link" href="history.html">내 신고 이력</a>
+          <a class="nav-link" href="permit.html" aria-current="page"
+            >안전작업허가</a
+          >
+          <a class="nav-link" href="#" data-soon>MSDS</a>
+          <a class="nav-link" href="bulletin.html">안전게시판</a>
+        </nav>
+
+        <div class="header-end" data-header-end></div>
+
+        <button
+          class="hamburger"
+          type="button"
+          data-menu-toggle
+          aria-expanded="false"
+          aria-controls="mobile-sheet"
+          aria-label="메뉴 열기"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="mobile-sheet" id="mobile-sheet" data-menu-sheet>
+      <nav aria-label="모바일 메뉴">
+        <a href="report.html">안전신문고</a>
+        <a href="history.html">내 신고 이력</a>
+        <a href="permit.html">안전작업허가</a>
+        <a href="#" data-soon>MSDS</a>
+        <a href="bulletin.html">안전게시판</a>
+      </nav>
+      <div class="mobile-sheet-foot" data-mobile-foot></div>
+    </div>
+
+    <main id="main">
+      <!-- ================= 목록 ================= -->
+      <div data-list-view>
+        <div class="page-head">
+          <div class="container">
+            <nav class="breadcrumb" aria-label="현재 위치">
+              <a href="index.html">홈</a>
+              <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                <path d="M4.5 2.5L8 6l-3.5 3.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>안전작업허가</span>
+            </nav>
+            <h1 class="display-lg">안전작업허가</h1>
+            <p class="lede">
+              위험작업은 안전관리자 허가와 안전팀장 승인을 모두 받은 뒤에만
+              시작할 수 있습니다.
+            </p>
+          </div>
+        </div>
+
+        <section class="section-tight">
+          <div class="container">
+            <div class="permit-block" data-todo-wrap hidden>
+              <div class="history-head">
+                <h2 class="permit-h2">내가 처리할 허가서</h2>
+              </div>
+              <div class="history-list permit-list" data-todo></div>
+            </div>
+
+            <div class="history-head">
+              <h2 class="permit-h2">허가서 목록</h2>
+              <button class="btn btn-primary btn-sm" type="button" data-new hidden>
+                새 허가서 작성
+              </button>
+            </div>
+
+            <div class="permit-filterrow">
+              <div class="admin-filters" role="group" aria-label="거르기">
+                <button class="filter on" type="button" data-pfilter="">전체</button>
+                <button class="filter" type="button" data-pfilter="wait">대기</button>
+                <button class="filter" type="button" data-pfilter="허가">허가</button>
+                <button class="filter" type="button" data-pfilter="반려">반려</button>
+                <button class="filter" type="button" data-pfilter="종료">종료</button>
+              </div>
+              <p class="history-count" data-count>불러오는 중입니다.</p>
+            </div>
+
+            <div class="history-list permit-list" data-rows></div>
+            <p class="history-empty" data-empty hidden>
+              해당하는 허가서가 없습니다.
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= 작성 ================= -->
+      <div data-form-view hidden>
+        <div class="page-head">
+          <div class="container">
+            <nav class="breadcrumb" aria-label="현재 위치">
+              <a href="index.html">홈</a>
+              <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                <path d="M4.5 2.5L8 6l-3.5 3.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <a href="permit.html">안전작업허가</a>
+              <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                <path d="M4.5 2.5L8 6l-3.5 3.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>허가서 작성</span>
+            </nav>
+            <h1 class="display-lg">안전작업 계획(허가)서 작성</h1>
+          </div>
+        </div>
+
+        <div class="container">
+          <div class="form-layout">
+            <form id="permit-form" novalidate>
+              <!-- 1. 작업 종류 -->
+              <fieldset class="formblock" data-block="0">
+                <legend class="formblock-legend">어떤 위험작업입니까</legend>
+                <p class="formblock-note">
+                  해당하는 작업을 모두 고르세요. 고른 작업의 안전조치 항목이
+                  4단계에 나옵니다.
+                </p>
+
+                <div class="field">
+                  <span class="field-label">
+                    <span>작업 종류</span>
+                    <span class="field-req">필수</span>
+                  </span>
+                  <div class="choice-grid choice-grid-text" role="group" aria-label="작업 종류">
+                    <label class="choice"><input type="checkbox" name="kind" value="fire" /><span class="choice-box"><span>화기작업</span></span></label>
+                    <label class="choice"><input type="checkbox" name="kind" value="high" /><span class="choice-box"><span>고소작업</span></span></label>
+                    <label class="choice"><input type="checkbox" name="kind" value="confined" /><span class="choice-box"><span>밀폐공간</span></span></label>
+                    <label class="choice"><input type="checkbox" name="kind" value="elec" /><span class="choice-box"><span>전기작업</span></span></label>
+                    <label class="choice"><input type="checkbox" name="kind" value="dig" /><span class="choice-box"><span>굴착작업</span></span></label>
+                    <label class="choice"><input type="checkbox" name="kind" value="heavy" /><span class="choice-box"><span>중장비</span></span></label>
+                    <label class="choice"><input type="checkbox" name="kind" value="heat" /><span class="choice-box"><span>폭염작업(야외)</span></span></label>
+                    <label class="choice"><input type="checkbox" name="kind" value="etc" /><span class="choice-box"><span>기타</span></span></label>
+                  </div>
+                  <p class="field-error" data-error-for="kind"></p>
+                </div>
+
+                <div class="field" data-when="etc">
+                  <label class="field-label" for="kind-etc">
+                    <span>기타 작업</span>
+                    <span class="field-req">필수</span>
+                  </label>
+                  <input class="input" id="kind-etc" name="kindEtc" placeholder="예) 도장작업" />
+                  <p class="field-error"></p>
+                </div>
+              </fieldset>
+
+              <!-- 2. 공사 정보 -->
+              <fieldset class="formblock" data-block="1">
+                <legend class="formblock-legend formblock-legend-solo">공사와 업체</legend>
+
+                <div class="field-row">
+                  <div class="field">
+                    <label class="field-label" for="project">
+                      <span>공사명</span>
+                      <span class="field-req">필수</span>
+                    </label>
+                    <input class="input" id="project" name="project" placeholder="예) EU7 자동화로봇 설치" />
+                    <p class="field-error"></p>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="vendor">
+                      <span>업체명</span>
+                      <span class="field-req">필수</span>
+                    </label>
+                    <input class="input" id="vendor" name="vendor" />
+                    <p class="field-error"></p>
+                  </div>
+                </div>
+
+                <div class="field-row">
+                  <div class="field">
+                    <label class="field-label" for="vendor-ceo">업체 대표</label>
+                    <input class="input" id="vendor-ceo" name="vendorCeo" />
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="workers">작업 인원</label>
+                    <input class="input" id="workers" name="workers" type="number" min="1" max="999" inputmode="numeric" placeholder="명" />
+                  </div>
+                </div>
+
+                <div class="field-row">
+                  <div class="field">
+                    <label class="field-label" for="chief">안전/작업 책임자</label>
+                    <input class="input" id="chief" name="chief" />
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="chief-tel">책임자 연락처</label>
+                    <input class="input" id="chief-tel" name="chiefTel" type="tel" inputmode="tel" placeholder="010-0000-0000" />
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- 3. 언제·어디서·무엇을 -->
+              <fieldset class="formblock" data-block="2">
+                <legend class="formblock-legend formblock-legend-solo">언제, 어디서, 무엇을</legend>
+
+                <div class="field-row">
+                  <div class="field">
+                    <label class="field-label" for="from">
+                      <span>작업 시작일</span>
+                      <span class="field-req">필수</span>
+                    </label>
+                    <input class="input" type="date" id="from" name="from" min="2000-01-01" max="2099-12-31" />
+                    <p class="field-error"></p>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="to">
+                      <span>작업 종료일</span>
+                      <span class="field-req">필수</span>
+                    </label>
+                    <input class="input" type="date" id="to" name="to" min="2000-01-01" max="2099-12-31" />
+                    <p class="field-error"></p>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="place">
+                    <span>작업 장소</span>
+                    <span class="field-req">필수</span>
+                  </label>
+                  <input class="input" id="place" name="place" placeholder="예) 가공동 1층 현장 내" />
+                  <p class="field-error"></p>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="content">
+                    <span>작업 내용</span>
+                    <span class="field-req">필수</span>
+                  </label>
+                  <textarea class="textarea textarea-short" id="content" name="content" maxlength="1000" placeholder="예) 주입냉각 집진기 AC TOWER 연결 덕트 분리 및 수정"></textarea>
+                  <p class="field-error"></p>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="equip">기계·기구·장비</label>
+                  <input class="input" id="equip" name="equip" placeholder="예) 100TON 크레인" />
+                </div>
+              </fieldset>
+
+              <!-- 4. 안전조치 이행 계획사항 -->
+              <fieldset class="formblock" data-block="3">
+                <legend class="formblock-legend">안전조치 이행 계획사항</legend>
+                <p class="formblock-note">
+                  묶음마다 한 가지 이상 체크해야 합니다. [공통]은 모든 작업에
+                  해당합니다.
+                </p>
+
+                <!-- 묶음 순서는 출력되는 허가서의 칸 순서와 같습니다 (윗줄 넷, 아랫줄 넷).
+                     시트와 출력물이 여기 적힌 글자를 그대로 씁니다. 문구는 여기서만 고치세요. -->
+                <div class="checkgroup" data-group="fire" data-when="fire">
+                  <p class="checkgroup-title">화기 작업</p>
+                  <div class="checklist">
+                    <label class="checkrow"><input type="checkbox" /><span>불티 비산방지 조치 실시</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>소화기 비치</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>소화수 비치</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>가스호스·용기 이상 유무 점검</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>화기감시자 배치</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>작업 전·중 가스농도 측정</span></label>
+                  </div>
+                  <p class="field-error" data-error-for="g-fire"></p>
+                </div>
+
+                <div class="checkgroup" data-group="high" data-when="high">
+                  <p class="checkgroup-title">고소 작업</p>
+                  <div class="checklist">
+                    <label class="checkrow"><input type="checkbox" /><span>안전대 착용 및 고리걸이 시설 설치</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>안전난간·작업발판 설치</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>추락 및 비산방지 조치 실시</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>사다리 안전 준수(2인1조 등)</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>고소작업대 안전장치 사전 점검</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>작업지휘자 배치</span></label>
+                  </div>
+                  <p class="field-error" data-error-for="g-high"></p>
+                </div>
+
+                <div class="checkgroup" data-group="confined" data-when="confined">
+                  <p class="checkgroup-title">밀폐공간 작업</p>
+                  <div class="checklist">
+                    <label class="checkrow"><input type="checkbox" /><span>산소농도 측정 실시(18%~23.5%)</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>환기 및 배기장치 설치</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>명판 설치 및 표지 부착</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>작업지휘자 배치</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>구급용구 비치</span></label>
+                  </div>
+                  <p class="field-error" data-error-for="g-confined"></p>
+                </div>
+
+                <div class="checkgroup" data-group="elec" data-when="elec">
+                  <p class="checkgroup-title">전기 작업</p>
+                  <div class="checklist">
+                    <label class="checkrow"><input type="checkbox" /><span>주전원 차단 실시</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>접지 및 콘센트 상태 점검</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>안전표지판 부착</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>잠금 장치 설치</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>전선 상태 점검</span></label>
+                  </div>
+                  <p class="field-error" data-error-for="g-elec"></p>
+                </div>
+
+                <div class="checkgroup" data-group="dig" data-when="dig">
+                  <p class="checkgroup-title">굴착 작업</p>
+                  <div class="checklist">
+                    <label class="checkrow"><input type="checkbox" /><span>지하매설물 도면 확인</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>매설전선 전원 차단</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>작업장소 안전조치 실시</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>안전지역 붕괴방지 조치 실시</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>작업지휘자 배치</span></label>
+                  </div>
+                  <p class="field-error" data-error-for="g-dig"></p>
+                </div>
+
+                <div class="checkgroup" data-group="heavy" data-when="heavy">
+                  <p class="checkgroup-title">중장비 작업</p>
+                  <div class="checklist">
+                    <label class="checkrow"><input type="checkbox" /><span>작업구역 차단선 설치</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>제한구역 출입제한 조치</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>위험표지 설치</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>안전장치 확인 및 유자격자 운전</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>작업지휘자 배치</span></label>
+                  </div>
+                  <p class="field-error" data-error-for="g-heavy"></p>
+                </div>
+
+                <div class="checkgroup" data-group="heat" data-when="heat">
+                  <p class="checkgroup-title">폭염 작업(옥외)</p>
+                  <div class="checklist">
+                    <label class="checkrow"><input type="checkbox" /><span>온·습도계 비치, 체감온도 측정·기록</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>온열질환 매뉴얼, 응급조치요령 비치</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>물·그늘·냉방 시설 확보</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>체감 33℃ 이상 시 휴식시간 부여</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>온열질환 예방 교육 실시</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>소금, 식염포도당 비치</span></label>
+                  </div>
+                  <p class="field-error" data-error-for="g-heat"></p>
+                </div>
+
+                <div class="checkgroup" data-group="common">
+                  <p class="checkgroup-title">공통</p>
+                  <div class="checklist">
+                    <label class="checkrow"><input type="checkbox" /><span>안전보호구 착용</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>장비(수공구) 상태 점검 및 방호조치</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>정리정돈 실시</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>복장 상태 준수</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>지정장소 외 흡연 금지</span></label>
+                  </div>
+                  <p class="field-error" data-error-for="g-common"></p>
+                </div>
+
+                <div class="permit-extra">
+                  <p class="checkgroup-title">기타 안전작업 확인 사항</p>
+                  <ul data-extra>
+                    <li>작업 관리감독자 배치</li>
+                    <li>작업 전 점검 실시</li>
+                    <li>작업 (전 · 중 · 후) 3정5S 준수</li>
+                    <li>작업 환경에 맞는 개인 안전보호구 착용</li>
+                  </ul>
+                </div>
+              </fieldset>
+
+              <!-- 5. 제출 서류 -->
+              <fieldset class="formblock" data-block="4">
+                <legend class="formblock-legend">제출 서류</legend>
+                <p class="formblock-note">
+                  1단계에서 고른 작업에 따라 내야 할 서류가 나옵니다. 허가서와
+                  함께 종이로 받은 서류를 표시하세요.
+                </p>
+
+                <!-- 위험작업 분류별 허가서 외 제출서류 (사용자가 준 표 그대로).
+                     안전보건교육은 모든 작업에 들어가서 [공통]으로 한 번만 둡니다. -->
+                <div class="checkgroup" data-paper="common">
+                  <p class="checkgroup-title">공통</p>
+                  <div class="checklist">
+                    <label class="checkrow"><input type="checkbox" /><span>안전보건교육</span></label>
+                  </div>
+                </div>
+
+                <div class="checkgroup" data-paper="fire" data-when="fire">
+                  <p class="checkgroup-title">화기작업</p>
+                  <div class="checklist">
+                    <label class="checkrow"><input type="checkbox" /><span>비상대응체계 여부</span></label>
+                  </div>
+                </div>
+
+                <div class="checkgroup" data-paper="high" data-when="high">
+                  <p class="checkgroup-title">고소작업</p>
+                  <div class="checklist">
+                    <label class="checkrow"><input type="checkbox" /><span>보호구지급 기록지</span></label>
+                  </div>
+                </div>
+
+                <div class="checkgroup" data-paper="confined" data-when="confined">
+                  <p class="checkgroup-title">밀폐공간</p>
+                  <div class="checklist">
+                    <label class="checkrow"><input type="checkbox" /><span>산소·가스농도측정지</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>보호구지급 기록지</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>훈련일지</span></label>
+                  </div>
+                </div>
+
+                <div class="checkgroup" data-paper="elec" data-when="elec">
+                  <p class="checkgroup-title">전기작업</p>
+                  <div class="checklist">
+                    <label class="checkrow"><input type="checkbox" /><span>절연조치 여부</span></label>
+                  </div>
+                </div>
+
+                <div class="checkgroup" data-paper="dig" data-when="dig">
+                  <p class="checkgroup-title">굴착작업</p>
+                  <div class="checklist">
+                    <label class="checkrow"><input type="checkbox" /><span>작업계획서</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>면허·자격여부</span></label>
+                  </div>
+                </div>
+
+                <div class="checkgroup" data-paper="heavy" data-when="heavy">
+                  <p class="checkgroup-title">중장비</p>
+                  <div class="checklist">
+                    <label class="checkrow"><input type="checkbox" /><span>작업계획서</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>면허·자격여부</span></label>
+                  </div>
+                </div>
+
+                <div class="checkgroup" data-paper="heat" data-when="heat">
+                  <p class="checkgroup-title">폭염작업(야외)</p>
+                  <div class="checklist">
+                    <label class="checkrow"><input type="checkbox" /><span>온도측정·기록</span></label>
+                  </div>
+                </div>
+
+                <div class="field permit-paper-etc">
+                  <label class="field-label" for="paper-etc">그 밖의 서류</label>
+                  <input class="input" id="paper-etc" name="paperEtc" placeholder="예) 고소작업대 작업계획서" />
+                </div>
+              </fieldset>
+
+              <!-- 6. 관리 부서 -->
+              <fieldset class="formblock" data-block="5">
+                <legend class="formblock-legend formblock-legend-solo">관리 부서 담당자</legend>
+
+                <div class="field-row field-row-3">
+                  <div class="field">
+                    <label class="field-label" for="dept">
+                      <span>관리 부서</span>
+                      <span class="field-req">필수</span>
+                    </label>
+                    <input class="input" id="dept" name="dept" placeholder="예) 설비기술팀" />
+                    <p class="field-error"></p>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="manager">
+                      <span>담당자</span>
+                      <span class="field-req">필수</span>
+                    </label>
+                    <input class="input" id="manager" name="manager" autocomplete="name" />
+                    <p class="field-error"></p>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="manager-tel">연락처</label>
+                    <input class="input" id="manager-tel" name="managerTel" type="tel" inputmode="tel" placeholder="010-0000-0000" />
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="form-submit">
+                <p class="fine">
+                  제출하면 안전관리자에게 검토 요청이 갑니다. 안전관리자 허가와
+                  안전팀장 승인을 받아야 작업할 수 있습니다.
+                </p>
+                <button class="btn btn-secondary" type="button" data-cancel>취소</button>
+                <button class="btn btn-primary btn-lg" type="submit" data-submit>제출하기</button>
+              </div>
+            </form>
+
+            <aside class="form-aside">
+              <div class="card">
+                <p class="aside-title">작성 순서</p>
+                <ol class="steps" data-steps>
+                  <li data-step="0">작업 종류</li>
+                  <li data-step="1">공사와 업체</li>
+                  <li data-step="2">기간·장소·내용</li>
+                  <li data-step="3">안전조치 계획</li>
+                  <li data-step="4">제출 서류</li>
+                  <li data-step="5">관리 부서</li>
+                </ol>
+              </div>
+
+              <div class="card card-cream">
+                <p class="aside-title">허가 절차</p>
+                <ol class="flow">
+                  <li><strong>작성</strong><span>관리 부서 담당자가 작성합니다</span></li>
+                  <li><strong>검토 · 허가</strong><span>안전관리자가 확인하고 허가합니다</span></li>
+                  <li><strong>승인</strong><span>안전팀장이 최종 승인합니다</span></li>
+                  <li><strong>게시</strong><span>허가서를 인쇄해 공사장 입구 입간판에 붙인 뒤 작업합니다</span></li>
+                </ol>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= 허가서 보기 · 인쇄 ================= -->
+      <div data-print-view hidden>
+        <div class="container permit-printbar">
+          <button class="btn btn-secondary btn-sm" type="button" data-print-back>← 목록으로</button>
+          <button class="btn btn-primary btn-sm" type="button" data-print-go>인쇄하기</button>
+        </div>
+        <div class="pw-page" data-sheet></div>
+      </div>
+    </main>
+
+    <footer class="footer footer-slim">
+      <div class="container">
+        <div class="footer-bottom footer-bottom-flat">
+          <div class="footer-contact contact-dark">
+            <div class="footer-brand">
+              <svg
+                class="brand-mark"
+                viewBox="0 0 24 24"
+                fill="#cc785c"
+                aria-hidden="true"
+              >
+                <rect x="10.3" y="2" width="3.4" height="20" rx="1.7" />
+                <rect x="2" y="10.3" width="20" height="3.4" rx="1.7" />
+                <g transform="rotate(45 12 12)">
+                  <rect x="10.7" y="5" width="2.6" height="14" rx="1.3" />
+                  <rect x="5" y="10.7" width="14" height="2.6" rx="1.3" />
+                </g>
+              </svg>
+              <span class="brand-name" data-site="portal">안전본부</span>
+            </div>
+            <p class="contact-name">서버 문의 · ADMIN</p>
+            <ul class="contact-list">
+              <li>H : <a href="tel:010-9229-0533">010-9229-0533</a></li>
+              <li>
+                E :
+                <a href="mailto:bum13576@gmail.com">bum13576@gmail.com</a>
+              </li>
+            </ul>
+          </div>
+
+          <p class="footer-legal">
+            <span>개인정보 처리방침</span>
+            <span>제보자 보호 규정</span>
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/config.js"></script>
+    <script src="assets/auth.js"></script>
+    <script src="assets/tel.js"></script>
+    <script src="assets/app.js"></script>
+    <script src="assets/mypage.js"></script>
+    <script src="assets/permit.js"></script>
+  </body>
+</html>

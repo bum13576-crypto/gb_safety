@@ -107,6 +107,7 @@
     const rows = [
       ["이름", me.name],
       ["구분", roleLabel(me.role)],
+      ["권한", me.perm],
       ["소속 기업", me.companyName],
       ["아이디", me.loginId],
       ["휴대폰", me.tel],
@@ -122,12 +123,6 @@
         );
       })
       .join("");
-  }
-
-  function roleLabel(role) {
-    if (role === AUTH.ROLE.OWNER) return "메인 관리자";
-    if (role === AUTH.ROLE.ADMIN) return "관리자";
-    return "근로자";
   }
 
   function esc(s) {
