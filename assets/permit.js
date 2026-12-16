@@ -436,7 +436,7 @@
       const k = pickedKinds();
       return k.length > 0 && (k.indexOf("etc") === -1 || !!val("#kind-etc"));
     }
-    if (n === 1) return !!val("#project") && !!val("#vendor");
+    if (n === 1) return ["#project", "#vendor", "#vendor-ceo", "#workers", "#chief", "#chief-tel"].every((s) => !!val(s));
     if (n === 2) return !!val("#from") && !!val("#to") && !!val("#place") && !!val("#content");
     if (n === 3) return shownGroups().every((g) => $$("input:checked", g).length > 0);
     if (n === 4) return shownPapers().some((g) => $$("input:checked", g).length > 0) || !!val("#paper-etc");
@@ -494,6 +494,10 @@
 
     need("#project", "공사명을 적어 주세요.");
     need("#vendor", "업체명을 적어 주세요.");
+    need("#vendor-ceo", "업체 대표를 적어 주세요.");
+    need("#workers", "작업 인원을 적어 주세요.");
+    need("#chief", "안전/작업 책임자를 적어 주세요.");
+    need("#chief-tel", "책임자 연락처를 적어 주세요.");
     need("#from", "작업 시작일을 골라 주세요.");
     need("#to", "작업 종료일을 골라 주세요.");
     if (val("#from") && val("#to") && val("#to") < val("#from")) {

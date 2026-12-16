@@ -9,7 +9,7 @@
       content="화기·고소·밀폐공간 등 위험작업의 안전작업 계획(허가)서를 작성하고, 안전관리자 허가와 안전팀장 승인을 받습니다."
     />
     <meta name="robots" content="noindex, nofollow" />
-    <link rel="stylesheet" href="assets/style.css?v=20261216e" />
+    <link rel="stylesheet" href="assets/style.css?v=20261216f" />
     <link rel="apple-touch-icon" href="assets/icon-180.png" />
     <link rel="icon" type="image/png" href="assets/icon-180.png" />
   </head>
@@ -248,23 +248,39 @@
 
                 <div class="field-row">
                   <div class="field">
-                    <label class="field-label" for="vendor-ceo">업체 대표</label>
+                    <label class="field-label" for="vendor-ceo">
+                      <span>업체 대표</span>
+                      <span class="field-req">필수</span>
+                    </label>
                     <input class="input" id="vendor-ceo" name="vendorCeo" />
+                    <p class="field-error"></p>
                   </div>
                   <div class="field">
-                    <label class="field-label" for="workers">작업 인원</label>
+                    <label class="field-label" for="workers">
+                      <span>작업 인원</span>
+                      <span class="field-req">필수</span>
+                    </label>
                     <input class="input" id="workers" name="workers" type="number" min="1" max="999" inputmode="numeric" placeholder="명" />
+                    <p class="field-error"></p>
                   </div>
                 </div>
 
                 <div class="field-row">
                   <div class="field">
-                    <label class="field-label" for="chief">안전/작업 책임자</label>
+                    <label class="field-label" for="chief">
+                      <span>안전/작업 책임자</span>
+                      <span class="field-req">필수</span>
+                    </label>
                     <input class="input" id="chief" name="chief" />
+                    <p class="field-error"></p>
                   </div>
                   <div class="field">
-                    <label class="field-label" for="chief-tel">책임자 연락처</label>
+                    <label class="field-label" for="chief-tel">
+                      <span>책임자 연락처</span>
+                      <span class="field-req">필수</span>
+                    </label>
                     <input class="input" id="chief-tel" name="chiefTel" type="tel" inputmode="tel" placeholder="010-0000-0000" />
+                    <p class="field-error"></p>
                   </div>
                 </div>
               </fieldset>
@@ -591,13 +607,13 @@
 
     <!-- 뒤의 ?v= 는 판 번호입니다. 이 화면이 쓰는 파일을 고치면 숫자를 바꿔야
          브라우저가 예전 파일을 꺼내 쓰지 않고 새로 받습니다. 예) 20261216d → 20261217a -->
-    <script src="assets/config.js?v=20261216e"></script>
-    <script src="assets/auth.js?v=20261216e"></script>
-    <script src="assets/tel.js?v=20261216e"></script>
-    <script src="assets/app.js?v=20261216e"></script>
-    <script src="assets/sigpad.js?v=20261216e"></script>
-    <script src="assets/mypage.js?v=20261216e"></script>
-    <script src="assets/permit-sheet.js?v=20261216e"></script>
-    <script src="assets/permit.js?v=20261216e"></script>
+    <script src="assets/config.js?v=20261216f"></script>
+    <script src="assets/auth.js?v=20261216f"></script>
+    <script src="assets/tel.js?v=20261216f"></script>
+    <script src="assets/app.js?v=20261216f"></script>
+    <script src="assets/sigpad.js?v=20261216f"></script>
+    <script src="assets/mypage.js?v=20261216f"></script>
+    <script src="assets/permit-sheet.js?v=20261216f"></script>
+    <script src="assets/permit.js?v=20261216f"></script>
   </body>
 </html>
