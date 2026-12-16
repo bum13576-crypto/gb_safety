@@ -1,0 +1,4819 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap");
+
+/* ============================================================
+   Tokens
+   ============================================================ */
+:root {
+  /* Surface */
+  --canvas: #faf9f5;
+  --surface-soft: #f5f0e8;
+  --surface-card: #efe9de;
+  --surface-cream-strong: #e8e0d2;
+  --surface-white: #ffffff;
+  --surface-dark: #181715;
+  --surface-dark-elevated: #252320;
+  --surface-dark-soft: #1f1e1b;
+
+  /* Ink */
+  --ink: #141413;
+  --body-strong: #252523;
+  --body: #3d3d3a;
+  --muted: #6c6a64;
+  --muted-soft: #8e8b82;
+  --on-dark: #faf9f5;
+  --on-dark-soft: #a09d96;
+  --on-ink: #ffffff;
+
+  /* Brand */
+  --coral: #cc785c;
+  --coral-active: #a9583e;
+  --coral-wash: #f7ece7;
+
+  /* Lines */
+  --hairline: #e6dfd8;
+  --hairline-soft: #ebe6df;
+  --hairline-dark: #302d29;
+
+  /* Risk grades — safety domain semantics */
+  --risk-a: #c64545;
+  --risk-a-wash: #fbeeec;
+  --risk-b: #d4a017;
+  --risk-b-wash: #fbf4e2;
+  --risk-c: #4a8f5e;
+  --risk-c-wash: #eaf3ec;
+
+  /* Type */
+  --serif: "Noto Serif KR", "Nanum Myeongjo", Georgia, serif;
+  --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Radius */
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+  --r-pill: 9999px;
+
+  /* Space */
+  --s-xxs: 4px;
+  --s-xs: 8px;
+  --s-sm: 12px;
+  --s-md: 16px;
+  --s-lg: 24px;
+  --s-xl: 32px;
+  --s-xxl: 48px;
+  --s-section: 96px;
+
+  --container: 1200px;
+  --header-h: 64px;
+  --alertbar-h: 36px;
+}
+
+/* ============================================================
+   Reset
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--body);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* 한글 기본값은 글자 단위로 끊겨 '적어두/세요'가 됩니다 */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+img,
+svg {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--coral);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+fieldset {
+  margin: 0;
+}
+
+fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+/* .field-row 등은 display를 직접 지정하므로 hidden 속성이 눌립니다 */
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 2px;
+  border-radius: var(--r-xs);
+}
+
+::selection {
+  background: var(--coral);
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ============================================================
+   Typography
+   ============================================================ */
+.display-xl,
+.display-lg,
+.display-md,
+.display-sm {
+  font-family: var(--serif);
+  font-weight: 400;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.display-xl {
+  font-size: clamp(34px, 5.2vw, 60px);
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+}
+
+.display-lg {
+  font-size: clamp(28px, 3.6vw, 44px);
+  line-height: 1.24;
+  letter-spacing: -0.025em;
+}
+
+.display-md {
+  font-size: clamp(24px, 2.6vw, 34px);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.display-sm {
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.34;
+  letter-spacing: -0.015em;
+}
+
+.lede {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--body);
+  max-width: 46ch;
+  word-break: keep-all;
+}
+
+.lede-on-dark {
+  color: var(--on-dark-soft);
+}
+
+.lede-next {
+  margin-top: 20px;
+}
+
+.section-intro {
+  max-width: 52ch;
+  margin-bottom: var(--s-xl);
+}
+
+.section-intro .display-md {
+  margin-bottom: var(--s-sm);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.fine {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted-soft);
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: 0.92em;
+  letter-spacing: -0.01em;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* 번역문이 줄바꿈 위치를 직접 정합니다 */
+.pre-line {
+  white-space: pre-line;
+}
+
+/* ============================================================
+   Layout
+   ============================================================ */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.section {
+  padding-block: var(--s-section);
+}
+
+.section-tight {
+  padding-block: 64px;
+}
+
+.band-soft {
+  background: var(--surface-soft);
+  border-block: 1px solid var(--hairline-soft);
+}
+
+.band-dark {
+  background: var(--surface-dark);
+  color: var(--on-dark-soft);
+}
+
+.band-dark .display-md,
+.band-dark .display-lg,
+.band-dark .display-sm {
+  color: var(--on-dark);
+}
+
+/* 검은 밴드(하인리히 법칙)는 본문이 아니라 곁들이는 설명입니다.
+   제목·글·여백을 본문보다 한 단계 작게 잡아 덩어리 전체를 줄입니다.
+   점 그래프 크기는 .ratio-field의 max-width가 따로 정합니다.
+   이 밴드는 index.html 맨 아래 한 곳에만 씁니다. */
+.section.band-dark {
+  padding-block: 56px;
+}
+
+/* 글과 점 그래프는 한 덩어리로 붙여서 가운데에 놓습니다.
+   반반으로 나누면(1fr 1fr) 글은 왼쪽 끝, 그래프는 오른쪽 끝에 붙고
+   가운데가 텅 빕니다. 두 칸의 너비를 직접 정하고 남는 자리를 양옆으로
+   보내야 둘이 붙어 보입니다. */
+.band-dark .hero-grid {
+  grid-template-columns: minmax(0, 420px) 360px;
+  justify-content: center;
+  gap: 56px;
+}
+
+.band-dark .display-lg {
+  font-size: clamp(21px, 2.1vw, 28px);
+}
+
+/* 글줄 길이는 위 칸 너비가 정합니다. 여기에 max-width를 다시 걸면
+   칸 안에서 글이 또 한 번 줄어들어 그래프와 사이가 벌어집니다. */
+.band-dark .lede {
+  font-size: 14.5px;
+  line-height: 1.65;
+  max-width: none;
+}
+
+.band-dark .lede-next {
+  margin-top: 14px;
+}
+
+.rule {
+  border: 0;
+  border-top: 1px solid var(--hairline);
+  margin: 0;
+}
+
+.stack-sm > * + * {
+  margin-top: var(--s-sm);
+}
+.stack-md > * + * {
+  margin-top: var(--s-md);
+}
+.stack-lg > * + * {
+  margin-top: var(--s-lg);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--ink);
+  color: var(--on-ink);
+  padding: 12px 20px;
+  border-radius: 0 0 var(--r-md) 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* ============================================================
+   Emergency bar — always-visible site chrome
+   ============================================================ */
+.alertbar {
+  background: var(--surface-dark);
+  color: var(--on-dark-soft);
+  font-size: 13px;
+  line-height: var(--alertbar-h);
+  height: var(--alertbar-h);
+  overflow: hidden;
+}
+
+.alertbar .container {
+  display: flex;
+  align-items: center;
+  gap: var(--s-lg);
+}
+
+.alertbar-label {
+  color: var(--on-dark);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.alertbar-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--risk-a);
+  flex-shrink: 0;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.alertbar a {
+  color: var(--on-dark-soft);
+}
+
+.alertbar a:hover {
+  color: var(--on-dark);
+}
+
+.alertbar-spacer {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   Header
+   ============================================================ */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(250, 249, 245, 0.88);
+  backdrop-filter: saturate(1.4) blur(12px);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid var(--hairline-soft);
+}
+
+.header .container {
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  gap: var(--s-lg);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.brand:hover {
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: var(--s-md);
+}
+
+.nav-link {
+  display: inline-block;
+  padding: 8px 10px;
+  border-radius: var(--r-md);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--body);
+  white-space: nowrap; /* 번역문이 길어도 두 줄로 접히지 않게 합니다 */
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav-link:hover {
+  background: var(--surface-card);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.nav-link[aria-current="page"] {
+  color: var(--ink);
+  background: var(--surface-card);
+}
+
+.header-end {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--s-sm);
+  flex-shrink: 0;
+}
+
+/* User chip */
+.userchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 6px 5px 12px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-pill);
+  background: var(--surface-white);
+}
+
+/* 이름 왼쪽에 붙는 구분 — 메인 · 관리자 · 근로자 */
+.userchip-role {
+  flex-shrink: 0;
+  padding: 3px 8px;
+  border-radius: var(--r-pill);
+  background: var(--surface-soft);
+  color: var(--body);
+  font-size: 11px;
+  font-weight: 700;
+  font-family: var(--sans);
+}
+
+.userchip-text {
+  font-size: 13px;
+  line-height: 1.25;
+  text-align: right;
+}
+
+.userchip-name {
+  color: var(--ink);
+  font-weight: 600;
+  display: block;
+}
+
+.userchip-team {
+  color: var(--muted-soft);
+  font-size: 11.5px;
+  display: block;
+}
+
+.userchip-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surface-dark);
+  color: var(--on-dark);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--sans);
+  flex-shrink: 0;
+}
+
+/* Hamburger */
+/* display:none은 그대로 두어야 합니다. 넓은 화면에서는 위쪽 메뉴가 보이므로
+   햄버거를 숨기고, 900px 이하에서만 display:grid로 켭니다(맨 아래 미디어쿼리). */
+.hamburger {
+  display: none;
+  width: 32px;
+  height: 31px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: var(--surface-white);
+  cursor: pointer;
+  padding: 2px;
+  place-items: center;
+}
+
+.hamburger span {
+  display: block;
+  /* 네모(32×31)와 줄 폭 12px 모두 사용자가 정한 값입니다. */
+  width: 12px;
+  height: 1.5px;
+  background: var(--ink);
+  margin: 3px auto;
+  transition: transform 0.22s ease, opacity 0.18s ease;
+}
+
+.hamburger[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(4.5px) rotate(45deg);
+}
+.hamburger[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-4.5px) rotate(-45deg);
+}
+
+/* Mobile sheet */
+.mobile-sheet {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background: var(--canvas);
+  padding: calc(var(--header-h) + var(--alertbar-h) + 24px) 24px 40px;
+  overflow-y: auto;
+}
+
+.mobile-sheet.open {
+  display: block;
+}
+
+.mobile-sheet nav {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--hairline);
+}
+
+.mobile-sheet nav a {
+  padding: 18px 4px;
+  border-bottom: 1px solid var(--hairline);
+  font-family: var(--serif);
+  font-size: 21px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.mobile-sheet nav a:hover {
+  text-decoration: none;
+  color: var(--coral);
+}
+
+.mobile-sheet-foot {
+  margin-top: var(--s-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-sm);
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 20px;
+  border-radius: var(--r-md);
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--sans);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s ease, border-color 0.16s ease,
+    color 0.16s ease, transform 0.06s ease;
+}
+
+.btn:hover {
+  text-decoration: none;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.btn-primary:hover {
+  background: #2e2d2a;
+}
+
+.btn-primary:disabled {
+  background: var(--surface-cream-strong);
+  color: var(--muted-soft);
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  background: var(--surface-white);
+  color: var(--ink);
+  border-color: var(--hairline);
+}
+
+.btn-secondary:hover {
+  border-color: var(--muted-soft);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+}
+
+.btn-ghost:hover {
+  background: var(--surface-card);
+}
+
+.btn-on-dark {
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+.btn-on-dark:hover {
+  background: #fff;
+}
+
+.btn-on-coral {
+  background: var(--surface-white);
+  color: var(--ink);
+}
+
+.btn-lg {
+  height: 50px;
+  padding: 0 26px;
+  font-size: 15px;
+}
+
+.btn-sm {
+  height: 34px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-sm);
+}
+
+.textlink {
+  color: var(--coral);
+  font-weight: 500;
+  font-size: 14px;
+}
+
+/* ============================================================
+   Badges
+   ============================================================ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 11px;
+  border-radius: var(--r-pill);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.badge-neutral {
+  background: var(--surface-card);
+  color: var(--body-strong);
+}
+
+.badge-outline {
+  border: 1px solid var(--hairline);
+  background: var(--surface-white);
+  color: var(--muted);
+}
+
+.badge-coral {
+  background: var(--coral);
+  color: #fff;
+}
+
+.badge-a {
+  background: var(--risk-a-wash);
+  color: var(--risk-a);
+}
+.badge-b {
+  background: var(--risk-b-wash);
+  color: #8a6a0d;
+}
+.badge-c {
+  background: var(--risk-c-wash);
+  color: #2f6b41;
+}
+
+.badge-dot::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   Cards
+   ============================================================ */
+.card {
+  background: var(--surface-white);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  padding: var(--s-xl);
+}
+
+.card-cream {
+  background: var(--surface-card);
+  border-color: transparent;
+}
+
+.card-dark {
+  background: var(--surface-dark);
+  border-color: var(--hairline-dark);
+  color: var(--on-dark-soft);
+}
+
+.grid {
+  display: grid;
+  gap: var(--s-md);
+}
+
+.grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+.grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.grid-wide {
+  gap: var(--s-xxl);
+}
+
+/* ============================================================
+   Action cards — the primary task grid
+   ============================================================ */
+.action-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-white);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  padding: var(--s-lg) var(--s-lg) var(--s-xl);
+  color: var(--body);
+  transition: border-color 0.18s ease, background 0.18s ease,
+    transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* 마우스를 올리면 살짝 떠오른다 (사용자가 참고 사이트를 보여주며 요청) */
+.action-card:hover {
+  text-decoration: none;
+  border-color: var(--ink);
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(20, 20, 19, 0.08);
+}
+
+.action-card:hover .action-card-title {
+  color: var(--ink);
+}
+
+.action-card-icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: var(--s-lg);
+  color: var(--ink);
+}
+
+.action-card-title {
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.action-card-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+  word-break: keep-all;
+  flex: 1;
+}
+
+.action-card-meta {
+  margin-top: var(--s-lg);
+  padding-top: var(--s-sm);
+  border-top: 1px solid var(--hairline-soft);
+  font-size: 12.5px;
+  color: var(--muted-soft);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.lock-icon {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero {
+  padding-block: 88px 96px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  align-items: center;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--coral);
+  margin-bottom: var(--s-md);
+}
+
+.hero h1 {
+  margin-bottom: var(--s-lg);
+}
+
+.hero .lede {
+  margin-bottom: var(--s-xl);
+}
+
+.hero-note {
+  margin-top: var(--s-md);
+  font-size: 13px;
+  color: var(--muted-soft);
+}
+
+/* Usage chart — the hero's centrepiece */
+.chart {
+  background: var(--surface-dark);
+  border-radius: var(--r-xl);
+  padding: var(--s-xl);
+  color: var(--on-dark-soft);
+}
+
+/* 항목별 색은 막대와 범례 점이 같아야 짝이 읽힙니다 */
+.chart [data-tone="report"] {
+  --tone: var(--coral);
+}
+.chart [data-tone="permit"] {
+  --tone: #ddb03a;
+}
+.chart [data-tone="training"] {
+  --tone: #6f9d7e;
+}
+.chart [data-tone="msds"] {
+  --tone: #c8b8a4;
+}
+
+.chart-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-md);
+  padding-bottom: var(--s-md);
+  border-bottom: 1px solid var(--hairline-dark);
+}
+
+.chart-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--on-dark);
+}
+
+.chart-updated {
+  font-size: 11.5px;
+  color: var(--on-dark-soft);
+  font-family: var(--mono);
+}
+
+.chart-plot {
+  padding-top: var(--s-xl);
+}
+
+.chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 눈금선이 있어야 선의 높이를 대략이라도 수치로 읽습니다 */
+.chart-grid {
+  stroke: #2a2825;
+  stroke-width: 1;
+}
+
+.chart-line {
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke-dashoffset 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.chart-dot {
+  fill: var(--tone);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+/* 값을 읽을 수 있게 지점마다 올려둔 투명한 과녁입니다 */
+.chart-hit {
+  fill: transparent;
+}
+
+.chart.no-motion .chart-line,
+.chart.no-motion .chart-dot {
+  transition: none;
+}
+
+.chart-axis {
+  position: relative;
+  height: 15px;
+  margin-top: 10px;
+}
+
+.chart-tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-size: 11.5px;
+  font-family: var(--mono);
+  color: var(--on-dark-soft);
+  white-space: nowrap;
+}
+
+.chart-tick:first-child {
+  transform: none;
+}
+
+.chart-tick:last-child {
+  transform: translateX(-100%);
+}
+
+.chart-legend {
+  margin-top: var(--s-lg);
+  padding-top: var(--s-md);
+  border-top: 1px solid var(--hairline-dark);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-sm) var(--s-md);
+}
+
+.chart-item {
+  min-width: 0;
+}
+
+.chart-item dt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--on-dark-soft);
+  word-break: keep-all;
+}
+
+.chart-key {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--tone);
+  flex-shrink: 0;
+}
+
+.chart-item dd {
+  display: flex;
+  align-items: baseline;
+  margin-top: 3px;
+}
+
+.chart-now {
+  font-family: var(--mono);
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--on-dark);
+}
+
+.chart-unit {
+  font-size: 11.5px;
+  margin-left: 2px;
+}
+
+.chart-delta {
+  margin-left: 8px;
+  font-size: 11px;
+  color: var(--on-dark-soft);
+  word-break: keep-all;
+}
+
+.chart-foot {
+  margin-top: var(--s-md);
+  padding-top: var(--s-md);
+  border-top: 1px solid var(--hairline-dark);
+  display: flex;
+  align-items: baseline;
+  font-size: 12px;
+}
+
+.chart-foot strong {
+  font-family: var(--mono);
+  font-weight: 500;
+  color: var(--on-dark);
+  margin-left: 5px;
+}
+
+.chart-foot-note {
+  margin-left: auto;
+  display: flex;
+  align-items: baseline;
+}
+
+/* ============================================================
+   Heinrich ratio field — 330 marks at true proportion
+   ============================================================ */
+/* 칸 하나의 크기는 max-width가 정합니다. 칸 수(22)로 나눈 몫이 한 변입니다.
+   360px이면 한 변이 약 12px입니다. 더 작게 하려면 이 숫자만 줄이세요. */
+.ratio-field {
+  display: grid;
+  grid-template-columns: repeat(22, 1fr);
+  gap: 4px;
+  max-width: 360px;
+}
+
+.ratio-field i {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 1.5px;
+  background: #3a3733;
+}
+
+.ratio-field i.minor {
+  background: var(--coral);
+}
+
+.ratio-field i.major {
+  background: var(--on-dark);
+  border-radius: 50%;
+  transform: scale(1.25);
+}
+
+.ratio-legend {
+  margin: var(--s-md) 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-md);
+}
+
+.ratio-legend div {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.ratio-legend dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--on-dark-soft);
+}
+
+.ratio-legend dd {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 16px;
+  color: var(--on-dark);
+  letter-spacing: -0.02em;
+}
+
+.ratio-key {
+  width: 8px;
+  height: 8px;
+  border-radius: 1.5px;
+  background: #3a3733;
+  flex-shrink: 0;
+}
+
+.ratio-key-minor {
+  background: var(--coral);
+}
+
+.ratio-key-major {
+  background: var(--on-dark);
+  border-radius: 50%;
+}
+
+/* ============================================================
+   Notice list
+   ============================================================ */
+.notice-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-md);
+  margin-bottom: var(--s-lg);
+}
+
+.notice {
+  border-top: 1px solid var(--hairline);
+}
+
+.notice li {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.notice a {
+  display: flex;
+  align-items: center;
+  gap: var(--s-md);
+  padding: 17px 4px;
+  color: var(--body-strong);
+}
+
+.notice a:hover {
+  text-decoration: none;
+  color: var(--coral);
+}
+
+/* 공지 한 줄. 내용이 있으면 <button>, 없으면 <div>로 그려집니다. */
+.notice-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-md);
+  width: 100%;
+  padding: 17px 4px;
+  background: none;
+  border: 0;
+  font-family: inherit;
+  text-align: left;
+  color: var(--body-strong);
+  cursor: pointer;
+}
+
+.notice-row.is-plain {
+  cursor: default;
+}
+
+button.notice-row:hover {
+  color: var(--coral);
+}
+
+.notice-body {
+  padding: 0 4px 17px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--body);
+  word-break: keep-all;
+}
+
+.notice-loading {
+  padding: 17px 4px;
+  font-size: 13.5px;
+  color: var(--muted-soft);
+  list-style: none;
+}
+
+.notice-title {
+  flex: 1;
+  font-size: 15px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.notice-date {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--muted-soft);
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   Course card
+   ============================================================ */
+.course {
+  display: flex;
+  gap: var(--s-lg);
+  padding: var(--s-lg);
+  align-items: flex-start;
+}
+
+.course-date {
+  flex-shrink: 0;
+  width: 52px;
+  text-align: center;
+  padding-top: 2px;
+}
+
+.course-month {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 1px;
+}
+
+.course-day {
+  display: block;
+  font-family: var(--serif);
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.course-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.course-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-block: 9px 5px;
+  word-break: keep-all;
+}
+
+.course-meta {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* ============================================================
+   CTA band
+   ============================================================ */
+.cta-coral {
+  background: var(--coral);
+  border-radius: var(--r-xl);
+  padding: 64px 56px;
+  color: #fff;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--s-xl);
+  align-items: center;
+}
+
+.cta-coral .display-sm {
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.cta-coral p {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 15px;
+  max-width: 44ch;
+  word-break: keep-all;
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.footer {
+  background: var(--surface-dark);
+  color: var(--on-dark-soft);
+  padding-block: 64px 40px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr repeat(3, 1fr);
+  gap: var(--s-xl);
+  padding-bottom: var(--s-xxl);
+  border-bottom: 1px solid var(--hairline-dark);
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: var(--s-md);
+}
+
+.footer-brand .brand-name {
+  color: var(--on-dark);
+}
+
+/* 연락처 — 밝은 카드와 어두운 푸터 양쪽에서 같은 마크업을 씁니다 */
+.contact-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 7px;
+  word-break: keep-all;
+}
+
+.contact-list {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.95;
+  color: var(--muted);
+  /* 이메일 주소가 좁은 칸에서 넘치지 않게 합니다 */
+  overflow-wrap: anywhere;
+}
+
+.contact-list a {
+  color: inherit;
+}
+
+.contact-list a:hover {
+  color: var(--coral);
+}
+
+.contact-dark .contact-name {
+  color: var(--on-dark);
+}
+
+.contact-dark .contact-list {
+  color: var(--on-dark-soft);
+}
+
+.contact-dark .contact-list a:hover {
+  color: var(--on-dark);
+}
+
+.footer-coltitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--on-dark);
+  margin-bottom: var(--s-md);
+}
+
+.footer-list li + li {
+  margin-top: 9px;
+}
+
+.footer-list a {
+  font-size: 13.5px;
+  color: var(--on-dark-soft);
+}
+
+.footer-list a:hover {
+  color: var(--on-dark);
+}
+
+/* 모든 화면 공통 하단 띠. 사용자가 그림으로 지정한 높이(PC 약 57px)다 */
+.footer-slim {
+  padding-block: 5px;
+}
+
+/* 아래 .footer-bottom이 뒤에 있어 padding-top을 덮어쓰므로 두 이름으로 이긴다 */
+.footer-bottom.footer-bottom-flat {
+  border: 0;
+  padding-top: 0;
+}
+
+/* 한 줄 푸터 — 왼쪽에 로고 · 서버 문의 · 연락처, 오른쪽 끝에 법적 문구 */
+.footer-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-sm) var(--s-lg);
+}
+
+.footer-contact .footer-brand,
+.footer-contact .contact-name {
+  margin: 0;
+}
+
+.footer-bottom {
+  padding-top: var(--s-lg);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-md);
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--muted-soft);
+}
+
+.footer-legal {
+  display: flex;
+  gap: var(--s-md);
+}
+
+.footer-legal span {
+  color: var(--muted-soft);
+}
+
+/* ============================================================
+   Forms
+   ============================================================ */
+.field {
+  display: block;
+  margin-bottom: var(--s-lg);
+}
+
+.field-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 7px;
+}
+
+.field-req {
+  color: var(--coral);
+  font-size: 13px;
+}
+
+/* 라벨 오른쪽 끝에 붙는 보조 설명 */
+.field-label-split {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.field-note {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--muted-soft);
+}
+
+.field-hint {
+  font-size: 13px;
+  color: var(--muted-soft);
+  margin-bottom: 9px;
+  line-height: 1.55;
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  background: var(--surface-white);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 11px 14px;
+  font-size: 15px;
+  color: var(--ink);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: #b4b0a8;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--coral);
+  box-shadow: 0 0 0 3px rgba(204, 120, 92, 0.15);
+}
+
+.textarea {
+  min-height: 130px;
+  resize: vertical;
+  line-height: 1.65;
+}
+
+.textarea-short {
+  min-height: 92px;
+}
+
+.select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%236c6a64' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 38px;
+  cursor: pointer;
+}
+
+.input[aria-invalid="true"],
+.select[aria-invalid="true"],
+.textarea[aria-invalid="true"] {
+  border-color: var(--risk-a);
+  box-shadow: 0 0 0 3px rgba(198, 69, 69, 0.12);
+}
+
+.field-error {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  margin-top: 7px;
+  font-size: 13px;
+  color: var(--risk-a);
+  font-weight: 500;
+}
+
+.field-error.show {
+  display: flex;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-md);
+}
+
+.field-row-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.char-count {
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted-soft);
+  margin-top: 6px;
+}
+
+/* 신고 유형 — 첫 화면에서 고르는 3가지 */
+.typegrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.typecard {
+  position: relative;
+}
+
+.typecard input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.typecard-box {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  height: 100%;
+  padding: 20px;
+  background: var(--surface-white);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.typecard-box:hover {
+  border-color: var(--muted-soft);
+}
+
+.typecard-box svg {
+  width: 28px;
+  height: 28px;
+  color: var(--muted);
+  margin-bottom: 4px;
+  transition: color 0.15s ease;
+}
+
+.typecard-box strong {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.typecard-box > span {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.typecard input:checked + .typecard-box {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.typecard input:checked + .typecard-box svg {
+  color: var(--on-dark);
+}
+
+.typecard input:checked + .typecard-box strong {
+  color: var(--on-dark);
+}
+
+.typecard input:checked + .typecard-box > span {
+  color: var(--on-dark-soft);
+}
+
+.typecard input:focus-visible + .typecard-box {
+  outline: 2px solid var(--coral);
+  outline-offset: 2px;
+}
+
+/* Choice tiles */
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.choice-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.choice {
+  position: relative;
+}
+
+.choice input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.choice-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 96px;
+  padding: var(--s-sm);
+  background: var(--surface-white);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.choice-box:hover {
+  border-color: var(--muted-soft);
+}
+
+.choice-box svg {
+  width: 26px;
+  height: 26px;
+  color: var(--muted);
+  transition: color 0.15s ease;
+}
+
+.choice-box span {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--body-strong);
+  line-height: 1.35;
+}
+
+.choice input:checked + .choice-box {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.choice input:checked + .choice-box svg {
+  color: var(--on-dark);
+}
+
+.choice input:checked + .choice-box span {
+  color: var(--on-dark);
+}
+
+.choice input:focus-visible + .choice-box {
+  outline: 2px solid var(--coral);
+  outline-offset: 2px;
+}
+
+/* Risk grade radios */
+.grade-list {
+  display: grid;
+  gap: 10px;
+}
+
+.grade {
+  position: relative;
+}
+
+.grade input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.grade-box {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-md);
+  padding: 15px var(--s-md);
+  background: var(--surface-white);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.grade-box:hover {
+  border-color: var(--muted-soft);
+}
+
+.grade-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--r-sm);
+  display: grid;
+  place-items: center;
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.grade-a .grade-mark {
+  background: var(--risk-a-wash);
+  color: var(--risk-a);
+}
+.grade-b .grade-mark {
+  background: var(--risk-b-wash);
+  color: #8a6a0d;
+}
+.grade-c .grade-mark {
+  background: var(--risk-c-wash);
+  color: #2f6b41;
+}
+
+.grade-text strong {
+  display: block;
+  font-size: 14.5px;
+  color: var(--ink);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.grade-text span {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.grade input:checked + .grade-box {
+  border-color: var(--ink);
+  background: var(--surface-soft);
+}
+
+.grade input:focus-visible + .grade-box {
+  outline: 2px solid var(--coral);
+  outline-offset: 2px;
+}
+
+/* Switch */
+.switch-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-md);
+  padding: var(--s-md);
+  background: var(--coral-wash);
+  border: 1px solid #eedcd3;
+  border-radius: var(--r-md);
+}
+
+.switch {
+  position: relative;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.switch input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.switch-track {
+  display: block;
+  width: 42px;
+  height: 24px;
+  border-radius: var(--r-pill);
+  background: #d9d2c8;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.switch-track::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s cubic-bezier(0.3, 0.8, 0.4, 1);
+}
+
+.switch input:checked + .switch-track {
+  background: var(--coral);
+}
+
+.switch input:checked + .switch-track::after {
+  transform: translateX(18px);
+}
+
+.switch input:focus-visible + .switch-track {
+  outline: 2px solid var(--coral);
+  outline-offset: 2px;
+}
+
+.switch-text strong {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.switch-text span {
+  font-size: 13px;
+  color: var(--body);
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+/* Dropzone */
+.dropzone {
+  border: 1.5px dashed var(--hairline);
+  border-radius: var(--r-md);
+  background: var(--surface-white);
+  padding: var(--s-xl) var(--s-md);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.dropzone:hover,
+.dropzone.dragover {
+  border-color: var(--coral);
+  background: var(--coral-wash);
+}
+
+.dropzone svg {
+  width: 26px;
+  height: 26px;
+  color: var(--muted-soft);
+  margin: 0 auto 10px;
+}
+
+.dropzone-main {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.filelist {
+  margin-top: 10px;
+  display: grid;
+  gap: 7px;
+}
+
+.fileitem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  background: var(--surface-soft);
+  border-radius: var(--r-sm);
+  font-size: 13px;
+}
+
+.fileitem-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--body-strong);
+}
+
+.fileitem-size {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted-soft);
+}
+
+.fileitem button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--muted-soft);
+  padding: 2px;
+  line-height: 0;
+  border-radius: var(--r-xs);
+}
+
+.fileitem button:hover {
+  color: var(--risk-a);
+}
+
+/* ============================================================
+   Form page shell
+   ============================================================ */
+.page-head {
+  padding-block: var(--s-xxl) var(--s-xl);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted-soft);
+  margin-bottom: var(--s-md);
+}
+
+.breadcrumb a {
+  color: var(--muted);
+}
+
+.breadcrumb svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  color: #c9c4bb;
+}
+
+.page-head h1 {
+  margin-bottom: var(--s-sm);
+}
+
+/* 제목 오른쪽에 단추를 둘 때 (안전신문고 → 내 신고 이력) */
+.page-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-sm) var(--s-md);
+  margin-bottom: var(--s-sm);
+}
+
+.page-head-row h1 {
+  margin-bottom: 0;
+}
+
+/* 작아서 안 보인다는 지적으로 키움 */
+.page-head-btn {
+  height: 56px;
+  padding: 0 26px;
+  gap: 10px;
+  font-size: 15px;
+}
+
+/* 테두리는 옆 작성 순서 카드(.card)와 같은 색 */
+.page-head-btn,
+.page-head-btn:hover {
+  border-color: var(--hairline);
+}
+
+.page-head-btn svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.form-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: var(--s-xxl);
+  align-items: start;
+  padding-block: var(--s-xl) var(--s-section);
+}
+
+.form-aside {
+  position: sticky;
+  top: calc(var(--header-h) + var(--s-lg));
+  display: grid;
+  gap: var(--s-md);
+}
+
+.aside-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: var(--s-sm);
+}
+
+.aside-note {
+  margin-bottom: 14px;
+}
+
+.flow li {
+  padding-block: 9px;
+  border-top: 1px solid var(--hairline);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--body);
+  word-break: keep-all;
+}
+
+.flow li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.flow strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--coral);
+  margin-bottom: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.steps {
+  counter-reset: step;
+}
+
+.steps li {
+  display: flex;
+  gap: var(--s-sm);
+  padding-block: 9px;
+  font-size: 13.5px;
+  color: var(--muted-soft);
+}
+
+.steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid var(--hairline);
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted-soft);
+  background: var(--surface-white);
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.steps li.done {
+  color: var(--body-strong);
+}
+
+.steps li.done::before {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--on-ink);
+}
+
+fieldset.formblock {
+  padding-block: var(--s-xl);
+  border-top: 1px solid var(--hairline);
+}
+
+fieldset.formblock:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+legend.formblock-legend {
+  display: block;
+  width: 100%;
+  float: left; /* legend는 기본 배치가 특수해 일반 블록처럼 흐르게 맞춥니다 */
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  padding: 0;
+  margin-bottom: 5px;
+}
+
+legend.formblock-legend-solo {
+  margin-bottom: var(--s-lg);
+}
+
+/* legend가 float이라, 숨겨진 항목이 껴 있어도 본문이 항상 아래로 가도록 합니다 */
+.formblock > *:not(legend) {
+  clear: both;
+}
+
+.formblock-note {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.6;
+  word-break: keep-all;
+  margin-bottom: var(--s-lg);
+}
+
+.form-submit {
+  border-top: 1px solid var(--hairline);
+  padding-top: var(--s-xl);
+  display: flex;
+  align-items: center;
+  gap: var(--s-md);
+  flex-wrap: wrap;
+}
+
+.form-submit .fine {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* Locked state for permission-gated pages */
+.locknotice {
+  display: flex;
+  align-items: center;
+  gap: var(--s-md);
+  padding: var(--s-md) var(--s-lg);
+  background: var(--surface-cream-strong);
+  border-radius: var(--r-md);
+  margin-bottom: var(--s-xl);
+}
+
+.locknotice p {
+  flex: 1;
+  font-size: 14px;
+  color: var(--body-strong);
+  word-break: keep-all;
+}
+
+/* ============================================================
+   Receipt (post-submit)
+   ============================================================ */
+.receipt {
+  max-width: 560px;
+  margin-inline: auto;
+  text-align: center;
+  padding-block: var(--s-section);
+}
+
+.receipt-mark {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto var(--s-lg);
+  border-radius: 50%;
+  background: var(--risk-c-wash);
+  color: #2f6b41;
+  display: grid;
+  place-items: center;
+}
+
+.receipt-mark svg {
+  width: 26px;
+  height: 26px;
+}
+
+.receipt h1 {
+  margin-bottom: var(--s-sm);
+}
+
+.lede-center {
+  margin-inline: auto;
+}
+
+.btn-row-center {
+  justify-content: center;
+}
+
+.receipt-hint {
+  margin-top: 10px;
+}
+
+.receipt-no {
+  margin-block: var(--s-xl);
+  padding: var(--s-lg);
+  background: var(--surface-white);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+}
+
+.receipt-no-label {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.receipt-no-value {
+  font-family: var(--mono);
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+/* 접수 대장에 기록됐는지 알리는 한 줄입니다 */
+.receipt-sync {
+  margin-bottom: var(--s-lg);
+  word-break: keep-all;
+}
+
+.receipt-sync-fail {
+  color: var(--risk-a);
+}
+
+.receipt-next {
+  text-align: left;
+  border-top: 1px solid var(--hairline);
+  padding-top: var(--s-lg);
+  margin-bottom: var(--s-xl);
+}
+
+.receipt-next li {
+  display: flex;
+  gap: var(--s-sm);
+  padding-block: 7px;
+  font-size: 14px;
+  color: var(--body);
+}
+
+.receipt-next li svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--muted-soft);
+}
+
+/* ============================================================
+   Modal
+   ============================================================ */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: none;
+  place-items: center;
+  padding: 24px;
+  background: rgba(20, 20, 19, 0.4);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.modal.open {
+  display: grid;
+}
+
+.modal-panel {
+  width: 100%;
+  max-width: 400px;
+  background: var(--canvas);
+  border-radius: var(--r-xl);
+  padding: var(--s-xl);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-head {
+  margin-bottom: var(--s-lg);
+}
+
+.modal-head h2 {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.modal-head p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+.modal-demo {
+  margin-top: var(--s-md);
+  padding: 11px 14px;
+  background: var(--surface-card);
+  border-radius: var(--r-sm);
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ============================================================
+   Toast
+   ============================================================ */
+.toast-area {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  z-index: 95;
+  display: grid;
+  gap: 9px;
+  width: calc(100% - 48px);
+  max-width: 420px;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 17px;
+  background: var(--surface-dark);
+  color: var(--on-dark);
+  border-radius: var(--r-md);
+  font-size: 14px;
+  box-shadow: 0 6px 24px rgba(20, 20, 19, 0.18);
+  animation: toast-in 0.26s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.toast svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  color: #7fc78f;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* ============================================================
+   Admin — 접수 관리 화면 (admin.html 전용)
+   ============================================================ */
+.admin-updated {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted-soft);
+  white-space: nowrap;
+}
+
+.admin-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-md);
+  padding-block: 88px;
+  text-align: center;
+}
+
+.admin-state-text {
+  color: var(--muted);
+  word-break: keep-all;
+  max-width: 46ch;
+}
+
+.admin-state-fail {
+  color: var(--risk-a);
+}
+
+.admin-cards {
+  margin-bottom: var(--s-md);
+}
+
+.admin-card-label {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: var(--s-sm);
+}
+
+.admin-card-value {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.admin-card-value strong {
+  font-family: var(--mono);
+  font-size: 38px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.admin-card-value span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.admin-card-note {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--muted-soft);
+}
+
+.admin-breakdown li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-sm);
+  padding-block: 7px;
+  border-top: 1px solid var(--hairline-soft);
+}
+
+.admin-breakdown li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.admin-breakdown-name {
+  font-size: 13.5px;
+  color: var(--body);
+  word-break: keep-all;
+}
+
+.admin-breakdown-count {
+  font-family: var(--mono);
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.admin-breakdown-none {
+  font-size: 13px;
+  color: var(--muted-soft);
+}
+
+.admin-panel {
+  margin-top: var(--s-md);
+}
+
+.admin-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-md);
+  flex-wrap: wrap;
+  margin-bottom: var(--s-lg);
+}
+
+.admin-panel-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.admin-panel-note {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted-soft);
+}
+
+/* ---- 위험등급 추이 ---- */
+.trend {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 150px;
+  border-bottom: 1px solid var(--hairline);
+  /* 눈금선이 있어야 막대 높이를 수치로 가늠합니다 */
+  background-image: repeating-linear-gradient(
+    to top,
+    var(--hairline-soft) 0 1px,
+    transparent 1px 25%
+  );
+}
+
+.trend-day {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+
+/* 조각 높이를 %로 주려면 이 칸의 높이가 정해져 있어야 합니다.
+   height를 빼면 %가 auto로 읽혀 막대가 아예 안 보입니다. */
+.trend-stack {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-start;
+  gap: 1px;
+}
+
+.trend-seg {
+  display: block;
+  flex-shrink: 0;
+  height: 0;
+  border-radius: 2px;
+  background: var(--tone);
+  transition: height 0.6s cubic-bezier(0.22, 0.75, 0.3, 1);
+}
+
+.trend.on .trend-seg {
+  height: var(--h);
+}
+
+.trend [data-grade="A"],
+.trend-legend [data-grade="A"] {
+  --tone: var(--risk-a);
+}
+.trend [data-grade="B"],
+.trend-legend [data-grade="B"] {
+  --tone: var(--risk-b);
+}
+.trend [data-grade="C"],
+.trend-legend [data-grade="C"] {
+  --tone: var(--risk-c);
+}
+.trend [data-grade="none"],
+.trend-legend [data-grade="none"] {
+  --tone: #bdb7ad;
+}
+
+.trend-axis {
+  position: relative;
+  height: 15px;
+  margin-top: 9px;
+}
+
+.trend-tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted-soft);
+  white-space: nowrap;
+}
+
+.trend-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-md);
+  margin-top: var(--s-md);
+  padding-top: var(--s-md);
+  border-top: 1px solid var(--hairline-soft);
+}
+
+.trend-legend li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.trend-legend strong {
+  font-family: var(--mono);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.trend-key {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--tone);
+  flex-shrink: 0;
+}
+
+/* ---- 거르기 ---- */
+.admin-filters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.filter {
+  padding: 5px 13px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-pill);
+  background: var(--surface-white);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.filter:hover {
+  border-color: var(--muted-soft);
+  color: var(--body);
+}
+
+.filter.on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--on-ink);
+}
+
+/* ---- 목록 ---- */
+
+/* 표를 옆으로 밀 수 있다는 표시입니다. app.js의 initTableScroll()이
+   .admin-tablewrap 바깥에 .tablescroll 상자를 씌우고 화살표를 넣습니다.
+   끝까지 밀면 .show가 떨어져 사라집니다. */
+.tablescroll {
+  position: relative;
+}
+
+.tablescroll-hint {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  display: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--surface-white);
+  box-shadow: 0 0 0 1px var(--hairline);
+  color: var(--muted-soft);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.tablescroll-hint.show {
+  display: grid;
+}
+
+.tablescroll-hint svg {
+  width: 12px;
+  height: 12px;
+}
+
+.admin-tablewrap {
+  overflow-x: auto;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  background: var(--surface-white);
+}
+
+.admin-table {
+  min-width: 900px;
+  font-size: 13.5px;
+}
+
+.admin-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 11px 14px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface-soft);
+  border-bottom: 1px solid var(--hairline);
+  white-space: nowrap;
+}
+
+.admin-table td {
+  padding: 11px 14px;
+  vertical-align: top;
+  border-top: 1px solid var(--hairline-soft);
+  color: var(--body);
+}
+
+.admin-row.is-done td {
+  color: var(--muted-soft);
+}
+
+.admin-row.is-saving {
+  opacity: 0.55;
+}
+
+.admin-cell-when {
+  white-space: nowrap;
+}
+
+.admin-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--body-strong);
+  cursor: pointer;
+  text-align: left;
+}
+
+.admin-open:hover {
+  color: var(--coral);
+}
+
+.tag-new {
+  padding: 1px 7px;
+  border-radius: var(--r-pill);
+  background: var(--coral);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.admin-cell-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.admin-cell-text {
+  min-width: 260px;
+  max-width: 420px;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+.admin-named {
+  font-size: 13px;
+  color: var(--body);
+  white-space: nowrap;
+}
+
+.admin-nograde {
+  color: var(--muted-soft);
+}
+
+.admin-col-done {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.admin-check {
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.admin-check input {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--risk-c);
+  cursor: pointer;
+}
+
+.admin-detail td {
+  background: var(--surface-soft);
+  padding: var(--s-md) var(--s-lg);
+}
+
+.admin-detail-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: var(--s-sm) var(--s-lg);
+}
+
+.admin-detail-list dt {
+  font-size: 11.5px;
+  color: var(--muted-soft);
+  margin-bottom: 2px;
+}
+
+.admin-detail-list dd {
+  font-size: 13px;
+  color: var(--body-strong);
+  word-break: keep-all;
+}
+
+.admin-empty {
+  padding-block: 40px;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--muted-soft);
+}
+
+/* ============================================================
+   My page — 내 정보와 비밀번호 변경 (모든 화면 공통)
+   ============================================================ */
+
+/* 이름표가 마이페이지 단추가 됩니다. */
+button.userchip {
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button.userchip:hover {
+  border-color: var(--coral);
+}
+
+.mypage-info {
+  margin-bottom: var(--s-lg);
+  padding-bottom: var(--s-md);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.mypage-info > div {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-md);
+  padding: 5px 0;
+}
+
+.mypage-info dt {
+  width: 74px;
+  flex-shrink: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.mypage-info dd {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink);
+  word-break: break-all;
+}
+
+.mypage-subtitle {
+  margin: 0 0 var(--s-md);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--body-strong);
+}
+
+.mypage-done {
+  margin-top: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--risk-c);
+}
+
+/* 이 창은 오류를 [hidden] 속성으로 켜고 끕니다. */
+.modal .field-error:not([hidden]) {
+  display: flex;
+}
+
+/* ============================================================
+   Company bar — 어느 기업으로 접수되는지 (report.html)
+   ============================================================ */
+
+/* 크림 바탕에 크림 띠를 얹으면 그냥 지나칩니다.
+   흰 바탕 + 왼쪽 코랄 띠로 눈에 먼저 걸리게 합니다. */
+.company-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-md);
+  flex-wrap: wrap;
+  margin-top: var(--s-xl);
+  padding: 16px var(--s-lg);
+  background: var(--surface-white);
+  border: 1px solid var(--hairline);
+  border-left: 4px solid var(--coral);
+  border-radius: var(--r-lg);
+}
+
+.company-bar-main {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.company-bar-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.company-bar-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+/* 밑줄 글씨보다 단추 모양이 눌러야 할 곳으로 보입니다. */
+.company-bar-change {
+  flex-shrink: 0;
+  padding: 7px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--body);
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+}
+
+.company-bar-change:hover {
+  color: var(--coral);
+  border-color: var(--coral);
+}
+
+.company-bar-note {
+  margin: var(--s-xs) 2px 0;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+/* ============================================================
+   Gate — 첫 화면과 가입 신청 (start.html / join.html)
+   ============================================================ */
+
+.gate-body {
+  background: var(--canvas);
+}
+
+.gate {
+  /* 높이는 body가 정한다(하단 띠를 화면 안에 두려고) */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-lg);
+  padding: var(--s-xl) var(--s-md);
+}
+
+/* 이 화면은 오류를 [hidden] 속성으로 켜고 끕니다.
+   .field-error는 원래 .show 클래스로 켜지므로 여기서만 다시 열어 줍니다. */
+.gate .field-error:not([hidden]) {
+  display: flex;
+}
+
+.gate-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--surface-white);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-xl);
+  padding: var(--s-xl);
+}
+
+.gate-card-wide {
+  max-width: 620px;
+}
+
+.gate-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--s-xs);
+  margin-bottom: var(--s-lg);
+}
+
+.gate-brandname {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.gate-title {
+  margin: 0 0 var(--s-lg);
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.gate-where {
+  margin: 0 0 var(--s-xs);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--coral);
+  letter-spacing: 0.01em;
+}
+
+.gate-sublabel {
+  margin: var(--s-lg) 0 var(--s-xs);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--body-strong);
+}
+
+.gate-note {
+  margin: var(--s-xs) 0 0;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+.gate-note-top {
+  margin: calc(var(--s-lg) * -1 + var(--s-xxs)) 0 var(--s-lg);
+}
+
+/* 구분 고르기 */
+
+.gate-roles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-sm);
+}
+
+.gate-roles-tight {
+  margin-bottom: var(--s-lg);
+}
+
+.gate-role {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-xxs);
+  padding: var(--s-md);
+  text-align: left;
+  background: var(--surface-white);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.gate-role:hover {
+  border-color: var(--coral);
+  background: var(--coral-wash);
+}
+
+.gate-role.is-on {
+  border-color: var(--ink);
+  background: var(--surface-soft);
+}
+
+.gate-role strong {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.gate-role span {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+/* 또는 구분선 */
+
+.gate-or {
+  display: flex;
+  align-items: center;
+  gap: var(--s-sm);
+  margin: var(--s-lg) 0;
+  font-size: 12px;
+  color: var(--muted-soft);
+}
+
+.gate-or::before,
+.gate-or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--hairline);
+}
+
+/* 접속코드 칸 */
+
+.gate-codeinput {
+  font-family: var(--mono);
+  font-size: 17px;
+  letter-spacing: 0.12em;
+  text-align: center;
+}
+
+/* 이미 로그인되어 있을 때 */
+
+.gate-signed {
+  margin-bottom: var(--s-lg);
+  padding: var(--s-md);
+  background: var(--surface-soft);
+  border-radius: var(--r-lg);
+}
+
+.gate-signed p {
+  margin: 0 0 var(--s-sm);
+  font-size: 13px;
+  color: var(--body);
+}
+
+.gate-signed span {
+  color: var(--muted);
+}
+
+.gate-signed-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-md);
+}
+
+/* 비밀번호 주의 */
+
+.gate-warn {
+  margin: var(--s-md) 0 var(--s-lg);
+  padding: var(--s-sm) var(--s-md);
+  background: var(--surface-soft);
+  border-radius: var(--r-md);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--body);
+  word-break: keep-all;
+}
+
+.gate-warn strong {
+  color: var(--ink);
+}
+
+/* 완료 표시 */
+
+.gate-done-mark {
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--s-md);
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-pill);
+  background: var(--risk-c-wash);
+  color: var(--risk-c);
+}
+
+.gate-done-mark svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* 아래 줄 */
+
+.gate-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-md);
+  margin-top: var(--s-xl);
+  padding-top: var(--s-md);
+  border-top: 1px solid var(--hairline);
+}
+
+.gate-foot-end {
+  display: flex;
+  align-items: center;
+  gap: var(--s-md);
+  margin-left: auto;
+}
+
+.gate-link {
+  padding: 0;
+  background: none;
+  border: 0;
+  font-family: inherit;
+  font-size: 12.5px;
+  color: var(--body);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.gate-link:hover {
+  color: var(--coral);
+  text-decoration: underline;
+}
+
+.gate-link-quiet {
+  color: var(--muted-soft);
+}
+
+.gate-contact {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted-soft);
+  text-align: center;
+}
+
+.gate-contact a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.gate-contact a:hover {
+  color: var(--coral);
+}
+
+/* ============================================================
+   Owner — 메인 관리자 화면 (owner.html 전용)
+   ============================================================ */
+
+.owner-tabs {
+  border-bottom: 1px solid var(--hairline);
+  background: var(--surface-white);
+}
+
+.owner-tabs .container {
+  display: flex;
+  gap: var(--s-xs);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.owner-tabs .container::-webkit-scrollbar {
+  display: none;
+}
+
+.owner-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 14px 14px 13px;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.owner-tab:hover {
+  color: var(--ink);
+}
+
+.owner-tab.on {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom-color: var(--ink);
+}
+
+.tab-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--r-pill);
+  background: var(--coral);
+  color: var(--on-ink);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.admin-panel-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--s-sm);
+  flex-wrap: wrap;
+}
+
+.select-sm {
+  height: 34px;
+  padding: 0 30px 0 10px;
+  font-size: 13px;
+  background-position: right 10px center;
+}
+
+.owner-form {
+  margin-top: var(--s-md);
+}
+
+.owner-form .btn-row {
+  margin-top: var(--s-lg);
+}
+
+/* 표에 늘어난 칸들 */
+
+.admin-cell-company {
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.admin-cell-tel {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.admin-cell-code {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+}
+
+.admin-col-act {
+  width: 1%;
+  white-space: nowrap;
+  text-align: right;
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 1040px) {
+  .form-layout {
+    grid-template-columns: 1fr;
+    gap: var(--s-xl);
+  }
+  .form-aside {
+    position: static;
+    order: -1;
+  }
+  /* 좁은 화면에서는 '접수 후에는' 카드가 폼 안(연락처 아래)으로 들어옵니다.
+     report.js의 initFlowCard()가 옮깁니다. 제출 줄의 윗 구분선과 붙지
+     않도록 그만큼 아래를 띄웁니다. */
+  #report-form > [data-flow-card] {
+    margin-bottom: var(--s-xl);
+  }
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-xl) var(--s-lg);
+  }
+}
+
+@media (max-width: 900px) {
+  :root {
+    --s-section: 64px;
+  }
+  .nav {
+    display: none;
+  }
+  .hamburger {
+    display: grid;
+  }
+  .userchip {
+    display: none;
+  }
+  .header-end .btn {
+    display: none;
+  }
+  /* 관리자 화면에는 햄버거가 없어서 새로고침까지 숨으면 곤란합니다 */
+  .header-end [data-reload] {
+    display: inline-flex;
+  }
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: var(--s-xl);
+  }
+  /* 다른 칸은 좁아지면 위아래로 쌓이지만, 검은 밴드만은 글과 점 그래프가
+     끝까지 좌우로 나란히 섭니다(사용자 지정). 그래서 위 .hero-grid의
+     한 줄 배치를 여기서 되돌립니다. 점 그래프 폭은 .ratio-field가 정하므로
+     오른쪽 칸은 auto로 두어 그만큼만 차지하게 합니다. */
+  .band-dark .hero-grid {
+    grid-template-columns: minmax(0, 380px) 220px;
+    justify-content: center;
+    gap: var(--s-xl);
+    align-items: start;
+  }
+  /* 오른쪽 칸 너비는 위에 적힌 숫자가 정하고, 점 그래프는 그 폭에 맞춥니다.
+     auto로 두면 아래 범례("아차사고 300 · 경상해 29 …")가 한 줄로 펴지려고
+     칸을 넓게 벌려서 왼쪽 글이 4~5글자로 찌그러집니다. 한 번 겪었습니다. */
+  .ratio-field {
+    grid-template-columns: repeat(18, 1fr);
+    gap: 3px;
+    max-width: 220px;
+  }
+  .section.band-dark {
+    padding-block: 36px;
+  }
+  .hero {
+    padding-block: 48px 64px;
+  }
+  .ratio {
+    grid-template-columns: 1fr;
+  }
+  .cta-coral {
+    grid-template-columns: 1fr;
+    padding: 40px 28px;
+  }
+  .choice-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .typegrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .container {
+    padding-inline: 20px;
+  }
+  .gate {
+    justify-content: flex-start;
+    padding: var(--s-lg) var(--s-md);
+  }
+  .gate-card {
+    padding: var(--s-lg);
+  }
+  .gate-roles {
+    grid-template-columns: 1fr;
+  }
+  .gate-title {
+    font-size: 22px;
+  }
+  .gate-foot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--s-sm);
+  }
+  .gate-foot-end {
+    margin-left: 0;
+    justify-content: space-between;
+  }
+  .grid-4,
+  .grid-3,
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    padding: var(--s-lg);
+  }
+  .chart {
+    padding: var(--s-lg);
+  }
+  .chart-tick {
+    font-size: 10.5px;
+  }
+  .choice-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  /* 휴대폰에서는 글 옆에 나란히 서야 해서 더 줄입니다.
+     14칸 · 폭 120px이면 한 변이 약 7px이고, 높이가 왼쪽 글과 비슷해져
+     검은 틀 아래에 빈자리가 남지 않습니다.
+     폭을 키우면 왼쪽 글자리가 그만큼 좁아집니다. 칸 너비와 같이 고치세요. */
+  .band-dark .hero-grid {
+    grid-template-columns: minmax(0, 1fr) 120px;
+    gap: var(--s-sm);
+  }
+  .ratio-field {
+    grid-template-columns: repeat(14, 1fr);
+    gap: 2px;
+    max-width: 120px;
+  }
+  /* 밴드가 점 그래프에 맞춰 딱 붙게 위아래 여백도 같이 줄입니다. */
+  .section.band-dark {
+    padding-block: 28px;
+  }
+  .band-dark .display-lg {
+    font-size: 17px;
+    line-height: 1.35;
+  }
+  .band-dark .lede {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .band-dark .lede-next {
+    margin-top: 10px;
+  }
+  .ratio-legend {
+    margin-top: var(--s-sm);
+    gap: var(--s-xs) var(--s-sm);
+  }
+  .ratio-legend dt {
+    font-size: 11px;
+    gap: 5px;
+  }
+  .ratio-legend dd {
+    font-size: 14px;
+  }
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .admin-updated {
+    display: none;
+  }
+  .admin-panel-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--s-sm);
+  }
+  .alertbar-spacer {
+    display: none;
+  }
+  .alertbar .container {
+    gap: var(--s-md);
+  }
+  .form-submit {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .form-submit .btn {
+    width: 100%;
+  }
+  .notice-date {
+    display: none;
+  }
+}
+
+/* ============================================================
+   내 신고 이력 (history.html)
+   ============================================================ */
+
+.history-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-md);
+  flex-wrap: wrap;
+}
+
+.history-count {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--body-strong);
+}
+
+.history-note {
+  margin: var(--s-xs) 0 var(--s-lg);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+.history-list {
+  display: grid;
+  gap: var(--s-sm);
+}
+
+.history-item {
+  padding: var(--s-lg);
+  background: var(--surface-white);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+}
+
+.history-item-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-sm);
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.history-no {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.history-meta {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.history-text {
+  margin-top: 10px;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--body);
+  word-break: keep-all;
+  white-space: pre-wrap;
+}
+
+.history-where,
+.history-done {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.history-empty {
+  padding: var(--s-xl) 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* 아직 만들지 않은 페이지는 푸터 목록에서 그렇다고 밝힙니다. */
+.footer-list [data-soon]::after {
+  content: " (미오픈)";
+  font-size: 0.9em;
+  opacity: 0.55;
+}
+
+/* ============================================================
+   기업 홈 첫 화면 (index.html)
+   ============================================================ */
+
+.home-top {
+  padding-block: var(--s-xl) var(--s-lg);
+}
+
+.hello {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-lg);
+  flex-wrap: wrap;
+  margin-bottom: var(--s-lg);
+}
+
+.hello-where {
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* 왼쪽에 인사와 숫자, 오른쪽에 그래프를 나란히 세웁니다.
+   그래프가 한 줄을 다 차지하면 화면에서 너무 큰 자리를 먹습니다. */
+/* 두 줄 × 두 칸입니다.
+     윗줄 — 왼쪽 인사        / 오른쪽 공장 한 줄(그래프 설명)
+     아랫줄 — 왼쪽 숫자 카드 / 오른쪽 그래프
+   아랫줄에 나란히 두었기 때문에 그래프의 위아래 끝이
+   [미개선] 윗선과 [승인 대기] 아랫선에 정확히 맞습니다. */
+.home-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  grid-template-rows: auto 1fr;
+  column-gap: var(--s-xl);
+  row-gap: var(--s-md);
+}
+
+.home-split .hello {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.home-split .home-stats {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+/* 공장 한 줄은 그래프 바로 위에 붙여 설명처럼 읽히게 합니다. */
+.home-split .home-plant {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  margin: 0 0 2px;
+}
+
+.home-split .chart {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+@media (max-width: 900px) {
+  .home-split {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    gap: var(--s-lg);
+  }
+}
+
+/* 숫자 카드는 가로로 셋이 아니라 세로로 쌓입니다.
+   남는 높이는 세 장이 똑같이 나눠 가집니다(그래프와 키를 맞추려고). */
+.home-stats {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: var(--s-sm);
+}
+
+@media (max-width: 900px) {
+  /* 위아래로 쌓이는 화면에서는 한 줄로 흐르게 두고 늘리지 않습니다. */
+  .home-split .hello,
+  .home-split .home-stats,
+  .home-split .home-plant,
+  .home-split .chart {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .home-split .home-plant {
+    margin: 0;
+  }
+  .home-stats {
+    grid-auto-rows: auto;
+  }
+}
+
+/* 한 줄 = 왼쪽에 이름, 오른쪽 끝에 숫자. 누르면 그 화면으로 갑니다. */
+.stat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-md);
+  padding: 14px var(--s-lg);
+  transition: border-color 0.15s ease;
+}
+
+.stat:hover {
+  border-color: var(--coral);
+}
+
+.stat-text {
+  min-width: 0;
+}
+
+.stat-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--body-strong);
+}
+
+.stat-value {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  flex-shrink: 0;
+  font-family: var(--mono);
+}
+
+.stat-value strong {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.stat-value span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.stat-note {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--muted-soft);
+  word-break: keep-all;
+}
+
+/* 공장 전체 숫자 — 건수만 보여줍니다. 남의 신고 내용은 오지 않습니다. */
+.home-plant {
+  margin-top: var(--s-md);
+  font-size: 13px;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+/* 오른쪽 칸에 들어간 그래프는 안쪽 여백을 조여 키를 낮춥니다.
+   왼쪽 숫자 카드 세 장과 위아래 끝을 맞추기 위한 값들입니다.
+   여기를 늘리면 왼쪽 카드가 그만큼 길쭉해집니다. */
+.home-split .chart {
+  padding: 20px;
+}
+
+.home-split .chart-head {
+  padding-bottom: var(--s-sm);
+}
+
+.home-split .chart-legend {
+  margin-top: var(--s-md);
+  padding-top: var(--s-sm);
+  row-gap: 8px;
+}
+
+.home-split .chart-now {
+  font-size: 17px;
+}
+
+.home-split .chart-foot {
+  margin-top: var(--s-sm);
+  padding-top: var(--s-sm);
+}
+
+/* 왼쪽 칸이 더 길면 남는 높이를 그림 자리가 받습니다.
+   ★ 그림을 세로로 늘리지는 않습니다. 늘리면 끝점 동그라미가 타원으로
+     찌그러집니다. 비율은 그대로 두고 가운데에 놓습니다. */
+.home-split .chart {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-split .chart-plot {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding-block: var(--s-sm);
+}
+
+/* ============================================================
+   하단 띠는 늘 화면 맨 아래 — 내용이 짧아도 위로 따라 올라오지 않는다
+   (사용자 요청 2026-12-15). main이 남는 높이를 다 차지한다.
+   ============================================================ */
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+body > main {
+  flex: 1 0 auto;
+}
+
+/* 첫 화면 — 인사는 원래 자리(맨 위)에 두고, 카드만 그 아래 남는 공간의 가운데쯤 오게 */
+.home-center,
+.home-center .home-top,
+.home-center .home-top > .container {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-center .home-top,
+.home-center .home-top > .container {
+  flex: 1;
+}
+
+.home-center .home-cards {
+  margin-block: auto;
+}
+
+/* 정가운데면 처져 보인다는 지적 — 아래쪽에 여백을 더 줘서 카드를 살짝 위로 올린다.
+   휴대폰은 남는 공간이 없어 해당 없음 */
+@media (min-width: 621px) {
+  .home-center .home-top > .container {
+    padding-bottom: 12vh;
+  }
+}
+
+/* 휴대폰 첫 화면 — 카드 4개를 2×2로 줄여 스크롤 없이 한 화면에 */
+@media (max-width: 620px) {
+  .home-center .home-top {
+    padding-block: var(--s-md);
+  }
+  .home-center .hello {
+    margin-bottom: var(--s-md);
+  }
+  .home-cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .home-cards .action-card {
+    padding: 16px 14px 14px;
+  }
+  .home-cards .action-card-icon {
+    width: 28px;
+    height: 28px;
+    margin-bottom: 12px;
+  }
+  .home-cards .action-card-title {
+    font-size: 17px;
+    margin-bottom: 14px;
+  }
+  /* 설명 문장은 좁은 칸에서 서너 줄이 되어 카드를 길게 만든다. 휴대폰에서만 뺀다 */
+  .home-cards .action-card-desc {
+    display: none;
+  }
+  .home-cards .action-card-meta {
+    margin-top: auto;
+    padding-top: 8px;
+    font-size: 11.5px;
+  }
+}
+
+/* ============================================================
+   안전작업허가 (permit.html)
+   ============================================================ */
+
+.permit-h2 {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.permit-block {
+  margin-bottom: var(--s-xxl);
+}
+
+.permit-list {
+  margin-top: var(--s-md);
+  gap: 8px;
+}
+
+/* 위 "내가 처리할 허가서"는 2열. 칸 사이를 아래 두 칸(.permit-cols)과 같게 해서 카드 폭이 똑같습니다. */
+.permit-list-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--s-xl);
+}
+
+@media (max-width: 900px) {
+  .permit-list-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.permit-more {
+  width: 100%;
+  margin-top: 8px;
+}
+
+/* 허가서 카드는 공간을 많이 차지한다는 지적으로 촘촘하게 (내 신고 이력 카드는 그대로).
+   사용자 지정: 카드마다 크기가 같아야 합니다. 그래서 높이를 못 박고 긴 줄은 …으로 자르며,
+   단추 줄은 늘 맨 아래에 붙입니다. 높이는 글 다섯 줄(번호·작성·공사명·기간·결재 또는 반려) + 단추 줄에
+   딱 맞춘 값입니다. 크다는 지적을 받아 줄였으니 다시 키우지 말 것. */
+.permit-list .history-item {
+  display: flex;
+  flex-direction: column;
+  height: 186px;
+  padding: 14px 18px;
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+.permit-list .history-item > p {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.permit-list .history-item-head {
+  flex-wrap: nowrap;
+}
+
+.permit-list .history-no {
+  white-space: nowrap;
+}
+
+/* 휴대폰에서는 번호와 상태 뱃지가 한 줄에 안 들어갑니다. 뱃지를 아래로 내리고 그만큼 카드를 키웁니다. */
+@media (max-width: 620px) {
+  .permit-list .history-item {
+    height: 210px;
+  }
+  .permit-list .history-item-head {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+}
+
+.permit-list .history-item-head {
+  margin-bottom: 2px;
+}
+
+.permit-list .history-where,
+.permit-list .history-done {
+  margin-top: 2px;
+}
+
+.permit-list .permit-title {
+  margin-top: 4px;
+  font-size: 15px;
+}
+
+.permit-list .permit-reject {
+  margin-top: 3px;
+  padding: 1px 8px;
+  font-size: 12.5px;
+}
+
+.permit-list .permit-acts {
+  margin-top: auto;
+  padding-top: 10px;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.permit-list .permit-acts .btn {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12.5px;
+}
+
+/* 외부업체 책임자 서명 (sign.html) — 휴대폰으로 여는 화면이라 한 칸으로 좁게 */
+.sign-wrap {
+  max-width: 640px;
+}
+
+.sign-dl {
+  display: grid;
+  grid-template-columns: 7.5em minmax(0, 1fr);
+  gap: 8px 14px;
+  font-size: 14px;
+}
+
+.sign-dl dt {
+  color: var(--muted);
+}
+
+.sign-dl dd {
+  color: var(--ink);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.sign-checks,
+.sign-form {
+  margin-top: var(--s-xl);
+}
+
+.sign-checks ul {
+  margin-top: var(--s-sm);
+  padding-left: 1.2em;
+  list-style: disc;
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: var(--body);
+}
+
+.sign-agree {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: var(--s-sm) 0 var(--s-md);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.sign-agree input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.sign-form .btn-block {
+  margin-top: var(--s-lg);
+}
+
+/* 왼쪽 내가 작성한 것 / 오른쪽 전체. 왼쪽이 숨으면(쓸 수 없는 계정) 오른쪽이 한 줄을 다 씁니다. */
+.permit-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s-xl);
+  align-items: start;
+}
+
+.permit-cols > [hidden] + div {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 900px) {
+  .permit-cols {
+    grid-template-columns: 1fr;
+    gap: var(--s-xxl);
+  }
+}
+
+.permit-filterrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-md);
+  flex-wrap: wrap;
+  margin-top: var(--s-md);
+}
+
+.permit-title {
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.permit-title span {
+  margin-left: 6px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.permit-reject {
+  margin-top: 10px;
+  padding: 9px 12px;
+  background: var(--risk-a-wash);
+  border-radius: var(--r-md);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--risk-a);
+  word-break: keep-all;
+}
+
+.permit-acts {
+  margin-top: var(--s-md);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 작업 종류 — 그림 없이 글자만 있는 칸이라 높이를 줄입니다 */
+.choice-grid-text .choice-box {
+  min-height: 58px;
+}
+
+/* 안전조치 체크 묶음 */
+.checkgroup {
+  padding-block: var(--s-md);
+  border-top: 1px dashed var(--hairline);
+}
+
+.checkgroup:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.checkgroup-title {
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.checklist {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+}
+
+.checkrow {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 13px;
+  background: var(--surface-white);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--body-strong);
+  word-break: keep-all;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.checkrow:hover {
+  border-color: var(--muted-soft);
+}
+
+.checkrow:has(input:checked) {
+  border-color: var(--ink);
+}
+
+.checkrow input {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  accent-color: var(--ink);
+}
+
+.permit-extra {
+  margin-top: var(--s-md);
+  padding: var(--s-md) var(--s-lg);
+  background: var(--surface-soft);
+  border-radius: var(--r-md);
+}
+
+.permit-extra li {
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: var(--body);
+}
+
+.permit-extra li::before {
+  content: "▶ ";
+  font-size: 10px;
+  color: var(--muted-soft);
+}
+
+.permit-paper-etc {
+  margin-top: var(--s-md);
+}
+
+.permit-printbar {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-md);
+  padding-block: var(--s-lg);
+}
+
+/* ---- 출력용 허가서 (종이 양식과 같은 배치) ---- */
+
+.pw-page {
+  overflow-x: auto;
+  padding: 0 16px var(--s-section);
+}
+
+.pw-stamp {
+  max-width: 794px;
+  margin: 0 auto 12px;
+  padding: 10px 14px;
+  background: var(--risk-a-wash);
+  border: 1px solid var(--risk-a);
+  border-radius: var(--r-md);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--risk-a);
+  text-align: center;
+}
+
+/* A4 폭(794px)에 맞춥니다. 좁은 화면에서는 옆으로 밀어서 봅니다. */
+.pw-sheet {
+  width: 794px;
+  margin: 0 auto;
+  padding: 30px 32px 24px;
+  background: #fff;
+  border: 1px solid var(--hairline);
+  color: #111;
+  font-size: 11.5px;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
+.pw-t {
+  width: 100%;
+  margin-top: 6px;
+  border: 2px solid #111;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.pw-t th,
+.pw-t td {
+  padding: 6px 8px;
+  border: 1px solid #555;
+  vertical-align: middle;
+}
+
+.pw-t th {
+  background: #e3e3e3;
+  font-weight: 700;
+  text-align: center;
+}
+
+.pw-head {
+  margin-top: 0;
+  border-bottom-color: #d33;
+  border-bottom-width: 4px;
+}
+
+.pw-head .pw-title {
+  padding: 14px 8px;
+  background: #fff;
+  font-size: 23px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.pw-sign-h {
+  text-align: center;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.pw-sign {
+  text-align: center;
+}
+
+.pw-sign span {
+  display: block;
+  font-size: 10.5px;
+  color: #555;
+}
+
+/* 서명만 들어갑니다. 비어 있어도 칸 높이가 줄지 않게 서명 높이만큼 잡아 둡니다. */
+.pw-sign b {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  font-size: 14px;
+}
+
+/* 결재한 날. 비어 있어도 줄 높이를 잡아 세 칸 높이가 같게 둡니다. */
+.pw-sign small {
+  display: block;
+  min-height: 1.3em;
+  font-size: 9.5px;
+  color: #777;
+  font-family: var(--mono);
+}
+
+/* 엑셀 양식처럼 이름은 칸 가운데, (인)은 오른쪽 끝에 고정 폭으로.
+   글씨는 옆 칸(담당자 / 연락처)과 같게 둡니다. */
+.pw-seal {
+  display: flex;
+  align-items: center;
+}
+
+.pw-seal > span:first-child {
+  flex: 1;
+  text-align: center;
+}
+
+/* 서명을 (인) 글자 위에 겹쳐 찍습니다. 서명이 이 폭 안에 들어가 이름을 덮지 않습니다. */
+.pw-in {
+  position: relative;
+  flex: 0 0 72px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.pw-in .pw-sig {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 76px;
+  max-width: none; /* 공통 svg 규칙이 (인) 글자 폭으로 줄여 버립니다 */
+  height: 34px;
+  transform: translate(-50%, -50%);
+}
+
+/* 엑셀 양식의 점선: 안전/작업 책임자 ↔ 연락처, 제출 서류 항목 사이.
+   표가 선을 합칠 때 실선이 점선을 이기므로 바깥 실선은 그대로 남습니다. */
+.pw-t tr.pw-dash > * {
+  border-bottom-style: dashed;
+}
+
+.pw-t tr.pw-dash + tr > * {
+  border-top-style: dashed;
+}
+
+.pw-t td.pw-paper,
+.pw-t td.pw-paper-note {
+  border-top-style: dashed;
+  border-bottom-style: dashed;
+  padding-left: 14px;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+/* 관리 부서 ~ 작업 인원 칸의 글씨는 가운데 (사용자 지정) */
+.pw-t.pw-center td {
+  text-align: center;
+}
+
+/* 엑셀 양식처럼 안전조치 이행 계획사항 · 기타 확인 사항 · 상기 작업 허가를
+   틈 없이 한 덩어리로 붙이고, 사이는 가는 선 한 줄로만 나눕니다. */
+.pw-checkwrap {
+  border-bottom: 0 !important;
+}
+
+.pw-t.pw-mid,
+.pw-t.pw-end {
+  margin-top: 0;
+  border-top: 0;
+}
+
+.pw-t.pw-mid {
+  border-bottom: 0;
+}
+
+.pw-t.pw-end td {
+  border-top: 0;
+}
+
+/* 기타 확인 사항: 네 줄 사이에 선이 없습니다. 이름 칸 오른쪽 선과 위아래 선만 남깁니다. */
+.pw-t.pw-mid td {
+  border: 0;
+}
+
+.pw-t.pw-mid tr:first-child td {
+  border-top: 1px solid #555;
+}
+
+.pw-t.pw-mid tr:last-child td,
+.pw-t.pw-mid td.pw-sub {
+  border-bottom: 1px solid #555;
+}
+
+.pw-t.pw-mid td.pw-sub {
+  border-right: 1px solid #555;
+}
+
+.pw-t td.pw-paper-note {
+  font-size: 9.5px;
+  font-weight: 400;
+  color: #777;
+}
+
+/* 칸 폭을 글자 길이에 맞추고 남는 자리를 양끝과 칸 사이에 똑같이 나눕니다.
+   (같은 폭 네 칸이면 오른쪽만 비어 왼쪽으로 치우쳐 보입니다.) 한 칸 안에서는 위아래 줄이 왼쪽으로 맞습니다. */
+.pw-kinds {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-evenly;
+  gap: 4px 0;
+  padding: 7px 18px;
+  font-weight: 700;
+}
+
+.pw-box {
+  display: inline-grid;
+  place-items: center;
+  width: 12px;
+  height: 12px;
+  border: 1px solid #333;
+  flex-shrink: 0;
+  font-size: 10px;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+/* 체크칸 + 글자: 세로 가운데를 맞추고 사이를 띄웁니다 (위험작업 구분 · 제출 서류) */
+.pw-chk {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pw-sec {
+  background: #e3e3e3;
+  font-weight: 700;
+  text-align: center;
+}
+
+.pw-sub {
+  text-align: center;
+}
+
+.pw-content {
+  height: 70px;
+  vertical-align: middle !important; /* 사용자 지정: 세로 가운데 */
+  white-space: pre-wrap;
+}
+
+.pw-right {
+  text-align: right;
+}
+
+.pw-checkwrap {
+  margin-top: 6px;
+  border: 2px solid #111;
+}
+
+.pw-checkwrap .pw-sec {
+  padding: 6px;
+  border-bottom: 1px solid #555;
+}
+
+.pw-checks {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px 10px;
+  padding: 8px 8px;
+}
+
+.pw-group p {
+  margin-bottom: 3px;
+  font-weight: 700;
+}
+
+.pw-group li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center; /* 체크칸을 글자 줄 가운데에 */
+  gap: 4px;
+  font-size: 10px; /* 사용자 지정. 줄바꿈 없이 한 줄 */
+  letter-spacing: -0.3px;
+  line-height: 1.95;
+  white-space: nowrap;
+}
+
+.pw-ok {
+  text-align: center;
+}
+
+.pw-ok strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 16px;
+}
+
+.pw-ok p {
+  font-size: 10.5px;
+  text-align: left;
+}
+
+.pw-date {
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.pw-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 4px solid #d33;
+  font-size: 10.5px;
+  color: #444;
+}
+
+/* 엑셀 양식 오른쪽 아래의 회사 로고 */
+.pw-foot img {
+  display: block;
+  width: 190px;
+  height: auto;
+}
+
+@media (max-width: 620px) {
+  .checklist {
+    grid-template-columns: 1fr;
+  }
+  .choice-grid-text {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 인쇄하면 허가서 한 장만 나옵니다 */
+@media print {
+  /* 네 방향 여백을 똑같이 둡니다. 허가서는 그 안에서 가로·세로 가운데로 옵니다. */
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+  body {
+    background: #fff;
+  }
+  .alertbar,
+  .header,
+  .mobile-sheet,
+  .footer,
+  .skip-link,
+  .toast-area,
+  .permit-printbar,
+  [data-list-view],
+  [data-form-view] {
+    display: none !important;
+  }
+  /* 쪽 높이(297 - 10×2 = 277mm)보다 살짝 작게 잡아 반올림 때문에 2쪽으로 넘어가지 않게 합니다. */
+  .pw-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 275mm;
+    margin-top: 1mm; /* 277mm 안에서 위아래로 1mm씩 남겨 가운데에 오게 */
+    padding: 0;
+    overflow: visible; /* 혹시 못 줄였을 때 잘리지 말고 2쪽으로 넘어가게 */
+  }
+  .pw-stamp {
+    width: 190mm;
+  }
+}
+
+/* 인쇄 폭(210 - 10×2 = 190mm). 인쇄 직전에 permit.js가 이 꼴로 재서 넘치면 줄입니다. */
+.pw-sheet.pw-printing {
+  width: 190mm;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  flex: none;
+}
+
+@media print {
+  .pw-t th,
+  .pw-sec,
+  .pw-checkwrap .pw-sec {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* ---------- 가입 — 구분 세 칸 · 서명 (join.html) ---------- */
+
+.gate-roles.gate-roles-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.gate-roles .gate-role {
+  min-height: 88px;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.sigpad {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 1;
+  border: 1px dashed var(--hairline);
+  border-radius: 8px;
+  background: #fff;
+  cursor: crosshair;
+  touch-action: none; /* 서명하는 동안 화면이 같이 밀리지 않게 */
+}
+
+.sigpad-foot {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-sm);
+  margin-top: 6px;
+}
+
+@media (max-width: 620px) {
+  .gate-roles.gate-roles-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 결재 칸의 서명 그림 (permit.js의 sigSvg) */
+.pw-sig {
+  display: block;
+  width: 100%;
+  height: 34px;
+}
+
+.pw-sig polyline {
+  fill: none;
+  stroke: #111;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 마이페이지 — 비밀번호 변경 · 서명 수정은 단추를 누르면 열립니다 (mypage.js) */
+.mypage-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-xs, 8px);
+}
+
+.mypage-toggles .btn[aria-expanded="true"] {
+  border-color: var(--ink);
+}
+
+.mypage-sec {
+  margin-top: var(--s-md);
+  padding-top: var(--s-md);
+  border-top: 1px solid var(--hairline);
+}
+
+.mypage-sec .sigpad-foot {
+  margin-bottom: var(--s-sm);
+}
+
+.mypage-foot {
+  margin-top: var(--s-lg);
+}
+
+/* 계정 관리 구분 칸 [근로자|관리자] — 지금 구분이 진하게 칠해집니다 */
+.role-switch {
+  display: inline-flex;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-pill);
+  padding: 2px;
+  background: var(--surface-white);
+  vertical-align: middle;
+}
+.role-switch button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  padding: 2px 11px;
+  border-radius: var(--r-pill);
+  cursor: pointer;
+}
+.role-switch button:hover:not(.on) { color: var(--ink); background: var(--surface-soft); }
+.role-switch button.on { background: var(--ink); color: var(--on-ink); cursor: default; }
+
+/* 계정 관리 — ADMIN의 [삭제] 단추와 삭제된 계정 줄의 날짜 */
+.btn-danger-text { color: var(--risk-a); }
+.admin-muted { font-size: 12.5px; color: var(--muted-soft); }
+
+/* 업체 서명 링크 창의 단추 줄 (permit.html) */
+.link-acts {
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: var(--s-md);
+}
+
+/* ---------- 업체 책임자 서명 (sign.html) — 허가서 미리보기 ---------- */
+
+/* 허가서 한 장(794px)을 칸 폭에 맞게 줄여 보여 줍니다. 줄이는 비율은 sign.js가 잽니다.
+   누르는 기능은 없습니다(사용자 지정).
+   PC에서는 아래 서명 칸과 같은 폭까지 키우고, 휴대폰은 화면 폭에 꽉 차게 둡니다(사용자 지정). */
+.sign-thumb {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+.sign-thumb-sheet {
+  width: 794px;
+  transform-origin: 0 0;
+}
