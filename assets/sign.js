@@ -56,7 +56,7 @@
     state.hidden = true;
 
     if (p.signed) return done("이미 서명하셨습니다. (" + day(p.signedAt) + ") 감사합니다.");
-    if (!p.open) return done("반려되었거나 끝난 허가서라 서명할 수 없습니다. 담당자에게 문의해 주세요.");
+    if (!p.open) return done("이미 안전관리자 검토가 끝났거나 반려된 허가서라 서명할 수 없습니다. 담당자에게 문의해 주세요.");
   }
 
   // 서명이 끝났거나 받을 수 없으면 서명 칸을 치우고 안내만 남깁니다.

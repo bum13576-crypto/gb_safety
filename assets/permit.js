@@ -195,7 +195,8 @@
       );
     }
     // 외부업체 책임자는 계정이 없어 작성자가 서명 링크를 문자로 보냅니다(sign.html).
-    if (r.authorUid === me.uid && !r.chiefSig && [S_SAFETY, S_LEADER, S_OK].indexOf(r.status) !== -1) {
+    // 안전관리자가 허가하기 전(검토 대기)에만. 허가 뒤에는 서명을 받지 않습니다(사용자 지정).
+    if (r.authorUid === me.uid && !r.chiefSig && r.status === S_SAFETY) {
       acts.push('<button class="btn btn-secondary btn-sm" type="button" data-act="chieflink">업체 서명 받기</button>');
     }
 
@@ -313,22 +314,15 @@
         const url =
           location.href.replace(/[^/]*([?#].*)?$/, "") +
           "sign.html?no=" + encodeURIComponent(r.no) + "&k=" + encodeURIComponent(res.key);
-        const text = "[안전작업허가] 「" + r.project + "」 업체 책임자 서명을 부탁드립니다.";
-
-        // 내 PC 파일로 연 주소는 업체 휴대폰에서 열리지 않습니다. 사이트를 인터넷에 올린 뒤에 됩니다.
+        // 내 PC 파일로 연 주소는 업체 휴대폰에서 열리지 않습니다. 인터넷에 올린 주소로 들어와야 됩니다.
         if (location.protocol === "file:") {
           return openLinkModal(
             url,
             "지금은 사이트가 이 PC의 파일로 열려 있어서, 업체 휴대폰에서는 이 링크가 열리지 않습니다. " +
-              "사이트를 인터넷에 올린 뒤부터 동작합니다. (이 PC에서는 시험해 볼 수 있습니다)"
+              "인터넷 주소로 접속해서 다시 눌러 주세요. (이 PC에서는 시험해 볼 수 있습니다)"
           );
         }
-        // 휴대폰이면 문자·카톡 보내기 창이 바로 뜹니다.
-        if (navigator.share) {
-          navigator.share({ title: "업체 책임자 서명", text: text, url: url }).catch(() => {});
-          return;
-        }
-        // PC면 복사해서 문자에 붙여 넣게 합니다.
+        // 사용자 지정: 윈도우·휴대폰 공유 창 대신 늘 복사하기 창을 띄웁니다.
         openLinkModal(url, "복사한 뒤 업체 책임자에게 문자로 붙여 넣어 보내 주세요.");
       },
       function (msg) {
