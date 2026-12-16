@@ -313,7 +313,9 @@
         if (!res.ok) return toast("링크를 만들지 못했습니다. " + (res.error || ""));
         const url =
           location.href.replace(/[^/]*([?#].*)?$/, "") +
-          "sign.html?no=" + encodeURIComponent(r.no) + "&k=" + encodeURIComponent(res.key);
+          "sign.html?no=" + encodeURIComponent(r.no) + "&k=" + encodeURIComponent(res.key) +
+          // 누를 때마다 주소가 달라지게 합니다. 브라우저가 예전 서명 화면을 꺼내 쓰지 않습니다.
+          "&t=" + Date.now().toString(36);
         // 내 PC 파일로 연 주소는 업체 휴대폰에서 열리지 않습니다. 인터넷에 올린 주소로 들어와야 됩니다.
         if (location.protocol === "file:") {
           return openLinkModal(
