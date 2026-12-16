@@ -183,16 +183,18 @@
     if (r.status === S_REJECT && r.authorUid === me.uid) {
       acts.push('<button class="btn btn-secondary btn-sm" type="button" data-act="redo">이 내용으로 다시 작성</button>');
     }
-    // 결재 취소: 결재한 본인만, 다음 사람이 결재하기 전까지(팀장은 종료 전까지).
-    if ((r.status === S_LEADER && r.safetyUid === me.uid) || (r.status === S_OK && r.leaderUid === me.uid)) {
+    // 결재 취소: 안전관리자 본인은 팀장 승인 전까지. 팀장 최종 승인은 ADMIN(메인)만 취소합니다(사용자 지정).
+    if ((r.status === S_LEADER && r.safetyUid === me.uid) || (r.status === S_OK && me.role === AUTH.ROLE.OWNER)) {
       acts.push('<button class="btn btn-secondary btn-sm" type="button" data-act="cancel">결재 취소</button>');
     }
     // 수정·삭제는 안전관리자가 허가하기 전(검토 대기)까지, 작성자 본인만.
-    if (r.status === S_SAFETY && r.authorUid === me.uid) {
-      acts.push(
-        '<button class="btn btn-secondary btn-sm" type="button" data-act="edit">수정</button>',
-        '<button class="btn btn-secondary btn-sm" type="button" data-act="delete">삭제</button>'
-      );
+    const mineOpen = r.status === S_SAFETY && r.authorUid === me.uid;
+    if (mineOpen) {
+      acts.push('<button class="btn btn-secondary btn-sm" type="button" data-act="edit">수정</button>');
+    }
+    // ADMIN(메인)은 불필요한 허가서를 상태와 상관없이 지웁니다(사용자 지정).
+    if (mineOpen || me.role === AUTH.ROLE.OWNER) {
+      acts.push('<button class="btn btn-secondary btn-sm" type="button" data-act="delete">삭제</button>');
     }
     // 외부업체 책임자는 계정이 없어 작성자가 서명 링크를 문자로 보냅니다(sign.html).
     // 안전관리자가 허가하기 전(검토 대기)에만. 허가 뒤에는 서명을 받지 않습니다(사용자 지정).
@@ -246,7 +248,7 @@
     approve: "허가서를 최종 승인하시겠습니까?\n승인하면 작업을 시작할 수 있습니다.",
     close: "작업이 끝났습니까?\n허가서를 종료로 바꿉니다.",
     delete: "허가서를 삭제하시겠습니까?\n지운 허가서는 되살릴 수 없습니다.",
-    cancel: "결재를 취소하시겠습니까?\n내 서명이 빠지고 허가서가 바로 앞 단계로 돌아갑니다.",
+    cancel: "결재를 취소하시겠습니까?\n마지막 결재 서명이 빠지고 허가서가 바로 앞 단계로 돌아갑니다.",
   };
   const DONE = {
     review: "허가했습니다. 안전팀장 승인을 기다립니다.",
