@@ -81,7 +81,14 @@ function sendToSheet(payload, done) {
     }, 1000);
   };
 
-  frame.addEventListener("load", () => finish(true));
+  frame.addEventListener("load", () => {
+    // 빈 iframe은 붙이는 순간에도 load가 한 번 뜹니다. 그걸 구글 답으로 착각하면
+    // 아직 안 써진 시트를 읽게 됩니다. 구글 답은 다른 사이트라 주소를 읽으면 막힙니다.
+    try {
+      if (frame.contentWindow.location.href === "about:blank") return;
+    } catch (e) {}
+    finish(true);
+  });
   // 15초가 지나도 아무 답이 없으면 못 갔다고 봅니다.
   setTimeout(() => finish(false), 15000);
 

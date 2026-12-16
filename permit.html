@@ -84,13 +84,21 @@
               <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
                 <path d="M4.5 2.5L8 6l-3.5 3.5" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
-              <span>안전작업허가</span>
+              <a href="permit.html">안전작업허가</a>
+              <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                <path d="M4.5 2.5L8 6l-3.5 3.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>허가서 목록</span>
             </nav>
-            <h1 class="display-lg">안전작업허가</h1>
-            <p class="lede">
-              위험작업은 안전관리자 허가와 안전팀장 승인을 모두 받은 뒤에만
-              시작할 수 있습니다.
-            </p>
+            <div class="page-head-row">
+              <h1 class="display-lg">허가서 목록</h1>
+              <button class="btn btn-secondary page-head-btn" type="button" data-new hidden>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path d="M13.5 3.5l3 3L7 16H4v-3l9.5-9.5z" stroke-linejoin="round" />
+                </svg>
+                새 허가서 작성
+              </button>
+            </div>
           </div>
         </div>
 
@@ -100,31 +108,54 @@
               <div class="history-head">
                 <h2 class="permit-h2">내가 처리할 허가서</h2>
               </div>
-              <div class="history-list permit-list" data-todo></div>
+              <div class="history-list permit-list permit-list-2" data-todo></div>
+              <button class="btn btn-secondary permit-more" type="button" data-more="todo" hidden></button>
             </div>
 
-            <div class="history-head">
-              <h2 class="permit-h2">허가서 목록</h2>
-              <button class="btn btn-primary btn-sm" type="button" data-new hidden>
-                새 허가서 작성
-              </button>
-            </div>
-
-            <div class="permit-filterrow">
-              <div class="admin-filters" role="group" aria-label="거르기">
-                <button class="filter on" type="button" data-pfilter="">전체</button>
-                <button class="filter" type="button" data-pfilter="wait">대기</button>
-                <button class="filter" type="button" data-pfilter="허가">허가</button>
-                <button class="filter" type="button" data-pfilter="반려">반려</button>
-                <button class="filter" type="button" data-pfilter="종료">종료</button>
+            <!-- 왼쪽: 내가 쓴 것(상태와 상관없이 전부) / 오른쪽: 기업 전체 -->
+            <div class="permit-cols">
+              <div data-mine-wrap hidden>
+                <div class="history-head">
+                  <h2 class="permit-h2">내가 작성한 허가서</h2>
+                  <p class="history-count" data-mine-count></p>
+                </div>
+                <div class="permit-filterrow">
+                  <div class="admin-filters" role="group" aria-label="거르기" data-fgroup="mine">
+                    <button class="filter on" type="button" data-pfilter="">전체</button>
+                    <button class="filter" type="button" data-pfilter="wait">대기</button>
+                    <button class="filter" type="button" data-pfilter="허가">허가</button>
+                    <button class="filter" type="button" data-pfilter="반려">반려</button>
+                    <button class="filter" type="button" data-pfilter="종료">종료</button>
+                  </div>
+                </div>
+                <div class="history-list permit-list" data-mine></div>
+                <button class="btn btn-secondary permit-more" type="button" data-more="mine" hidden></button>
+                <p class="history-empty" data-mine-empty hidden>
+                  아직 작성한 허가서가 없습니다.
+                </p>
               </div>
-              <p class="history-count" data-count>불러오는 중입니다.</p>
-            </div>
 
-            <div class="history-list permit-list" data-rows></div>
-            <p class="history-empty" data-empty hidden>
-              해당하는 허가서가 없습니다.
-            </p>
+              <div>
+                <div class="history-head">
+                  <h2 class="permit-h2">전체 허가서</h2>
+                  <p class="history-count" data-count>불러오는 중입니다.</p>
+                </div>
+                <div class="permit-filterrow">
+                  <div class="admin-filters" role="group" aria-label="거르기" data-fgroup="all">
+                    <button class="filter on" type="button" data-pfilter="">전체</button>
+                    <button class="filter" type="button" data-pfilter="wait">대기</button>
+                    <button class="filter" type="button" data-pfilter="허가">허가</button>
+                    <button class="filter" type="button" data-pfilter="반려">반려</button>
+                    <button class="filter" type="button" data-pfilter="종료">종료</button>
+                  </div>
+                </div>
+                <div class="history-list permit-list" data-rows></div>
+                <button class="btn btn-secondary permit-more" type="button" data-more="all" hidden></button>
+                <p class="history-empty" data-empty hidden>
+                  해당하는 허가서가 없습니다.
+                </p>
+              </div>
+            </div>
           </div>
         </section>
       </div>
@@ -138,13 +169,18 @@
               <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
                 <path d="M4.5 2.5L8 6l-3.5 3.5" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
-              <a href="permit.html">안전작업허가</a>
-              <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
-                <path d="M4.5 2.5L8 6l-3.5 3.5" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-              <span>허가서 작성</span>
+              <span>안전작업허가</span>
             </nav>
-            <h1 class="display-lg">안전작업 계획(허가)서 작성</h1>
+            <div class="page-head-row">
+              <h1 class="display-lg" data-form-title>안전작업허가</h1>
+              <button class="btn btn-secondary page-head-btn" type="button" data-to-list>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <rect x="3.5" y="2.5" width="13" height="15" rx="2" />
+                  <path d="M7 7h6M7 10.5h6M7 14h3.5" stroke-linecap="round" />
+                </svg>
+                허가서 목록
+              </button>
+            </div>
           </div>
         </div>
 
@@ -404,69 +440,18 @@
               <fieldset class="formblock" data-block="4">
                 <legend class="formblock-legend">제출 서류</legend>
                 <p class="formblock-note">
-                  1단계에서 고른 작업에 따라 내야 할 서류가 나옵니다. 허가서와
-                  함께 종이로 받은 서류를 표시하세요.
+                  허가서와 함께 종이로 받은 서류를 표시하세요.
                 </p>
 
-                <!-- 위험작업 분류별 허가서 외 제출서류 (사용자가 준 표 그대로).
-                     안전보건교육은 모든 작업에 들어가서 [공통]으로 한 번만 둡니다. -->
+                <!-- 제출 서류 (사용자가 준 목록 그대로). 작업 종류와 상관없이 늘 같은 네 가지입니다.
+                     묶음 이름은 시트에 "[제출 서류] 공사 위험성평가" 꼴로 적히는 데만 쓰여 숨겨 둡니다. -->
                 <div class="checkgroup" data-paper="common">
-                  <p class="checkgroup-title">공통</p>
+                  <p class="checkgroup-title" hidden>제출 서류</p>
                   <div class="checklist">
-                    <label class="checkrow"><input type="checkbox" /><span>안전보건교육</span></label>
-                  </div>
-                </div>
-
-                <div class="checkgroup" data-paper="fire" data-when="fire">
-                  <p class="checkgroup-title">화기작업</p>
-                  <div class="checklist">
-                    <label class="checkrow"><input type="checkbox" /><span>비상대응체계 여부</span></label>
-                  </div>
-                </div>
-
-                <div class="checkgroup" data-paper="high" data-when="high">
-                  <p class="checkgroup-title">고소작업</p>
-                  <div class="checklist">
-                    <label class="checkrow"><input type="checkbox" /><span>보호구지급 기록지</span></label>
-                  </div>
-                </div>
-
-                <div class="checkgroup" data-paper="confined" data-when="confined">
-                  <p class="checkgroup-title">밀폐공간</p>
-                  <div class="checklist">
-                    <label class="checkrow"><input type="checkbox" /><span>산소·가스농도측정지</span></label>
-                    <label class="checkrow"><input type="checkbox" /><span>보호구지급 기록지</span></label>
-                    <label class="checkrow"><input type="checkbox" /><span>훈련일지</span></label>
-                  </div>
-                </div>
-
-                <div class="checkgroup" data-paper="elec" data-when="elec">
-                  <p class="checkgroup-title">전기작업</p>
-                  <div class="checklist">
-                    <label class="checkrow"><input type="checkbox" /><span>절연조치 여부</span></label>
-                  </div>
-                </div>
-
-                <div class="checkgroup" data-paper="dig" data-when="dig">
-                  <p class="checkgroup-title">굴착작업</p>
-                  <div class="checklist">
-                    <label class="checkrow"><input type="checkbox" /><span>작업계획서</span></label>
-                    <label class="checkrow"><input type="checkbox" /><span>면허·자격여부</span></label>
-                  </div>
-                </div>
-
-                <div class="checkgroup" data-paper="heavy" data-when="heavy">
-                  <p class="checkgroup-title">중장비</p>
-                  <div class="checklist">
-                    <label class="checkrow"><input type="checkbox" /><span>작업계획서</span></label>
-                    <label class="checkrow"><input type="checkbox" /><span>면허·자격여부</span></label>
-                  </div>
-                </div>
-
-                <div class="checkgroup" data-paper="heat" data-when="heat">
-                  <p class="checkgroup-title">폭염작업(야외)</p>
-                  <div class="checklist">
-                    <label class="checkrow"><input type="checkbox" /><span>온도측정·기록</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>안전보건교육 (정기 · 특별)</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>작업계획서 (굴착, 중장비 작업)</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>공사 위험성평가</span></label>
+                    <label class="checkrow"><input type="checkbox" /><span>개인보호구 목록 · 지급 현황</span></label>
                   </div>
                 </div>
 
@@ -506,8 +491,8 @@
 
               <div class="form-submit">
                 <p class="fine">
-                  제출하면 안전관리자에게 검토 요청이 갑니다. 안전관리자 허가와
-                  안전팀장 승인을 받아야 작업할 수 있습니다.
+                  제출한 뒤 목록에서 [업체 서명 받기]로 업체 책임자 서명을 받아 주세요.
+                  업체 서명 → 안전관리자 허가 → 안전팀장 승인을 모두 받아야 작업할 수 있습니다.
                 </p>
                 <button class="btn btn-secondary" type="button" data-cancel>취소</button>
                 <button class="btn btn-primary btn-lg" type="submit" data-submit>제출하기</button>
@@ -588,6 +573,21 @@
         </div>
       </div>
     </footer>
+
+    <!-- 업체 책임자 서명 링크 창. 복사하기를 누르면 복사되고 닫힙니다. -->
+    <div class="modal" data-link-modal role="dialog" aria-modal="true" aria-labelledby="link-title">
+      <div class="modal-panel">
+        <div class="modal-head">
+          <h2 id="link-title">업체 서명 링크</h2>
+          <p data-link-note></p>
+        </div>
+        <input class="input" type="text" readonly data-link-url />
+        <div class="btn-row link-acts">
+          <button class="btn btn-secondary" type="button" data-link-close>닫기</button>
+          <button class="btn btn-primary" type="button" data-link-copy>복사하기</button>
+        </div>
+      </div>
+    </div>
 
     <script src="assets/config.js"></script>
     <script src="assets/auth.js"></script>

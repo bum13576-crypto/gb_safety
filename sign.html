@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>업체 책임자 서명 | 안전본부</title>
+    <!-- 문자로 받은 링크로만 들어오는 화면입니다. 검색에 걸리지 않게 합니다. -->
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="assets/style.css" />
+    <link rel="apple-touch-icon" href="assets/icon-180.png" />
+    <link rel="icon" type="image/png" href="assets/icon-180.png" />
+  </head>
+  <body>
+    <!-- 외부업체 책임자는 계정이 없습니다. 메뉴·로그인 없이 서명만 받습니다. -->
+    <header class="header">
+      <div class="container">
+        <span class="brand">
+          <svg class="brand-mark" viewBox="0 0 24 24" fill="#cc785c" aria-hidden="true">
+            <rect x="10.3" y="2" width="3.4" height="20" rx="1.7" />
+            <rect x="2" y="10.3" width="20" height="3.4" rx="1.7" />
+            <g transform="rotate(45 12 12)">
+              <rect x="10.7" y="5" width="2.6" height="14" rx="1.3" />
+              <rect x="5" y="10.7" width="14" height="2.6" rx="1.3" />
+            </g>
+          </svg>
+          <span class="brand-name" data-site="portal">안전본부</span>
+        </span>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="page-head">
+        <div class="container">
+          <h1 class="display-lg">업체 책임자 서명</h1>
+          <p class="lede">
+            아래 작업 내용과 안전조치 계획을 확인하고 서명해 주세요.
+            서명은 안전작업 허가서의 <b>안전/작업 책임자 (인)</b> 자리에 찍힙니다.
+          </p>
+        </div>
+      </div>
+
+      <section class="section-tight">
+        <div class="container sign-wrap">
+          <p class="history-empty" data-state>불러오는 중입니다.</p>
+
+          <div data-body hidden>
+            <div class="history-item sign-card">
+              <dl class="sign-dl" data-dl></dl>
+            </div>
+
+            <div class="sign-checks" data-checks-wrap hidden>
+              <h2 class="permit-h2">안전조치 이행 계획</h2>
+              <ul data-checks></ul>
+            </div>
+
+            <form class="sign-form" data-form novalidate>
+              <h2 class="permit-h2">서명</h2>
+              <label class="check sign-agree">
+                <input type="checkbox" data-agree />
+                <span>위 내용을 확인했으며, 안전조치를 이행하겠습니다.</span>
+              </label>
+              <canvas class="sigpad" width="600" height="200" role="img" aria-label="서명 칸" data-sig></canvas>
+              <div class="sigpad-foot">
+                <span class="small muted">손가락이나 마우스로 서명해 주세요.</span>
+                <button class="btn btn-ghost btn-sm" type="button" data-sig-clear>지우기</button>
+              </div>
+              <button class="btn btn-primary btn-lg btn-block" type="submit" data-submit>서명 제출</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="assets/config.js"></script>
+    <script src="assets/auth.js"></script>
+    <script src="assets/app.js"></script>
+    <script src="assets/sigpad.js"></script>
+    <script src="assets/sign.js"></script>
+  </body>
+</html>

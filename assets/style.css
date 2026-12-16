@@ -3996,6 +3996,173 @@ body > main {
 
 .permit-list {
   margin-top: var(--s-md);
+  gap: 8px;
+}
+
+/* 위 "내가 처리할 허가서"는 2열. 칸 사이를 아래 두 칸(.permit-cols)과 같게 해서 카드 폭이 똑같습니다. */
+.permit-list-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--s-xl);
+}
+
+@media (max-width: 900px) {
+  .permit-list-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.permit-more {
+  width: 100%;
+  margin-top: 8px;
+}
+
+/* 허가서 카드는 공간을 많이 차지한다는 지적으로 촘촘하게 (내 신고 이력 카드는 그대로).
+   사용자 지정: 카드마다 크기가 같아야 합니다. 그래서 높이를 못 박고 긴 줄은 …으로 자르며,
+   단추 줄은 늘 맨 아래에 붙입니다. 높이는 글 다섯 줄(번호·작성·공사명·기간·결재 또는 반려) + 단추 줄에
+   딱 맞춘 값입니다. 크다는 지적을 받아 줄였으니 다시 키우지 말 것. */
+.permit-list .history-item {
+  display: flex;
+  flex-direction: column;
+  height: 186px;
+  padding: 14px 18px;
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+.permit-list .history-item > p {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.permit-list .history-item-head {
+  flex-wrap: nowrap;
+}
+
+.permit-list .history-no {
+  white-space: nowrap;
+}
+
+/* 휴대폰에서는 번호와 상태 뱃지가 한 줄에 안 들어갑니다. 뱃지를 아래로 내리고 그만큼 카드를 키웁니다. */
+@media (max-width: 620px) {
+  .permit-list .history-item {
+    height: 210px;
+  }
+  .permit-list .history-item-head {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+}
+
+.permit-list .history-item-head {
+  margin-bottom: 2px;
+}
+
+.permit-list .history-where,
+.permit-list .history-done {
+  margin-top: 2px;
+}
+
+.permit-list .permit-title {
+  margin-top: 4px;
+  font-size: 15px;
+}
+
+.permit-list .permit-reject {
+  margin-top: 3px;
+  padding: 1px 8px;
+  font-size: 12.5px;
+}
+
+.permit-list .permit-acts {
+  margin-top: auto;
+  padding-top: 10px;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.permit-list .permit-acts .btn {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12.5px;
+}
+
+/* 외부업체 책임자 서명 (sign.html) — 휴대폰으로 여는 화면이라 한 칸으로 좁게 */
+.sign-wrap {
+  max-width: 640px;
+}
+
+.sign-dl {
+  display: grid;
+  grid-template-columns: 7.5em minmax(0, 1fr);
+  gap: 8px 14px;
+  font-size: 14px;
+}
+
+.sign-dl dt {
+  color: var(--muted);
+}
+
+.sign-dl dd {
+  color: var(--ink);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.sign-checks,
+.sign-form {
+  margin-top: var(--s-xl);
+}
+
+.sign-checks ul {
+  margin-top: var(--s-sm);
+  padding-left: 1.2em;
+  list-style: disc;
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: var(--body);
+}
+
+.sign-agree {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: var(--s-sm) 0 var(--s-md);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.sign-agree input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.sign-form .btn-block {
+  margin-top: var(--s-lg);
+}
+
+/* 왼쪽 내가 작성한 것 / 오른쪽 전체. 왼쪽이 숨으면(쓸 수 없는 계정) 오른쪽이 한 줄을 다 씁니다. */
+.permit-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s-xl);
+  align-items: start;
+}
+
+.permit-cols > [hidden] + div {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 900px) {
+  .permit-cols {
+    grid-template-columns: 1fr;
+    gap: var(--s-xxl);
+  }
 }
 
 .permit-filterrow {
@@ -4208,32 +4375,125 @@ body > main {
   text-align: center;
 }
 
-.pw-sign span,
-.pw-sign small,
-.pw-seal small {
+.pw-sign span {
   display: block;
   font-size: 10.5px;
   color: #555;
 }
 
+/* 서명만 들어갑니다. 비어 있어도 칸 높이가 줄지 않게 서명 높이만큼 잡아 둡니다. */
 .pw-sign b {
-  display: block;
-  min-height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
   font-size: 14px;
 }
 
+/* 엑셀 양식처럼 이름은 칸 가운데, (인)은 오른쪽 끝에 고정 폭으로.
+   글씨는 옆 칸(담당자 / 연락처)과 같게 둡니다. */
 .pw-seal {
+  display: flex;
+  align-items: center;
+}
+
+.pw-seal > span:first-child {
+  flex: 1;
   text-align: center;
 }
 
-.pw-seal b {
-  display: block;
-  font-size: 13px;
+/* 서명을 (인) 글자 위에 겹쳐 찍습니다. 서명이 이 폭 안에 들어가 이름을 덮지 않습니다. */
+.pw-in {
+  position: relative;
+  flex: 0 0 72px;
+  text-align: center;
+  font-weight: 700;
 }
 
+.pw-in .pw-sig {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 76px;
+  max-width: none; /* 공통 svg 규칙이 (인) 글자 폭으로 줄여 버립니다 */
+  height: 34px;
+  transform: translate(-50%, -50%);
+}
+
+/* 엑셀 양식의 점선: 안전/작업 책임자 ↔ 연락처, 제출 서류 항목 사이.
+   표가 선을 합칠 때 실선이 점선을 이기므로 바깥 실선은 그대로 남습니다. */
+.pw-t tr.pw-dash > * {
+  border-bottom-style: dashed;
+}
+
+.pw-t tr.pw-dash + tr > * {
+  border-top-style: dashed;
+}
+
+.pw-t td.pw-paper,
+.pw-t td.pw-paper-note {
+  border-top-style: dashed;
+  border-bottom-style: dashed;
+  padding-left: 14px;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+/* 관리 부서 ~ 작업 인원 칸의 글씨는 가운데 (사용자 지정) */
+.pw-t.pw-center td {
+  text-align: center;
+}
+
+/* 엑셀 양식처럼 안전조치 이행 계획사항 · 기타 확인 사항 · 상기 작업 허가를
+   틈 없이 한 덩어리로 붙이고, 사이는 가는 선 한 줄로만 나눕니다. */
+.pw-checkwrap {
+  border-bottom: 0 !important;
+}
+
+.pw-t.pw-mid,
+.pw-t.pw-end {
+  margin-top: 0;
+  border-top: 0;
+}
+
+.pw-t.pw-mid {
+  border-bottom: 0;
+}
+
+.pw-t.pw-end td {
+  border-top: 0;
+}
+
+/* 기타 확인 사항: 네 줄 사이에 선이 없습니다. 이름 칸 오른쪽 선과 위아래 선만 남깁니다. */
+.pw-t.pw-mid td {
+  border: 0;
+}
+
+.pw-t.pw-mid tr:first-child td {
+  border-top: 1px solid #555;
+}
+
+.pw-t.pw-mid tr:last-child td,
+.pw-t.pw-mid td.pw-sub {
+  border-bottom: 1px solid #555;
+}
+
+.pw-t.pw-mid td.pw-sub {
+  border-right: 1px solid #555;
+}
+
+.pw-t td.pw-paper-note {
+  font-size: 9.5px;
+  font-weight: 400;
+  color: #777;
+}
+
+/* 칸 폭을 글자 길이에 맞추고 남는 자리를 양끝과 칸 사이에 똑같이 나눕니다.
+   (같은 폭 네 칸이면 오른쪽만 비어 왼쪽으로 치우쳐 보입니다.) 한 칸 안에서는 위아래 줄이 왼쪽으로 맞습니다. */
 .pw-kinds {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-evenly;
   gap: 4px 0;
   padding: 7px 18px;
   font-weight: 700;
@@ -4245,9 +4505,17 @@ body > main {
   width: 12px;
   height: 12px;
   border: 1px solid #333;
+  flex-shrink: 0;
   font-size: 10px;
   line-height: 1;
-  vertical-align: -1px;
+  vertical-align: middle;
+}
+
+/* 체크칸 + 글자: 세로 가운데를 맞추고 사이를 띄웁니다 (위험작업 구분 · 제출 서류) */
+.pw-chk {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .pw-sec {
@@ -4262,7 +4530,7 @@ body > main {
 
 .pw-content {
   height: 70px;
-  vertical-align: top !important;
+  vertical-align: middle !important; /* 사용자 지정: 세로 가운데 */
   white-space: pre-wrap;
 }
 
@@ -4283,8 +4551,8 @@ body > main {
 .pw-checks {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px 14px;
-  padding: 8px 10px;
+  gap: 8px 10px;
+  padding: 8px 8px;
 }
 
 .pw-group p {
@@ -4295,9 +4563,12 @@ body > main {
 .pw-group li {
   display: flex;
   justify-content: space-between;
+  align-items: center; /* 체크칸을 글자 줄 가운데에 */
   gap: 4px;
-  font-size: 10.5px;
-  line-height: 1.75;
+  font-size: 10px; /* 사용자 지정. 줄바꿈 없이 한 줄 */
+  letter-spacing: -0.3px;
+  line-height: 1.95;
+  white-space: nowrap;
 }
 
 .pw-ok {
@@ -4332,9 +4603,11 @@ body > main {
   color: #444;
 }
 
-.pw-foot span:last-child {
-  font-weight: 700;
-  color: #111;
+/* 엑셀 양식 오른쪽 아래의 회사 로고 */
+.pw-foot img {
+  display: block;
+  width: 190px;
+  height: auto;
 }
 
 @media (max-width: 620px) {
@@ -4348,9 +4621,10 @@ body > main {
 
 /* 인쇄하면 허가서 한 장만 나옵니다 */
 @media print {
+  /* 네 방향 여백을 똑같이 둡니다. 허가서는 그 안에서 가로·세로 가운데로 옵니다. */
   @page {
     size: A4;
-    margin: 8mm;
+    margin: 10mm;
   }
   body {
     background: #fff;
@@ -4366,15 +4640,33 @@ body > main {
   [data-form-view] {
     display: none !important;
   }
+  /* 쪽 높이(297 - 10×2 = 277mm)보다 살짝 작게 잡아 반올림 때문에 2쪽으로 넘어가지 않게 합니다. */
   .pw-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 275mm;
+    margin-top: 1mm; /* 277mm 안에서 위아래로 1mm씩 남겨 가운데에 오게 */
     padding: 0;
-    overflow: visible;
+    overflow: visible; /* 혹시 못 줄였을 때 잘리지 말고 2쪽으로 넘어가게 */
   }
-  .pw-sheet {
-    width: 100%;
-    padding: 0;
-    border: 0;
+  .pw-stamp {
+    width: 190mm;
   }
+}
+
+/* 인쇄 폭(210 - 10×2 = 190mm). 인쇄 직전에 permit.js가 이 꼴로 재서 넘치면 줄입니다. */
+.pw-sheet.pw-printing {
+  width: 190mm;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  flex: none;
+}
+
+@media print {
   .pw-t th,
   .pw-sec,
   .pw-checkwrap .pw-sec {
@@ -4485,3 +4777,14 @@ body > main {
 }
 .role-switch button:hover:not(.on) { color: var(--ink); background: var(--surface-soft); }
 .role-switch button.on { background: var(--ink); color: var(--on-ink); cursor: default; }
+
+/* 계정 관리 — ADMIN의 [삭제] 단추와 삭제된 계정 줄의 날짜 */
+.btn-danger-text { color: var(--risk-a); }
+.admin-muted { font-size: 12.5px; color: var(--muted-soft); }
+
+/* 업체 서명 링크 창의 단추 줄 (permit.html) */
+.link-acts {
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: var(--s-md);
+}

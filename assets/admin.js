@@ -155,10 +155,12 @@
   const ROLE_PICK = { 서버관리자: AUTH.ROLE.ADMIN, 관리자: AUTH.ROLE.MANAGER, 근로자: AUTH.ROLE.WORKER };
 
   function renderUsers() {
+    // 삭제된 계정은 [삭제된 계정] 단추를 눌렀을 때만 따로 보입니다.
+    const live = users.filter((u) => u.state !== "삭제");
     const list = !userFilter
-      ? users
+      ? live
       : ROLE_PICK[userFilter]
-      ? users.filter((u) => u.role === ROLE_PICK[userFilter])
+      ? live.filter((u) => u.role === ROLE_PICK[userFilter])
       : users.filter((u) => u.state === userFilter);
 
     $("[data-user-rows]").innerHTML = list
@@ -166,7 +168,7 @@
         (u) =>
           '<tr data-uid="' + escapeHtml(u.uid) + '">' +
           "<td>" + escapeHtml(u.companyName || u.company || "-") + "</td>" +
-          "<td>" + (roleSwitch(u) || roleBadge(u.role)) + permBadge(u) + "</td>" +
+          "<td>" + (u.state === "삭제" ? roleBadge(u.role) : roleSwitch(u) || roleBadge(u.role)) + permBadge(u) + "</td>" +
           "<td>" + escapeHtml(u.name) + "</td>" +
           "<td>" + escapeHtml(u.loginId || "-") + "</td>" +
           '<td class="admin-cell-tel">' +
@@ -174,11 +176,14 @@
           "</td>" +
           "<td>" + stateBadge(u.state) + "</td>" +
           '<td class="admin-col-act">' +
-          permButton(u) +
-          '<button class="btn btn-ghost btn-sm" type="button" data-resetpw>비밀번호 초기화</button> ' +
-          (u.state === "승인"
-            ? '<button class="btn btn-ghost btn-sm" type="button" data-stop>정지</button>'
-            : '<button class="btn btn-secondary btn-sm" type="button" data-allow>승인</button>') +
+          (u.state === "삭제"
+            ? '<span class="admin-muted">' + escapeHtml(dayOnly(u.deletedAt)) + " 삭제</span>"
+            : permButton(u) +
+              '<button class="btn btn-ghost btn-sm" type="button" data-resetpw>비밀번호 초기화</button> ' +
+              (u.state === "승인"
+                ? '<button class="btn btn-ghost btn-sm" type="button" data-stop>정지</button> '
+                : '<button class="btn btn-secondary btn-sm" type="button" data-allow>승인</button> ') +
+              '<button class="btn btn-ghost btn-sm btn-danger-text" type="button" data-del>삭제</button>') +
           "</td></tr>"
       )
       .join("");
@@ -231,6 +236,25 @@
               : "바꾸지 못했습니다. " + (res.error || "")
           ),
         (msg) => toast("바꾸지 못했습니다. " + msg)
+      );
+      return;
+    }
+
+    // 계정 삭제 (ADMIN만). 시트에서 줄을 없애지 않고 "삭제된 계정"으로 옮겨 둡니다.
+    if (e.target.closest("[data-del]")) {
+      if (!confirm(who.name + " 님의 계정을 삭제하시겠습니까?\n로그인할 수 없게 되고, [삭제된 계정]으로 따로 모입니다.\n작업허가서의 서명·기록은 그대로 남습니다.")) return;
+      AUTH.callAuth(
+        { action: "deleteuser", uid: uid },
+        function (res) {
+          if (!res.ok) return toast("삭제하지 못했습니다. " + (res.error || ""));
+          who.state = res.state;
+          who.perm = "";
+          who.deletedAt = res.deletedAt;
+          renderUsers();
+          loadPending();
+          toast(who.name + " 님의 계정을 삭제했습니다.");
+        },
+        (msg) => toast("삭제하지 못했습니다. " + msg)
       );
       return;
     }
@@ -375,6 +399,7 @@
   function stateBadge(state) {
     if (state === "승인") return '<span class="badge badge-c">승인</span>';
     if (state === "대기") return '<span class="badge badge-b">대기</span>';
+    if (state === "삭제") return '<span class="badge badge-neutral">삭제</span>';
     return '<span class="badge badge-a">정지</span>';
   }
 

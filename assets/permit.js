@@ -38,8 +38,10 @@
   const S_CLOSED = "종료";
 
   let rows = [];
-  let can = { write: !!me.company, safety: false, leader: false };
-  let filter = "";
+  // 구글 답이 오기 전 첫 화면을 정하려고 미리 짐작합니다. 답이 오면 그 값으로 바뀝니다.
+  let can = { write: !!me.company && me.role !== AUTH.ROLE.WORKER, safety: false, leader: false };
+  // 왼쪽(내가 작성한)과 오른쪽(전체) 거르기는 따로 움직입니다.
+  const filters = { mine: "", all: "" };
 
   function show(name) {
     Object.keys(views).forEach((k) => (views[k].hidden = k !== name));
@@ -86,6 +88,8 @@
       if (day(r.from) && t < day(r.from)) return ["허가 · 작업 전", "badge-c"];
       return ["허가 · 작업 중", "badge-c"];
     }
+    // 업체 책임자 서명이 먼저입니다. 서명이 들어와야 안전관리자 차례가 됩니다.
+    if (r.status === S_SAFETY && !r.chiefSig) return ["업체 서명 대기", "badge-b"];
     if (r.status === S_SAFETY) return ["안전관리자 검토 대기", "badge-b"];
     if (r.status === S_LEADER) return ["안전팀장 승인 대기", "badge-b"];
     if (r.status === S_REJECT) return ["반려", "badge-a"];
@@ -94,27 +98,63 @@
   }
 
   function myTurn(r) {
-    return (r.status === S_SAFETY && can.safety) || (r.status === S_LEADER && can.leader);
+    return (r.status === S_SAFETY && can.safety && !!r.chiefSig) || (r.status === S_LEADER && can.leader);
   }
 
-  function matches(r) {
+  function matches(r, filter) {
     if (!filter) return true;
     if (filter === "wait") return r.status === S_SAFETY || r.status === S_LEADER;
     return r.status === filter;
   }
 
-  function render() {
-    const todo = rows.filter(myTurn);
-    $("[data-todo-wrap]").hidden = !todo.length;
-    $("[data-todo]").innerHTML = todo.map(card).join("");
+  /* 처음에는 몇 장만 보이고, 더보기를 누를 때마다 같은 수만큼 더 보입니다.
+     위 "내가 처리할 허가서"는 2열 × 2줄 = 4장, 아래 두 칸은 3장씩. */
+  const STEP = { todo: 4, mine: 3, all: 3 };
+  const limits = { todo: 4, mine: 3, all: 3 };
 
-    const list = rows.filter(matches);
-    $("[data-rows]").innerHTML = list.map(card).join("");
+  function fill(key, box, list) {
+    box.innerHTML = list.slice(0, limits[key]).map(card).join("");
+    const more = $('[data-more="' + key + '"]');
+    const left = list.length - limits[key];
+    more.hidden = left <= 0;
+    more.textContent = "더보기 (" + left + "건 더 있음)";
+  }
+
+  $$("[data-more]").forEach((b) =>
+    b.addEventListener("click", () => {
+      limits[b.dataset.more] += STEP[b.dataset.more];
+      render();
+    })
+  );
+
+  function render() {
+    /* 한 허가서는 한 곳에만 나옵니다.
+       내가 쓴 것 → 왼쪽(내 차례여도 왼쪽 카드에 허가 단추가 붙습니다)
+       남이 쓴 것 중 내 차례 → 위 "내가 처리할 허가서"
+       나머지 → 오른쪽 */
+    const mine = rows.filter((r) => r.authorUid === me.uid);
+    const todo = rows.filter((r) => r.authorUid !== me.uid && myTurn(r));
+    const others = rows.filter((r) => r.authorUid !== me.uid && !myTurn(r));
+
+    $("[data-todo-wrap]").hidden = !todo.length;
+    fill("todo", $("[data-todo]"), todo);
+
+    $("[data-mine-wrap]").hidden = !can.write && !mine.length;
+    const mineShown = mine.filter((r) => matches(r, filters.mine));
+    fill("mine", $("[data-mine]"), mineShown);
+    $("[data-mine-empty]").hidden = mineShown.length > 0;
+    $("[data-mine-empty]").textContent = mine.length
+      ? "해당하는 허가서가 없습니다."
+      : "아직 작성한 허가서가 없습니다.";
+    $("[data-mine-count]").textContent = mine.length + "건";
+
+    const list = others.filter((r) => matches(r, filters.all));
+    fill("all", $("[data-rows]"), list);
     $("[data-empty]").hidden = list.length > 0;
 
-    const live = rows.filter((r) => phase(r)[0] === "허가 · 작업 중").length;
+    const live = others.filter((r) => phase(r)[0] === "허가 · 작업 중").length;
     $("[data-count]").textContent =
-      "모두 " + rows.length + "건 · 오늘 작업 중 " + live + "건";
+      "모두 " + others.length + "건 · 오늘 작업 중 " + live + "건";
 
     // 메인 서버관리자는 소속 기업이 없어 어느 기업 허가서인지 정할 수 없습니다.
     $("[data-new]").hidden = !can.write;
@@ -134,17 +174,33 @@
       acts.push(
         '<button class="btn btn-primary btn-sm" type="button" data-act="' +
           (first ? "review" : "approve") + '">' + (first ? "허가" : "최종 승인") + "</button>",
-        '<button class="btn btn-ghost btn-sm" type="button" data-act="reject">반려</button>'
+        '<button class="btn btn-secondary btn-sm" type="button" data-act="reject">반려</button>'
       );
     }
     if (r.status === S_OK && (r.authorUid === me.uid || can.safety)) {
-      acts.push('<button class="btn btn-ghost btn-sm" type="button" data-act="close">작업 종료</button>');
+      acts.push('<button class="btn btn-secondary btn-sm" type="button" data-act="close">작업 종료</button>');
     }
     if (r.status === S_REJECT && r.authorUid === me.uid) {
-      acts.push('<button class="btn btn-ghost btn-sm" type="button" data-act="redo">이 내용으로 다시 작성</button>');
+      acts.push('<button class="btn btn-secondary btn-sm" type="button" data-act="redo">이 내용으로 다시 작성</button>');
+    }
+    // 결재 취소: 결재한 본인만, 다음 사람이 결재하기 전까지(팀장은 종료 전까지).
+    if ((r.status === S_LEADER && r.safetyUid === me.uid) || (r.status === S_OK && r.leaderUid === me.uid)) {
+      acts.push('<button class="btn btn-secondary btn-sm" type="button" data-act="cancel">결재 취소</button>');
+    }
+    // 수정·삭제는 안전관리자가 허가하기 전(검토 대기)까지, 작성자 본인만.
+    if (r.status === S_SAFETY && r.authorUid === me.uid) {
+      acts.push(
+        '<button class="btn btn-secondary btn-sm" type="button" data-act="edit">수정</button>',
+        '<button class="btn btn-secondary btn-sm" type="button" data-act="delete">삭제</button>'
+      );
+    }
+    // 외부업체 책임자는 계정이 없어 작성자가 서명 링크를 문자로 보냅니다(sign.html).
+    if (r.authorUid === me.uid && !r.chiefSig && [S_SAFETY, S_LEADER, S_OK].indexOf(r.status) !== -1) {
+      acts.push('<button class="btn btn-secondary btn-sm" type="button" data-act="chieflink">업체 서명 받기</button>');
     }
 
     const sign = [
+      r.chiefSig ? "업체 " + (r.chief || "책임자") + " 서명" : "",
       r.safetyName ? "안전관리자 " + r.safetyName + " " + day(r.safetyAt) : "",
       r.leaderName ? "안전팀장 " + r.leaderName + " " + day(r.leaderAt) : "",
     ].filter(Boolean).join(" · ");
@@ -162,7 +218,8 @@
       '<p class="permit-title">' + esc(r.project) + " <span>" + esc(r.vendor) + "</span></p>" +
       '<p class="history-where">' + esc(kindsLine(r)) + " · " +
       esc(day(r.from)) + " ~ " + esc(day(r.to)) + " · " + esc(r.place) + "</p>" +
-      (sign ? '<p class="history-done">' + esc(sign) + "</p>" : "") +
+      // 반려된 것은 결재 줄 대신 반려 사유만 보여 줍니다(카드 높이를 한 줄로 맞추려고). 결재 기록은 허가서 보기에 있습니다.
+      (sign && r.status !== S_REJECT ? '<p class="history-done">' + esc(sign) + "</p>" : "") +
       (r.status === S_REJECT
         ? '<p class="permit-reject">반려 (' + esc(r.rejectName) + ") : " + esc(r.rejectReason) + "</p>"
         : "") +
@@ -173,8 +230,10 @@
 
   $$("[data-pfilter]").forEach((b) =>
     b.addEventListener("click", () => {
-      filter = b.dataset.pfilter;
-      $$("[data-pfilter]").forEach((x) => x.classList.toggle("on", x === b));
+      const group = b.closest("[data-fgroup]");
+      filters[group.dataset.fgroup] = b.dataset.pfilter;
+      limits[group.dataset.fgroup] = STEP[group.dataset.fgroup]; // 거르기를 바꾸면 다시 처음 몇 장부터
+      $$("[data-pfilter]", group).forEach((x) => x.classList.toggle("on", x === b));
       render();
     })
   );
@@ -185,12 +244,16 @@
     review: "허가서를 허가하시겠습니까?\n안전팀장 승인 단계로 넘어갑니다.",
     approve: "허가서를 최종 승인하시겠습니까?\n승인하면 작업을 시작할 수 있습니다.",
     close: "작업이 끝났습니까?\n허가서를 종료로 바꿉니다.",
+    delete: "허가서를 삭제하시겠습니까?\n지운 허가서는 되살릴 수 없습니다.",
+    cancel: "결재를 취소하시겠습니까?\n내 서명이 빠지고 허가서가 바로 앞 단계로 돌아갑니다.",
   };
   const DONE = {
     review: "허가했습니다. 안전팀장 승인을 기다립니다.",
     approve: "최종 승인했습니다. 허가서를 인쇄해 입간판에 붙여 주세요.",
     reject: "반려했습니다. 작성자에게 사유가 전달됩니다.",
     close: "작업 종료로 바꿨습니다.",
+    delete: "허가서를 삭제했습니다.",
+    cancel: "결재를 취소했습니다.",
   };
 
   // 같은 허가서가 위(내가 처리할 것)와 아래(목록)에 같이 나오므로 한 곳에서 받습니다.
@@ -204,6 +267,8 @@
     const act = btn.dataset.act;
     if (act === "view") return openSheet(r);
     if (act === "redo") return openForm(r);
+    if (act === "edit") return openForm(r, true);
+    if (act === "chieflink") return chiefLink(r, btn);
 
     let reason = "";
     if (act === "reject") {
@@ -220,6 +285,11 @@
       function (res) {
         btn.disabled = false;
         if (!res.ok) return toast("처리하지 못했습니다. " + (res.error || ""));
+        if (res.deleted) {
+          rows = rows.filter((x) => x !== r);
+          render();
+          return toast(DONE[act]);
+        }
         Object.assign(r, res.row);
         render();
         toast(DONE[act]);
@@ -231,7 +301,80 @@
     );
   });
 
+  /* ---------- 업체 책임자 서명 링크 ---------- */
+
+  function chiefLink(r, btn) {
+    btn.disabled = true;
+    AUTH.callAuth(
+      { action: "chieflink", no: r.no },
+      function (res) {
+        btn.disabled = false;
+        if (!res.ok) return toast("링크를 만들지 못했습니다. " + (res.error || ""));
+        const url =
+          location.href.replace(/[^/]*([?#].*)?$/, "") +
+          "sign.html?no=" + encodeURIComponent(r.no) + "&k=" + encodeURIComponent(res.key);
+        const text = "[안전작업허가] 「" + r.project + "」 업체 책임자 서명을 부탁드립니다.";
+
+        // 내 PC 파일로 연 주소는 업체 휴대폰에서 열리지 않습니다. 사이트를 인터넷에 올린 뒤에 됩니다.
+        if (location.protocol === "file:") {
+          return openLinkModal(
+            url,
+            "지금은 사이트가 이 PC의 파일로 열려 있어서, 업체 휴대폰에서는 이 링크가 열리지 않습니다. " +
+              "사이트를 인터넷에 올린 뒤부터 동작합니다. (이 PC에서는 시험해 볼 수 있습니다)"
+          );
+        }
+        // 휴대폰이면 문자·카톡 보내기 창이 바로 뜹니다.
+        if (navigator.share) {
+          navigator.share({ title: "업체 책임자 서명", text: text, url: url }).catch(() => {});
+          return;
+        }
+        // PC면 복사해서 문자에 붙여 넣게 합니다.
+        openLinkModal(url, "복사한 뒤 업체 책임자에게 문자로 붙여 넣어 보내 주세요.");
+      },
+      function (msg) {
+        btn.disabled = false;
+        toast("링크를 만들지 못했습니다. " + msg);
+      }
+    );
+  }
+
+  // 링크 창. 브라우저 기본 창(prompt)은 단추 글자를 바꿀 수 없어서 따로 만들었습니다.
+  const linkModal = $("[data-link-modal]");
+  const linkUrl = $("[data-link-url]");
+
+  function openLinkModal(url, note) {
+    $("[data-link-note]").textContent = note;
+    linkUrl.value = url;
+    linkModal.classList.add("open");
+    linkUrl.select();
+  }
+
+  function closeLinkModal() {
+    linkModal.classList.remove("open");
+  }
+
+  $("[data-link-close]").addEventListener("click", closeLinkModal);
+  linkModal.addEventListener("click", (e) => {
+    if (e.target === linkModal) closeLinkModal(); // 바깥 어두운 곳을 누르면 닫힘
+  });
+
+  $("[data-link-copy]").addEventListener("click", () => {
+    const done = () => {
+      closeLinkModal();
+      toast("서명 링크를 복사했습니다. 업체 책임자에게 문자로 붙여 넣어 보내 주세요.");
+    };
+    // 옛 방식(execCommand)은 클립보드 권한이 없을 때를 대비한 것입니다.
+    const fallback = () => {
+      linkUrl.select();
+      if (document.execCommand("copy")) done();
+      else toast("복사하지 못했습니다. 주소를 길게 눌러 직접 복사해 주세요.");
+    };
+    if (navigator.clipboard) navigator.clipboard.writeText(linkUrl.value).then(done, fallback);
+    else fallback();
+  });
+
   $("[data-new]").addEventListener("click", () => openForm(null));
+  $("[data-to-list]").addEventListener("click", () => show("list"));
 
   /* ============================================================
      작성
@@ -425,12 +568,16 @@
     return me.company + "-PW-" + d.getFullYear() + "-" + pad(d.getMonth() + 1) + pad(d.getDate()) + "-" + seq;
   }
 
+  // 고치는 중인 허가서. 새로 쓸 때는 null입니다.
+  let editing = null;
+
   function payload() {
     const kinds = $$('input[name="kind"]:checked', form).map(kindLabel);
     return {
       kind: "permit",
       token: AUTH.token(),
-      no: nextNo(),
+      no: editing ? editing.no : nextNo(),
+      edit: editing ? 1 : 0,
       kinds: kinds.join(", "),
       kindEtc: pickedKinds().indexOf("etc") !== -1 ? val("#kind-etc") : "",
       project: val("#project"),
@@ -473,7 +620,7 @@
     submitBtn.textContent = "보내는 중…";
     const done = () => {
       submitBtn.disabled = false;
-      submitBtn.textContent = "제출하기";
+      submitBtn.textContent = submitBtn.dataset.label || "제출하기";
     };
 
     /* 체크 항목이 많아 주소에 다 실을 수 없으므로 숨은 양식으로 보냅니다.
@@ -483,13 +630,20 @@
         done();
         return toast("연결 주소가 비어 있어 보낼 수 없습니다.");
       }
+      const before = editing ? editing.editedAt || "" : null;
       load(function () {
         done();
-        if (rows.some((r) => r.no === data.no)) {
+        // 수정은 같은 번호라 있는지만으로는 모릅니다. 수정일시가 바뀌었는지 봅니다.
+        const saved = rows.filter((r) => r.no === data.no)[0];
+        if (saved && (before === null || saved.editedAt !== before)) {
           show("list");
-          toast("허가서를 올렸습니다. 안전관리자 검토를 기다립니다.");
+          toast(before === null ? "허가서를 올렸습니다. [업체 서명 받기]로 업체 책임자 서명을 받아 주세요." : "허가서를 고쳤습니다.");
         } else {
-          toast("허가서가 접수되지 않았습니다. 인터넷 연결을 확인하고 다시 제출해 주세요.");
+          toast(
+            before === null
+              ? "허가서가 접수되지 않았습니다. 인터넷 연결을 확인하고 다시 제출해 주세요."
+              : "수정이 반영되지 않았습니다. 그사이 검토가 시작됐거나 연결이 끊겼을 수 있습니다."
+          );
         }
       });
     });
@@ -501,7 +655,11 @@
 
   /* ---------- 새로 쓰기 / 반려된 것 다시 쓰기 ---------- */
 
-  function openForm(from) {
+  function openForm(from, edit) {
+    editing = edit ? from : null;
+    $("[data-form-title]").textContent = edit ? "허가서 수정" : "안전작업허가";
+    submitBtn.dataset.label = edit ? "수정 저장" : "제출하기";
+    submitBtn.textContent = submitBtn.dataset.label;
     form.reset();
     $$("[aria-invalid]", form).forEach((el) => el.removeAttribute("aria-invalid"));
     $$(".field-error.show", form).forEach((el) => el.classList.remove("show"));
@@ -584,7 +742,7 @@
       .map((i) => {
         const label = kindLabel(i);
         const shown = label === "기타" ? "기타( " + esc(r.kindEtc || "") + " )" : esc(label);
-        return "<span>" + box(kinds.indexOf(label) !== -1) + " " + shown + "</span>";
+        return '<span class="pw-chk">' + box(kinds.indexOf(label) !== -1) + "<span>" + shown + "</span></span>";
       })
       .join("");
 
@@ -605,10 +763,23 @@
 
     const extra = $$("[data-extra] li", form).map((li) => "▶" + esc(text(li)));
 
-    // 결재 칸 하나: 직함 / 서명(없으면 이름) / 날짜
-    const sign = (label, name, at, verb, sig) =>
-      '<td class="pw-sign"><span>' + label + "</span><b>" + (SIG.svg(sig) || esc(name || "")) + "</b><small>" +
-      esc(at ? shortDate(at) + " " + verb : "") + "</small></td>";
+    // 결재 칸 하나: 직함 / 서명(서명이 없는 옛 계정은 이름). 날짜는 넣지 않습니다(사용자 지정).
+    const sign = (label, name, sig) =>
+      '<td class="pw-sign"><span>' + label + "</span><b>" + (SIG.svg(sig) || esc(name || "")) + "</b></td>";
+
+    // 엑셀 양식처럼 이름은 칸 가운데, (인)은 오른쪽 끝. 서명은 (인) 위에 겹쳐 찍습니다.
+    const seal = (name, sig) =>
+      '<div class="pw-seal"><span>' + esc(name || "") + '</span><span class="pw-in">(인)' + SIG.svg(sig) + "</span></div>";
+
+    // 제출 서류 네 가지. 작성 화면의 체크 목록을 그대로 읽어 옵니다.
+    const paperLines = String(r.papers || "").split("\n");
+    const paperNames = papersShort(r).split(", ");
+    const paperEtc = (paperLines.filter((l) => l.indexOf(PAPER_ETC) === 0)[0] || "").slice(PAPER_ETC.length);
+    const paperLabels = $$("[data-paper] input", form).map(kindLabel);
+    const paper = (n) => {
+      const label = paperLabels[n] || "";
+      return '<td class="pw-paper">' + (label ? '<span class="pw-chk">' + box(paperNames.indexOf(label) !== -1) + "<span>" + esc(label) + "</span></span>" : "") + "</td>";
+    };
 
     const stamp =
       r.status === S_OK || r.status === S_CLOSED
@@ -622,48 +793,53 @@
       '<col style="width:13%" /><col style="width:13%" /><col style="width:13%" /></colgroup>' +
       '<tr><th class="pw-title">안전작업 계획(허가)서</th>' +
       '<td class="pw-sign-h">결<br />재</td>' +
-      sign("작성자", r.authorName || r.manager, r.createdAt, "작성", r.authorSig) +
-      sign("안전관리자", r.safetyName, r.safetyAt, "허가", r.safetySig) +
-      sign("안전팀장", r.leaderName, r.leaderAt, "승인", r.leaderSig) +
+      sign("작성자", r.authorName || r.manager, r.authorSig) +
+      sign("안전관리자", r.safetyName, r.safetySig) +
+      sign("안전팀장", r.leaderName, r.leaderSig) +
       "</tr></table>" +
 
       '<div class="pw-kinds">' + kindCells + "</div>" +
 
-      '<table class="pw-t"><colgroup><col style="width:17%" /><col style="width:35%" /><col style="width:17%" /><col /></colgroup>' +
+      '<table class="pw-t pw-center"><colgroup><col style="width:17%" /><col style="width:35%" /><col style="width:17%" /><col /></colgroup>' +
       "<tr><th>관리 부서</th><td>" + esc(r.dept || "") + "</td>" +
-      '<th rowspan="2">안전관리자</th><td rowspan="2" class="pw-seal"><b>' + (SIG.svg(r.safetySig) || esc(r.safetyName || "")) + "</b>" +
-      "<small>" + (r.safetyAt ? esc(shortDate(r.safetyAt)) + " 허가" : "(인)") + "</small></td></tr>" +
-      "<tr><th>담당자 / 연락처</th><td>" + esc(r.manager || "") + " &nbsp; " + esc(r.managerTel || "") + "</td></tr></table>" +
+      '<th rowspan="2">안전관리자</th><td rowspan="2">' +
+      seal(r.safetyAt ? r.safetyName : "", r.safetyAt ? r.safetySig : "") + "</td></tr>" +
+      "<tr><th>담당자 / 연락처</th><td>" + esc(r.manager || "") + " &nbsp;/&nbsp; " + esc(r.managerTel || "") + "</td></tr></table>" +
 
-      '<table class="pw-t"><colgroup><col style="width:17%" /><col style="width:35%" /><col style="width:17%" /><col /></colgroup>' +
+      '<table class="pw-t pw-center"><colgroup><col style="width:17%" /><col style="width:35%" /><col style="width:17%" /><col /></colgroup>' +
       "<tr><th>공 사 명</th><td>" + esc(r.project || "") + "</td><th>업체 대표</th><td>" + esc(r.vendorCeo || "") + "</td></tr>" +
-      '<tr><th rowspan="2">업 체 명</th><td rowspan="2">' + esc(r.vendor || "") + "</td>" +
-      "<th>안전/작업 책임자</th><td>" + esc(r.chief || "") + "</td></tr>" +
+      '<tr class="pw-dash"><th rowspan="2">업 체 명</th><td rowspan="2">' + esc(r.vendor || "") + "</td>" +
+      // 업체 책임자는 서명 링크(sign.html)로 서명합니다. 아직 안 했으면 인쇄한 뒤 (인)에 직접 서명합니다.
+      "<th>안전/작업 책임자</th><td>" + seal(r.chief, r.chiefSig) + "</td></tr>" +
       "<tr><th>연락처</th><td>" + esc(r.chiefTel || "") + "</td></tr>" +
       "<tr><th>작 업 기 간</th><td>" + esc(shortDate(r.from)) + " &nbsp;~&nbsp; " + esc(shortDate(r.to)) + "</td>" +
-      '<th>작 업 인 원</th><td class="pw-right">' + esc(r.workers || "") + " 명</td></tr></table>" +
+      '<th>작 업 인 원</th><td>' + esc(r.workers || "") + " 명</td></tr></table>" +
 
-      '<table class="pw-t"><colgroup><col style="width:17%" /><col /></colgroup>' +
-      '<tr><th colspan="2" class="pw-sec">작업장소 및 반입장비</th></tr>' +
-      '<tr><td class="pw-sub">[ 작업 장소 ]</td><td>' + esc(r.place || "") + "</td></tr>" +
-      '<tr><td class="pw-sub">[ 작업 내용 ]</td><td class="pw-content">' + esc(r.content || "") + "</td></tr>" +
-      '<tr><td class="pw-sub">[ 기계·기구,장비 ]</td><td>' + esc(r.equip || "") + "</td></tr></table>" +
+      // 엑셀 양식처럼 오른쪽에 제출 서류 칸을 둡니다 (작업 내용이 세 줄을 차지).
+      '<table class="pw-t"><colgroup><col style="width:17%" /><col /><col style="width:30%" /></colgroup>' +
+      '<tr><th colspan="2" class="pw-sec">작업장소 및 반입장비</th><th class="pw-sec">제출 서류</th></tr>' +
+      '<tr><td class="pw-sub">[ 작업 장소 ]</td><td>' + esc(r.place || "") + "</td>" + paper(0) + "</tr>" +
+      '<tr><td class="pw-sub" rowspan="3">[ 작업 내용 ]</td><td rowspan="3" class="pw-content">' + esc(r.content || "") + "</td>" + paper(1) + "</tr>" +
+      "<tr>" + paper(2) + "</tr><tr>" + paper(3) + "</tr>" +
+      '<tr><td class="pw-sub">[ 기계·기구,장비 ]</td><td>' + esc(r.equip || "") + "</td>" +
+      '<td class="pw-paper-note">※ 해당 서류는 작업 전 허가서와 함께 제출</td></tr></table>' +
 
       '<div class="pw-checkwrap"><p class="pw-sec">안전조치 이행 계획사항</p>' +
       '<div class="pw-checks">' + groups + "</div></div>" +
 
-      '<table class="pw-t"><colgroup><col style="width:17%" /><col /><col /></colgroup>' +
-      '<tr><th rowspan="2">기타 안전작업<br />확인 사항</th><td>' + (extra[0] || "") + "</td><td>" + (extra[1] || "") + "</td></tr>" +
+      '<table class="pw-t pw-mid"><colgroup><col style="width:17%" /><col /><col /></colgroup>' +
+      '<tr><td class="pw-sub" rowspan="2">기타 안전작업<br />확인 사항</td><td>' + (extra[0] || "") + "</td><td>" + (extra[1] || "") + "</td></tr>" +
       "<tr><td>" + (extra[2] || "") + "</td><td>" + (extra[3] || "") + "</td></tr></table>" +
 
-      '<table class="pw-t"><colgroup><col /><col style="width:34%" /></colgroup>' +
+      '<table class="pw-t pw-end"><colgroup><col /><col style="width:34%" /></colgroup>' +
       '<tr><td class="pw-ok"><strong>상기 작업을 허가(승인)합니다.</strong>' +
       "<p>※ 작업계획서는 작업 전 시공업체 대표가 직접 작성 후, 작업 해당팀장 확인 날인 후 주관부서에서 최종 점검결과에 대하여 작업을 허가하는 절차입니다.</p>" +
       "<p>※ 작업 허가서를 공사장 입구 입간판에 공지 후 진행하시기 바랍니다.</p></td>" +
       '<td class="pw-date">' + longDate(r.leaderAt) + "</td></tr></table>" +
 
-      '<p class="pw-foot"><span>' + esc(r.no || "") + (r.papers ? " · 제출 서류: " + esc(papersShort(r)) : "") +
-      "</span><span>" + esc(r.companyName || "") + "</span></p>" +
+      '<p class="pw-foot"><span>' + esc(r.no || "") + " · " + esc(r.companyName || "") +
+      (paperEtc ? " · 그 밖의 서류: " + esc(paperEtc) : "") + "</span>" +
+      '<img src="assets/logo-yh.png" alt="YEONG HWA METAL CO., LTD." /></p>' +
       "</div>"
     );
   }
@@ -671,7 +847,30 @@
   $("[data-print-back]").addEventListener("click", () => show("list"));
   $("[data-print-go]").addEventListener("click", () => window.print());
 
+  /* 인쇄 직전에 A4 한 장(여백 10mm 안쪽 190×275mm)에 들어가는지 재고, 넘치면 그만큼 줄입니다.
+     작업 내용이 길면 세로가 늘어나기 때문입니다. Ctrl+P로 인쇄해도 같이 돕니다. */
+  const MM = 96 / 25.4; // 화면 1mm = 3.78px
+  window.addEventListener("beforeprint", () => {
+    const sheet = $(".pw-sheet");
+    if (!sheet || views.print.hidden) return;
+    sheet.style.zoom = "";
+    sheet.classList.add("pw-printing");
+    const stamp = $(".pw-stamp");
+    const room = 275 * MM - (stamp ? stamp.offsetHeight + 12 : 0);
+    const scale = Math.min(1, (190 * MM) / sheet.scrollWidth, room / sheet.offsetHeight);
+    if (scale < 1) sheet.style.zoom = String(Math.floor(scale * 1000) / 1000);
+  });
+  window.addEventListener("afterprint", () => {
+    const sheet = $(".pw-sheet");
+    if (!sheet) return;
+    sheet.classList.remove("pw-printing");
+    sheet.style.zoom = "";
+  });
+
   /* ---------- 시작 ---------- */
 
+  // 안전신문고처럼 들어오면 바로 작성 화면. 쓸 수 없는 계정(근로자·메인)은 목록으로.
+  if (can.write) openForm(null);
+  else show("list");
   load();
 })();
