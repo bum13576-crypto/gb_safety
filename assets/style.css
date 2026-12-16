@@ -4792,10 +4792,11 @@ body > main {
 /* ---------- 업체 책임자 서명 (sign.html) — 허가서 미리보기 ---------- */
 
 /* 허가서 한 장(794px)을 칸 폭에 맞게 줄여 보여 줍니다. 줄이는 비율은 sign.js가 잽니다.
-   누르는 기능은 없습니다(사용자 지정). */
+   누르는 기능은 없습니다(사용자 지정).
+   PC에서는 아래 서명 칸과 같은 폭까지 키우고, 휴대폰은 화면 폭에 꽉 차게 둡니다(사용자 지정). */
 .sign-thumb {
   width: 100%;
-  max-width: 360px;
+  max-width: 640px;
   margin: 0 auto;
   background: #fff;
   border: 1px solid var(--hairline);
