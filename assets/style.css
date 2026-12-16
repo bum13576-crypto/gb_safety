@@ -4788,3 +4788,61 @@ body > main {
   gap: 8px;
   margin-top: var(--s-md);
 }
+
+/* ---------- 업체 책임자 서명 (sign.html) — 허가서 미리보기 · 크게 보기 ---------- */
+
+/* 허가서 한 장(794px)을 칸 폭에 맞게 줄여 보여 줍니다. 줄이는 비율은 sign.js가 잽니다. */
+.sign-thumb {
+  display: block;
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  padding: 0;
+  background: #fff;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.sign-thumb-sheet {
+  display: block;
+  width: 794px;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.sign-thumb-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 9px;
+  background: rgba(20, 20, 19, 0.75);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* 크게 보기 — 화면 전체를 덮고, 좁은 화면에서는 옆으로 밀어서 봅니다(.pw-page). */
+.sign-full {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  overflow: auto;
+  background: var(--canvas);
+}
+
+/* 서명 화면에서 인쇄하면 허가서 한 장만 나옵니다(크게 보기를 열지 않았어도). */
+@media print {
+  .sign-body main {
+    display: none !important;
+  }
+  .sign-body > .sign-full {
+    display: block !important;
+    position: static;
+    overflow: visible;
+  }
+}

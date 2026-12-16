@@ -10,7 +10,7 @@
     <link rel="apple-touch-icon" href="assets/icon-180.png" />
     <link rel="icon" type="image/png" href="assets/icon-180.png" />
   </head>
-  <body>
+  <body class="sign-body">
     <!-- 외부업체 책임자는 계정이 없습니다. 메뉴·로그인 없이 서명만 받습니다. -->
     <header class="header">
       <div class="container">
@@ -32,10 +32,6 @@
       <div class="page-head">
         <div class="container">
           <h1 class="display-lg">업체 책임자 서명</h1>
-          <p class="lede">
-            아래 작업 내용과 안전조치 계획을 확인하고 서명해 주세요.
-            서명은 안전작업 허가서의 <b>안전/작업 책임자 (인)</b> 자리에 찍힙니다.
-          </p>
         </div>
       </div>
 
@@ -44,7 +40,14 @@
           <p class="history-empty" data-state>불러오는 중입니다.</p>
 
           <div data-body hidden>
-            <div class="history-item sign-card">
+            <!-- 허가서 한 장을 작게 보여 줍니다. 누르면 크게 열립니다. -->
+            <button class="sign-thumb" type="button" data-thumb aria-label="허가서 크게 보기">
+              <span class="sign-thumb-sheet" data-thumb-sheet></span>
+              <span class="sign-thumb-hint">눌러서 크게 보기 · PDF 저장</span>
+            </button>
+
+            <!-- 허가서 양식을 못 불러왔을 때만 쓰는 글자 요약 -->
+            <div class="history-item sign-card" data-dl-wrap hidden>
               <dl class="sign-dl" data-dl></dl>
             </div>
 
@@ -71,10 +74,20 @@
       </section>
     </main>
 
+    <!-- 허가서 크게 보기. 인쇄하면 이 허가서 한 장만 나옵니다(휴대폰은 인쇄 창에서 PDF로 저장). -->
+    <div class="sign-full" data-full hidden>
+      <div class="container permit-printbar">
+        <button class="btn btn-secondary btn-sm" type="button" data-full-close>← 닫기</button>
+        <button class="btn btn-primary btn-sm" type="button" data-full-print>PDF 저장 · 인쇄</button>
+      </div>
+      <div class="pw-page" data-full-sheet></div>
+    </div>
+
     <script src="assets/config.js"></script>
     <script src="assets/auth.js"></script>
     <script src="assets/app.js"></script>
     <script src="assets/sigpad.js"></script>
+    <script src="assets/permit-sheet.js"></script>
     <script src="assets/sign.js"></script>
   </body>
 </html>
