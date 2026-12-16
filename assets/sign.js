@@ -5,8 +5,8 @@
    주소에 허가번호(no)와 비밀 글자(k)가 있고, 구글 쪽이 그 둘이 맞는지만 봅니다.
    업체 책임자는 계정이 없으므로 로그인은 받지 않습니다.
 
-   허가서는 목록 화면과 같은 그림(permit-sheet.js)으로 작게 보여 주고,
-   누르면 크게 열어 PDF로 저장·인쇄할 수 있게 합니다.
+   허가서는 목록 화면과 같은 그림(permit-sheet.js)으로 작게 보여 줍니다.
+   누르면 크게 여는 기능은 스크롤이 막혀 오히려 불편하다는 지적으로 뺐습니다.
    ============================================================ */
 
 (function () {
@@ -40,11 +40,6 @@
   function draw() {
     if (!form) return drawSummary();
     $("[data-thumb-sheet]").innerHTML = PERMIT_SHEET.html(permit, form, "");
-    $("[data-full-sheet]").innerHTML = PERMIT_SHEET.html(
-      permit,
-      form,
-      permit.chiefSig ? "" : "아직 허가 전인 허가서입니다 · 업체 서명 → 안전관리자 허가 → 안전팀장 승인"
-    );
     $("[data-thumb]").hidden = false;
     fitThumb();
   }
@@ -81,20 +76,6 @@
       .join("");
     $("[data-dl-wrap]").hidden = false;
   }
-
-  /* ---------- 크게 보기 ---------- */
-
-  const full = $("[data-full]");
-  $("[data-thumb]").addEventListener("click", () => {
-    full.hidden = false;
-    document.body.style.overflow = "hidden"; // 뒤 화면이 같이 밀리지 않게
-    full.scrollTop = 0;
-  });
-  $("[data-full-close]").addEventListener("click", () => {
-    full.hidden = true;
-    document.body.style.overflow = "";
-  });
-  $("[data-full-print]").addEventListener("click", () => window.print());
 
   /* ---------- 불러오기 ---------- */
 
