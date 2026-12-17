@@ -4831,12 +4831,9 @@ body > main {
   margin-top: var(--s-xl);
 }
 
-.edu-note {
-  margin: var(--s-sm) 0 var(--s-md);
-  font-size: 13.5px;
-  line-height: 1.7;
-  color: var(--body);
-  word-break: keep-all;
+/* 제목 아래 안내 문단을 뺐으므로(사용자 지정) 영상과의 간격은 제목이 갖습니다. */
+.edu-block .permit-h2 {
+  margin-bottom: var(--s-md);
 }
 
 .edu-video {

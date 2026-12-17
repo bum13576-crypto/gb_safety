@@ -44,16 +44,7 @@
     fitThumb();
   }
 
-  // 허가서(A4 폭 794px)를 미리보기 칸 폭에 맞게 줄입니다.
-  function fitThumb() {
-    const box = $("[data-thumb]");
-    const inner = $("[data-thumb-sheet]");
-    if (box.hidden) return;
-    inner.style.transform = "";
-    const k = box.clientWidth / inner.scrollWidth;
-    inner.style.transform = "scale(" + k + ")";
-    box.style.height = Math.ceil(inner.offsetHeight * k) + "px";
-  }
+  const fitThumb = () => PERMIT_SHEET.fit($("[data-thumb]"), $("[data-thumb-sheet]"));
   window.addEventListener("resize", fitThumb);
 
   // 양식을 못 불러왔을 때(이 PC 파일로 연 경우 등) 글자로만 보여 줍니다.
@@ -103,12 +94,7 @@
     $("[data-body]").appendChild(state);
   }
 
-  // 체크 항목 문구가 permit.html에만 있어서 그 파일을 읽어 와 양식만 꺼냅니다.
-  // shortcut: 이 PC 파일로 열면 브라우저가 막아서 글자 요약으로 대신 보여 줍니다. 인터넷 주소에서는 됩니다.
-  const formReady = fetch("permit.html", { cache: "no-cache" }) // 저장해 둔 옛 양식 말고 지금 것을 받습니다
-    .then((res) => (res.ok ? res.text() : ""))
-    .then((t) => (form = new DOMParser().parseFromString(t, "text/html").querySelector("#permit-form")))
-    .catch(() => null);
+  const formReady = PERMIT_SHEET.loadForm().then((f) => (form = f));
 
   AUTH.call(
     { action: "chiefview", no: no, key: key },

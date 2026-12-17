@@ -152,19 +152,30 @@
 
   /* ---------- 불러오기 ---------- */
 
-  function show(p) {
-    const rows = [
-      ["기업", p.companyName],
-      ["공사명", p.project],
-      ["업체명", p.vendor],
-      ["작업 장소", p.place],
-      ["작업 기간", day(p.from) + " ~ " + day(p.to)],
-    ].filter((r) => r[1]);
-    $("[data-dl]").innerHTML = rows
-      .map((r) => "<dt>" + escapeHtml(r[0]) + "</dt><dd>" + escapeHtml(r[1]) + "</dd>")
-      .join("");
+  const fitThumb = () => PERMIT_SHEET.fit($("[data-thumb]"), $("[data-thumb-sheet]"));
+  window.addEventListener("resize", fitThumb);
+
+  function show(p, form) {
+    if (form) {
+      $("[data-thumb-sheet]").innerHTML = PERMIT_SHEET.html(p, form, "");
+      $("[data-thumb]").hidden = false;
+    } else {
+      // 양식을 못 불러왔을 때(이 PC 파일로 연 경우 등) 글자로만 보여 줍니다.
+      const rows = [
+        ["기업", p.companyName],
+        ["공사명", p.project],
+        ["업체명", p.vendor],
+        ["작업 장소", p.place],
+        ["작업 기간", day(p.from) + " ~ " + day(p.to)],
+      ].filter((r) => r[1]);
+      $("[data-dl]").innerHTML = rows
+        .map((r) => "<dt>" + escapeHtml(r[0]) + "</dt><dd>" + escapeHtml(r[1]) + "</dd>")
+        .join("");
+      $("[data-dl-wrap]").hidden = false;
+    }
     $("[data-body]").hidden = false;
     state.hidden = true;
+    fitThumb(); // 화면에 나온 뒤에야 폭을 잴 수 있습니다
 
     if (!p.open) {
       $(".edu-block").hidden = true;
@@ -181,11 +192,12 @@
     $("[data-body]").insertBefore(state, $("[data-next]"));
   }
 
+  const formReady = PERMIT_SHEET.loadForm();
   AUTH.call(
     { action: "eduview", no: no, key: key },
     (res) => {
       if (!res.ok) return say(res.error || "불러오지 못했습니다.");
-      show(res.permit);
+      formReady.then((form) => show(res.permit, form));
     },
     (msg) => say(msg)
   );

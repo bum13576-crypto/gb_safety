@@ -197,5 +197,34 @@ const PERMIT_SHEET = (function () {
     sheet.style.zoom = "";
   });
 
-  return { html: html, text: text, kindLabel: kindLabel, groupTitle: groupTitle, PAPER_ETC: PAPER_ETC, papersOf: papersOf };
+  /* sign.html · edu.html의 작은 허가서 그림 ------------------------------ */
+
+  // 체크 항목 문구가 permit.html에만 있어서 그 파일을 읽어 와 양식만 꺼냅니다.
+  // shortcut: 이 PC 파일로 열면 브라우저가 막아서 null이 옵니다(부르는 쪽이 글자 요약으로 대신). 인터넷 주소에서는 됩니다.
+  function loadForm() {
+    return fetch("permit.html", { cache: "no-cache" }) // 저장해 둔 옛 양식 말고 지금 것을 받습니다
+      .then((res) => (res.ok ? res.text() : ""))
+      .then((t) => new DOMParser().parseFromString(t, "text/html").querySelector("#permit-form"))
+      .catch(() => null);
+  }
+
+  // 허가서(A4 폭 794px)를 미리보기 칸 폭에 맞게 줄입니다. 화면에 나온 뒤에야 폭을 잴 수 있습니다.
+  function fit(box, inner) {
+    if (box.hidden || !box.clientWidth) return;
+    inner.style.transform = "";
+    const k = box.clientWidth / inner.scrollWidth;
+    inner.style.transform = "scale(" + k + ")";
+    box.style.height = Math.ceil(inner.offsetHeight * k) + "px";
+  }
+
+  return {
+    html: html,
+    text: text,
+    kindLabel: kindLabel,
+    groupTitle: groupTitle,
+    PAPER_ETC: PAPER_ETC,
+    papersOf: papersOf,
+    loadForm: loadForm,
+    fit: fit,
+  };
 })();
