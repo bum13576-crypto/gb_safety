@@ -181,20 +181,21 @@ const PERMIT_SHEET = (function () {
      인쇄 대상은 .pw-page 안의 허가서입니다(서명 화면의 작은 미리보기는 .pw-page가 아닙니다). */
   const MM = 96 / 25.4; // 화면 1mm = 3.78px
   window.addEventListener("beforeprint", () => {
+    // 이수자 명단 쪽도 190mm로 맞춥니다. 하나라도 794px(210mm)로 남으면 크롬이 모든 쪽을 90%로 줄여 아래가 빕니다.
+    $$(".pw-page .pw-sheet").forEach((s) => s.classList.add("pw-printing"));
     const sheet = $(".pw-page .pw-sheet");
     if (!sheet) return;
     sheet.style.zoom = "";
-    sheet.classList.add("pw-printing");
     const stamp = $(".pw-page .pw-stamp");
     const room = 275 * MM - (stamp ? stamp.offsetHeight + 12 : 0);
     const scale = Math.min(1, (190 * MM) / sheet.scrollWidth, room / sheet.offsetHeight);
     if (scale < 1) sheet.style.zoom = String(Math.floor(scale * 1000) / 1000);
   });
   window.addEventListener("afterprint", () => {
-    const sheet = $(".pw-page .pw-sheet");
-    if (!sheet) return;
-    sheet.classList.remove("pw-printing");
-    sheet.style.zoom = "";
+    $$(".pw-page .pw-sheet").forEach((s) => {
+      s.classList.remove("pw-printing");
+      s.style.zoom = "";
+    });
   });
 
   /* sign.html · edu.html의 작은 허가서 그림 ------------------------------ */
