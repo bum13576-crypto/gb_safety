@@ -139,7 +139,13 @@
     $("[data-todo-wrap]").hidden = !todo.length;
     fill("todo", $("[data-todo]"), todo);
 
-    $("[data-mine-wrap]").hidden = !can.write && !mine.length;
+    const wide = !can.write && !mine.length;
+    $("[data-mine-wrap]").hidden = wide;
+    // 왼쪽이 없으면(ADMIN 등) 오른쪽 목록이 2열이 되므로 한 번에 2열 × 3줄씩 보여 줍니다(사용자 지정).
+    if (wide && STEP.all === 3) {
+      STEP.all = 6;
+      limits.all = Math.max(limits.all, 6);
+    }
     const mineShown = mine.filter((r) => matches(r, filters.mine));
     fill("mine", $("[data-mine]"), mineShown);
     $("[data-mine-empty]").hidden = mineShown.length > 0;
@@ -162,6 +168,22 @@
 
   function kindsLine(r) {
     return String(r.kinds || "").replace("기타", r.kindEtc ? "기타(" + r.kindEtc + ")" : "기타");
+  }
+
+  /* 교육 이수 인원. 허가서의 작업 인원이 다 채워질 때까지 경고로 띄웁니다(사용자 지정).
+     카드 높이가 고정이라 줄을 늘리지 않고 상태 뱃지 옆에 붙입니다. */
+  function eduCount(r) {
+    return { got: (r.edu || []).length, need: Math.max(1, parseInt(r.workers, 10) || 1) };
+  }
+
+  function eduBadge(r) {
+    if (r.status !== S_OK && r.status !== S_CLOSED) return "";
+    const c = eduCount(r);
+    const short = r.status === S_OK && c.got < c.need;
+    return (
+      ' <span class="badge ' + (short ? "badge-a" : "badge-neutral") + '">' +
+      (short ? "교육 미이수 " : "교육 이수 ") + c.got + " / " + c.need + "명</span>"
+    );
   }
 
   function card(r) {
@@ -201,6 +223,10 @@
     if (r.authorUid === me.uid && !r.chiefSig && r.status === S_SAFETY) {
       acts.push('<button class="btn btn-secondary btn-sm" type="button" data-act="chieflink">업체 서명 받기</button>');
     }
+    // 사업장 내부 안전교육: 팀장 최종 승인 뒤 안전관리자만 업체 근로자에게 링크를 보냅니다(edu.html). 작성자는 안 됨(사용자 지정).
+    if (r.status === S_OK && can.safety) {
+      acts.push('<button class="btn btn-secondary btn-sm" type="button" data-act="edulink">교육 링크</button>');
+    }
 
     const sign = [
       r.chiefSig ? "업체 " + (r.chief || "책임자") + " 서명" : "",
@@ -213,6 +239,7 @@
       '<div class="history-item-head">' +
       '<span class="history-no">' + esc(r.no) + "</span>" +
       '<span class="badge ' + tag[1] + '">' + esc(tag[0]) + "</span>" +
+      eduBadge(r) +
       "</div>" +
       '<p class="history-meta">' + esc(day(r.createdAt)) + " 작성 · " +
       esc(r.dept) + " " + esc(r.manager) +
@@ -272,6 +299,7 @@
     if (act === "redo") return openForm(r);
     if (act === "edit") return openForm(r, true);
     if (act === "chieflink") return chiefLink(r, btn);
+    if (act === "edulink") return eduLink(r, btn);
 
     let reason = "";
     if (act === "reject") {
@@ -336,11 +364,42 @@
     );
   }
 
+  /* ---------- 사업장 내부 안전교육 링크 (edu.html) ----------
+     링크 하나를 업체 근로자 모두에게 돌립니다. 사람마다 각자 열어 영상을 보고 서명합니다. */
+
+  function eduLink(r, btn) {
+    btn.disabled = true;
+    AUTH.callAuth(
+      { action: "edulink", no: r.no },
+      function (res) {
+        btn.disabled = false;
+        if (!res.ok) return toast("링크를 만들지 못했습니다. " + (res.error || ""));
+        const url =
+          location.href.replace(/[^/]*([?#].*)?$/, "") +
+          "edu.html?no=" + encodeURIComponent(r.no) + "&k=" + encodeURIComponent(res.key);
+        const note =
+          location.protocol === "file:"
+            ? "지금은 사이트가 이 PC의 파일로 열려 있어서, 근로자 휴대폰에서는 이 링크가 열리지 않습니다. " +
+              "인터넷 주소로 접속해서 다시 눌러 주세요."
+            : "복사한 뒤 업체 근로자들에게 문자나 카톡으로 보내 주세요. 링크 하나로 여러 명이 각자 이수합니다.";
+        openLinkModal(url, note, "교육 링크", "교육 링크를 복사했습니다. 업체 근로자들에게 보내 주세요.");
+      },
+      function (msg) {
+        btn.disabled = false;
+        toast("링크를 만들지 못했습니다. " + msg);
+      }
+    );
+  }
+
   // 링크 창. 브라우저 기본 창(prompt)은 단추 글자를 바꿀 수 없어서 따로 만들었습니다.
+  // 업체 서명 링크와 교육 링크가 같이 씁니다. 제목과 복사 뒤 안내만 다릅니다.
   const linkModal = $("[data-link-modal]");
   const linkUrl = $("[data-link-url]");
+  let linkCopied = "";
 
-  function openLinkModal(url, note) {
+  function openLinkModal(url, note, title, copied) {
+    $("#link-title").textContent = title || "업체 서명 링크";
+    linkCopied = copied || "서명 링크를 복사했습니다. 업체 책임자에게 문자로 붙여 넣어 보내 주세요.";
     $("[data-link-note]").textContent = note;
     linkUrl.value = url;
     linkModal.classList.add("open");
@@ -359,7 +418,7 @@
   $("[data-link-copy]").addEventListener("click", () => {
     const done = () => {
       closeLinkModal();
-      toast("서명 링크를 복사했습니다. 업체 책임자에게 문자로 붙여 넣어 보내 주세요.");
+      toast(linkCopied);
     };
     // 옛 방식(execCommand)은 클립보드 권한이 없을 때를 대비한 것입니다.
     const fallback = () => {
@@ -699,7 +758,33 @@
         ? ""
         : "아직 허가되지 않은 허가서입니다 · 현재 상태: " + phase(r)[0];
     $("[data-sheet]").innerHTML = PERMIT_SHEET.html(r, form, stamp);
+    $("[data-edu-sheet]").innerHTML = eduSheet(r);
+    $("[data-edu-sheet]").hidden = r.status !== S_OK && r.status !== S_CLOSED;
     show("print");
+  }
+
+  // 교육 이수자 명단. 허가서 뒤에 붙고, 인쇄하면 다음 쪽에 나옵니다.
+  function eduSheet(r) {
+    const esc = escapeHtml;
+    const c = eduCount(r);
+    const rows = (r.edu || [])
+      .map(
+        (e, i) =>
+          "<tr><td>" + (i + 1) + "</td><td>" + esc(e.name) + "</td><td>" + esc(e.tel) + "</td><td>" +
+          esc(String(e.at || "").slice(0, 16).replace("T", " ")) + '</td><td class="pw-edu-sig">' + SIG.svg(e.sig) + "</td></tr>"
+      )
+      .join("");
+    return (
+      '<div class="pw-sheet pw-edu">' +
+      '<p class="pw-edu-title">사업장 안전교육 이수자 명단</p>' +
+      '<p class="pw-edu-meta">' + esc(r.no) + " · " + esc(r.project) + " · " + esc(r.vendor) +
+      " · 이수 " + c.got + " / " + c.need + "명" + (c.got < c.need ? " (미이수 " + (c.need - c.got) + "명)" : "") + "</p>" +
+      '<table class="pw-t pw-center"><colgroup><col style="width:8%" /><col style="width:20%" /><col style="width:24%" />' +
+      '<col style="width:22%" /><col /></colgroup>' +
+      "<tr><th>번호</th><th>이름</th><th>연락처</th><th>이수 일시</th><th>서명</th></tr>" +
+      (rows || '<tr><td colspan="5">아직 이수한 근로자가 없습니다.</td></tr>') +
+      "</table></div>"
+    );
   }
 
   $("[data-print-back]").addEventListener("click", () => show("list"));

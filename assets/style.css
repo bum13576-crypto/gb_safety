@@ -4005,8 +4005,15 @@ body > main {
   column-gap: var(--s-xl);
 }
 
+/* 왼쪽(내가 작성한)이 없는 계정(ADMIN 등)은 오른쪽 전체 목록이 한 줄을 다 쓰므로 2열로 (사용자 지정) */
+.permit-cols > [hidden] + div .permit-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--s-xl);
+}
+
 @media (max-width: 900px) {
-  .permit-list-2 {
+  .permit-list-2,
+  .permit-cols > [hidden] + div .permit-list {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -4388,6 +4395,15 @@ body > main {
   justify-content: center;
   min-height: 34px;
   font-size: 14px;
+}
+
+/* 결재한 날. 비어 있어도 줄 높이를 잡아 세 칸 높이가 같게 둡니다. */
+.pw-sign small {
+  display: block;
+  min-height: 1.3em;
+  font-size: 9.5px;
+  color: #777;
+  font-family: var(--mono);
 }
 
 /* 엑셀 양식처럼 이름은 칸 가운데, (인)은 오른쪽 끝에 고정 폭으로.
@@ -4807,4 +4823,133 @@ body > main {
 .sign-thumb-sheet {
   width: 794px;
   transform-origin: 0 0;
+}
+
+/* ---------- 사업장 내부 안전교육 (edu.html) — sign.html과 같은 한 칸 배치 ---------- */
+
+.edu-block {
+  margin-top: var(--s-xl);
+}
+
+.edu-note {
+  margin: var(--s-sm) 0 var(--s-md);
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--body);
+  word-break: keep-all;
+}
+
+.edu-video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #111;
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+.edu-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.edu-progress {
+  height: 8px;
+  margin-top: var(--s-md);
+  background: var(--hairline);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.edu-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--coral, #cc785c);
+}
+
+.edu-pct {
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.edu-lock {
+  margin-top: var(--s-sm);
+  padding: 9px 12px;
+  background: var(--risk-a-wash);
+  border-radius: var(--r-md);
+  font-size: 13px;
+  color: var(--risk-a);
+}
+
+.edu-lock.on {
+  background: transparent;
+  padding: 0;
+  color: var(--body);
+}
+
+.edu-fields {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+/* 90% 전에는 흐리게. 서명 칸(canvas)은 disabled가 안 먹어서 손가락도 막습니다. */
+.edu-fields:disabled {
+  opacity: 0.45;
+}
+
+.edu-fields:disabled .sigpad {
+  pointer-events: none;
+}
+
+.edu-fields .field {
+  margin-top: var(--s-md);
+}
+
+.edu-fields > .field-label {
+  margin-top: var(--s-md);
+}
+
+.edu-next {
+  margin-top: var(--s-lg);
+}
+
+/* 허가서 보기 아래 이수자 명단. 인쇄하면 허가서 다음 쪽에 위에서부터 나옵니다. */
+.pw-edu-page {
+  margin-top: var(--s-lg);
+}
+
+.pw-edu-title {
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.pw-edu-meta {
+  margin-top: 6px;
+  text-align: center;
+  color: #444;
+}
+
+.pw-edu-sig .pw-sig {
+  height: 28px;
+}
+
+@media print {
+  .pw-edu-page {
+    break-before: page;
+    height: auto;
+    justify-content: flex-start;
+    margin-top: 0;
+  }
+  .pw-edu .pw-t th {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
 }

@@ -92,9 +92,10 @@ const PERMIT_SHEET = (function () {
 
     const extra = $$("[data-extra] li", form).map((li) => "▶" + esc(text(li)));
 
-    // 결재 칸 하나: 직함 / 서명(서명이 없는 옛 계정은 이름). 날짜는 넣지 않습니다(사용자 지정).
-    const sign = (label, name, sig) =>
-      '<td class="pw-sign"><span>' + label + "</span><b>" + (SIG.svg(sig) || esc(name || "")) + "</b></td>";
+    // 결재 칸 하나: 직함 / 서명(서명이 없는 옛 계정은 이름) / 결재한 날(26.12.16). 아직 안 했으면 날짜 자리는 비워 둡니다.
+    const sign = (label, name, sig, at) =>
+      '<td class="pw-sign"><span>' + label + "</span><b>" + (SIG.svg(sig) || esc(name || "")) + "</b>" +
+      "<small>" + esc(String(at || "").slice(2, 10).replace(/-/g, ".")) + "</small></td>";
 
     // 엑셀 양식처럼 이름은 칸 가운데, (인)은 오른쪽 끝. 서명은 (인) 위에 겹쳐 찍습니다.
     const seal = (name, sig) =>
@@ -117,9 +118,9 @@ const PERMIT_SHEET = (function () {
       '<col style="width:13%" /><col style="width:13%" /><col style="width:13%" /></colgroup>' +
       '<tr><th class="pw-title">안전작업 계획(허가)서</th>' +
       '<td class="pw-sign-h">결<br />재</td>' +
-      sign("작성자", r.authorName || r.manager, r.authorSig) +
-      sign("안전관리자", r.safetyName, r.safetySig) +
-      sign("안전팀장", r.leaderName, r.leaderSig) +
+      sign("작성자", r.authorName || r.manager, r.authorSig, r.createdAt) +
+      sign("안전관리자", r.safetyName, r.safetySig, r.safetyAt) +
+      sign("안전팀장", r.leaderName, r.leaderSig, r.leaderAt) +
       "</tr></table>" +
 
       '<div class="pw-kinds">' + kindCells + "</div>" +
