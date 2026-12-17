@@ -29,10 +29,16 @@ const PERMIT_SHEET = (function () {
   // 제출 서류 중 목록에 없는 것은 이 말머리를 붙여 한 줄로 적습니다.
   const PAPER_ETC = "[그 밖의 서류] ";
 
+  /* 시트에 적힌 제출 서류 글자.
+     shortcut: 2026-12-17 서류 이름을 "작업계획서 (굴착, 중장비 작업)" → "(굴착 · 중장비 작업)"으로 바꿨습니다(사용자 지정).
+     그 전에 저장된 허가서도 체크가 맞게 옛 이름을 새 이름으로 읽습니다. 옛 허가서가 다 정리되면 지워도 됩니다. */
+  function papersOf(r) {
+    return String(r.papers || "").replace(/작업계획서 \(굴착, 중장비 작업\)/g, "작업계획서 (굴착 · 중장비 작업)");
+  }
+
   // 체크한 서류 이름들. 묶음 이름을 떼고 겹치는 것을 하나로 칩니다.
-  // 이름 안에 쉼표가 있어서("작업계획서 (굴착, 중장비 작업)") 글자로 이어 붙였다 다시 쪼개면 안 됩니다.
   function paperNameList(r) {
-    const names = String(r.papers || "")
+    const names = papersOf(r)
       .split("\n")
       .map((l) => l.replace(/^\[[^\]]*\]\s*/, "").trim())
       .filter(Boolean);
@@ -191,5 +197,5 @@ const PERMIT_SHEET = (function () {
     sheet.style.zoom = "";
   });
 
-  return { html: html, text: text, kindLabel: kindLabel, groupTitle: groupTitle, PAPER_ETC: PAPER_ETC };
+  return { html: html, text: text, kindLabel: kindLabel, groupTitle: groupTitle, PAPER_ETC: PAPER_ETC, papersOf: papersOf };
 })();

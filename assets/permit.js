@@ -739,7 +739,7 @@
       $$("input", g).forEach((i) => (i.checked = lines.indexOf("[" + title + "] " + kindLabel(i)) !== -1));
     });
 
-    const papers = String(r.papers || "").split("\n");
+    const papers = PERMIT_SHEET.papersOf(r).split("\n"); // 옛 서류 이름도 새 이름으로 읽습니다
     $$("[data-paper]", form).forEach((g) => {
       const title = groupTitle(g);
       $$("input", g).forEach((i) => (i.checked = papers.indexOf("[" + title + "] " + kindLabel(i)) !== -1));
