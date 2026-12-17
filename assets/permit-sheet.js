@@ -29,13 +29,14 @@ const PERMIT_SHEET = (function () {
   // 제출 서류 중 목록에 없는 것은 이 말머리를 붙여 한 줄로 적습니다.
   const PAPER_ETC = "[그 밖의 서류] ";
 
-  // 출력물 아래쪽에 한 줄로 적을 때는 묶음 이름을 떼고 겹치는 것을 하나로 칩니다.
-  function papersShort(r) {
+  // 체크한 서류 이름들. 묶음 이름을 떼고 겹치는 것을 하나로 칩니다.
+  // 이름 안에 쉼표가 있어서("작업계획서 (굴착, 중장비 작업)") 글자로 이어 붙였다 다시 쪼개면 안 됩니다.
+  function paperNameList(r) {
     const names = String(r.papers || "")
       .split("\n")
       .map((l) => l.replace(/^\[[^\]]*\]\s*/, "").trim())
       .filter(Boolean);
-    return names.filter((n, i) => names.indexOf(n) === i).join(", ");
+    return names.filter((n, i) => names.indexOf(n) === i);
   }
 
   const WEEK = "일월화수목금토";
@@ -103,7 +104,7 @@ const PERMIT_SHEET = (function () {
 
     // 제출 서류 네 가지. 작성 화면의 체크 목록을 그대로 읽어 옵니다.
     const paperLines = String(r.papers || "").split("\n");
-    const paperNames = papersShort(r).split(", ");
+    const paperNames = paperNameList(r);
     const paperEtc = (paperLines.filter((l) => l.indexOf(PAPER_ETC) === 0)[0] || "").slice(PAPER_ETC.length);
     const paperLabels = $$("[data-paper] input", form).map(kindLabel);
     const paper = (n) => {
