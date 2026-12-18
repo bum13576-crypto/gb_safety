@@ -210,8 +210,9 @@
       acts.push('<button class="btn btn-secondary btn-sm" type="button" data-act="cancel">결재 취소</button>');
     }
     // 수정·삭제는 안전관리자가 허가하기 전(검토 대기)까지, 작성자 본인만.
+    // 수정은 안전관리자도 자기 결재 차례(업체 서명 뒤)에 할 수 있습니다(사용자 지정). 삭제는 그대로 작성자만.
     const mineOpen = r.status === S_SAFETY && r.authorUid === me.uid;
-    if (mineOpen) {
+    if (mineOpen || (r.status === S_SAFETY && can.safety && !!r.chiefSig)) {
       acts.push('<button class="btn btn-secondary btn-sm" type="button" data-act="edit">수정</button>');
     }
     // ADMIN(메인)은 불필요한 허가서를 상태와 상관없이 지웁니다(사용자 지정).
@@ -468,8 +469,28 @@
       el.hidden = !on;
       if (!on) $$(".field-error.show", el).forEach((x) => x.classList.remove("show"));
     });
+    if (planNeeded()) {
+      $("[data-paper-plan]", form).checked = true;
+      clearGroupError("paper");
+    }
     updateSteps();
   }
+
+  // 사용자 지정: 굴착작업 · 중장비면 작업계획서는 반드시 체크됩니다.
+  function planNeeded() {
+    const k = pickedKinds();
+    return k.indexOf("dig") !== -1 || k.indexOf("heavy") !== -1;
+  }
+
+  $$("[data-paper]", form).forEach((g) =>
+    g.addEventListener("change", (e) => {
+      if (e.target.matches("[data-paper-plan]") && !e.target.checked && planNeeded()) {
+        e.target.checked = true;
+        toast("굴착작업 · 중장비는 작업계획서가 필수입니다.");
+      }
+      clearGroupError("paper");
+    })
+  );
 
   $$('input[name="kind"]', form).forEach((el) =>
     el.addEventListener("change", () => {
@@ -498,7 +519,7 @@
     if (n === 1) return ["#project", "#vendor", "#vendor-ceo", "#workers", "#chief", "#chief-tel"].every((s) => !!val(s));
     if (n === 2) return !!val("#from") && !!val("#to") && !!val("#place") && !!val("#content");
     if (n === 3) return shownGroups().every((g) => $$("input:checked", g).length > 0);
-    if (n === 4) return shownPapers().some((g) => $$("input:checked", g).length > 0) || !!val("#paper-etc");
+    if (n === 4) return shownPapers().some((g) => $$("input:checked", g).length > 0);
     if (n === 5) return !!val("#dept") && !!val("#manager");
     return false;
   }
@@ -573,6 +594,12 @@
         problems.push(g);
       }
     });
+
+    // 사용자 지정: 제출 서류도 한 가지 이상 체크해야 합니다.
+    if (!shownPapers().some((g) => $$("input:checked", g).length > 0)) {
+      setGroupError("paper", "제출 서류를 한 가지 이상 체크하세요.");
+      problems.push($("[data-paper]", form));
+    }
 
     need("#dept", "관리 부서를 적어 주세요.");
     need("#manager", "담당자를 적어 주세요.");
