@@ -469,12 +469,16 @@
       el.hidden = !on;
       if (!on) $$(".field-error.show", el).forEach((x) => x.classList.remove("show"));
     });
-    if (planNeeded()) {
-      $("[data-paper-plan]", form).checked = true;
-      clearGroupError("paper");
-    }
+    // 굴착 · 중장비를 고르면 작업계획서를 체크하고, 둘 다 풀리는 순간 같이 풉니다(사용자 지정).
+    // 위험작업 없이 제출 서류에서 직접 체크한 것은 건드리지 않습니다.
+    const need = planNeeded();
+    if (need !== planWas) $("[data-paper-plan]", form).checked = need;
+    if (need) clearGroupError("paper");
+    planWas = need;
     updateSteps();
   }
+
+  let planWas = false; // 바로 전에 작업계획서가 필수였는지
 
   // 사용자 지정: 굴착작업 · 중장비면 작업계획서는 반드시 체크됩니다.
   function planNeeded() {
@@ -742,6 +746,7 @@
     $("#manager-tel", form).value = me.tel || "";
 
     if (from) fillFrom(from);
+    planWas = false; // 불러온 체크 상태를 그대로 두려고 처음부터 셉니다
     syncKinds();
     show("form");
   }
